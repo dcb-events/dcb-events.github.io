@@ -1,6 +1,14 @@
 Usually, a command knows up front which Events it has to read: the identifiers in its properties are the Tags of its Query. Sometimes, however, part of the decision depends on state that is only known after reading other state.
 
-This article explains how such a **chained read** works with a DCB-capable Event Store, and why it needs one additional request to the Event Store to stay consistent.
+This article explains how such a **chained read** works with a DCB-capable Event Store, and why it needs a so-called high watermark to stay consistent.
+
+!!! note "An advanced pattern"
+
+    Most projects will never need chained reads, and those that do should use them sparingly. Every link in a chain makes a decision harder to follow, and widens its consistency boundary. A simpler model is often possible:
+
+    - **Pass the identifier along:** If the client knows the borrower anyway, the command can receive it as a property and verify it against the state of the copy – a single read is sufficient then
+    - **Accept eventual consistency:** Make the decision and revoke it, or compensate, if a constraint turns out to be violated afterwards
+    - **Question the constraint:** Not every rule has to be enforced immediately. Maybe a reservation that comes in during a renewal is perfectly acceptable for the business
 
 ## What is a chained read
 
@@ -30,15 +38,25 @@ An [Append Condition](../specification.md#append-condition) contains one Query a
 - **Position of the first read:** The last Event of the copy might be older than the last Event of the borrower. If the member was suspended and reinstated after the copy was lent, the `MemberReinstated` Event lies after that position and makes _every_ renewal fail, even without any concurrent change
 - **Position of the last read:** Events of the copy that were appended between the two reads are ignored by the condition. If another renewal of the same loan is appended in that moment, the loan can be renewed a third time
 
-Instead, `after` has to be the position of yet another request to the Event Store: the **high watermark**, i.e. the position of the last Event in the Event Store, regardless of its type and Tags. It has to be determined _before_ the first read, so that every Event appended after it, during or after the reads, is checked by the Append Condition.
+Instead, `after` has to be the **high watermark**, i.e. the position of the last Event in the Event Store, regardless of its type and Tags. It has to be determined no later than the first read, so that every Event appended after it, during or after the reads, is checked by the Append Condition.
 
-Some Event Stores provide a dedicated function for this. Otherwise it can be determined by reading a single Event backwards (pseudo-code):
+### Determining the high watermark
+
+The [specification](../specification.md) doesn't require a way to determine the high watermark, so it depends on the features of the Event Store:
+
+**1. A dedicated request:** Some Event Stores provide a function for this. Others allow to read a single Event backwards (pseudo-code):
 
 ```{.haskell .no-copy}
 highWatermark = eventStore.head()
 // or
 highWatermark = eventStore.read(Query.all(), { backwards: true, limit: 1 }).first()?.position
 ```
+
+Neither `head()` nor reading backwards with a limit is required by the specification. The request has to be made _before_ the first read.
+
+**2. A checkpoint of the first read:** If `read()` returns a stream that includes the position of the last Event in the Event Store at the time of reading (a checkpoint), that position of the _first_ read can be used as high watermark, and no additional request is needed. Note that this has to be the position of the last Event in the Event Store, not of the last Event matching the Query. A checkpoint of a later read is not suitable, for the same reason as the position of the last read.
+
+**3. Re-reading all Query Items:** With only the features required by the specification, the client can read the Query Items of _all_ reads once more, in a single read, after the chain has determined them. The Decision Model is then rebuilt from that read, and its last position is a suitable `after`, like for any other single read. If the result changes one of the Tags that were derived from the chain (e.g. because the copy was lent to another member in the meantime), the procedure is repeated. This approach needs no additional features but loads the relevant Events twice.
 
 If the Event Store doesn't contain any Events yet, the high watermark is `0`, or absent, depending on how the implementation represents [Sequence Positions](../specification.md#sequence-position). In the latter case, `after` is omitted and the condition checks all Events.
 
@@ -48,7 +66,7 @@ If the Event Store doesn't contain any Events yet, the high watermark is `0`, or
 
     As an optimization, the client can fail (or retry) as soon as a read returns an Event with a position greater than the high watermark: that Event matches the Append Condition, so the append is bound to fail anyway, and the remaining reads can be skipped.
 
-The additional request is only required when the Decision Model is built from more than one read, as a chained read always is. If all Query Items are known up front, a single read suffices, and its last position can be used as `after` directly.
+The high watermark is only required when the Decision Model is built from more than one read, as a chained read always is. If all Query Items are known up front, a single read suffices, and its last position can be used as `after` directly.
 
 ## Walkthrough
 
@@ -128,4 +146,6 @@ A read in a chain can also return a _list_ of identifiers, e.g. all students sub
 
 ## Conclusion
 
-Chained reads allow a command to enforce constraints of entities it only learns about while deciding, without a denormalized <dfn title="Representation of data tailored for specific read operations, often denormalized for performance">Read Model</dfn> and without an Aggregate that holds them together. The Query is as deep as the chain of reads, but only as wide as the constraints it checks. The only requirement for the Event Store client is to determine the high watermark before the first read and to use it as the `after` position of the Append Condition.
+Chained reads allow a command to enforce constraints of entities it only learns about while deciding, without a denormalized <dfn title="Representation of data tailored for specific read operations, often denormalized for performance">Read Model</dfn> and without an Aggregate that holds them together. The Query is as deep as the chain of reads, but only as wide as the constraints it checks. The only requirement for the Event Store client is to determine the high watermark no later than the first read and to use it as the `after` position of the Append Condition.
+
+Still, chained reads are an advanced pattern: if a simpler model can enforce the same constraints, it is usually the better choice.

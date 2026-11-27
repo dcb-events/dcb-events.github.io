@@ -17,6 +17,10 @@ The goal is an application for a library, with the following hard constraints:
 
 A loan is renewed by scanning the copy, so the renewal only knows the copy. The borrower and the book have to be looked up from the copy before their constraints can be checked.
 
+!!! note
+
+    This requirement is deliberate, to demonstrate [chained reads](../topics/chained-reads.md). If the client knew the borrower, the command could receive it as a property and verify it against the copy instead, which is usually the simpler model.
+
 ## Traditional approaches
 
 The renewal affects the copy, but depends on the borrower and the book, which live elsewhere:
@@ -274,7 +278,7 @@ The Query is built in two steps: the copy's borrower is read first, and decides 
 
 !!! note
 
-    Because the Decision Model is built from more than one read, the `after` position of the Append Condition can't be taken from either of them. It has to be the **high watermark**, determined before the first read. See [chained reads](../topics/chained-reads.md#the-high-watermark) for the reasoning and a step-by-step walkthrough of this command.
+    Because the Decision Model is built from more than one read, the `after` position of the Append Condition can't be taken from either of them. It has to be the **high watermark**, determined no later than the first read. See [chained reads](../topics/chained-reads.md#the-high-watermark) for the reasoning and a step-by-step walkthrough of this command.
 
 ### Feature 3: Reservations
 
