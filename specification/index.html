@@ -20,7 +20,7 @@
       
       
       <link rel="icon" href="../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1311,6 +1311,8 @@
       
         
       
+        
+      
     
     
     
@@ -1436,6 +1438,34 @@
     
   
     Tags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/chained-reads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chained reads
   
 
     
@@ -2092,6 +2122,10 @@ Usually, a Tag represents a concept of the domain, e.g. the type and id of an en
 </ul>
 </li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the Decision Model is built from more than one read, e.g. because the Tags of one read follow from the result of another, the position of none of the reads is a suitable <code>after</code> value. Instead, the client can determine the position of the last Event in the Event Store (the "high watermark") before the first read. See <a href="../topics/chained-reads/">chained reads</a> for details</p>
+</div>
 <div class="language-haskell no-copy highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">AppendCondition</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="n">failIfEventsMatch</span><span class="kt">:</span><span class="w"> </span><span class="kt">Query</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="n">after</span><span class="o">?:</span><span class="w"> </span><span class="kt">SequencePosition</span>

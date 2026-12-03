@@ -20,7 +20,7 @@
       
       
       <link rel="icon" href="../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1051,6 +1051,8 @@
       
         
       
+        
+      
     
     
     
@@ -1176,6 +1178,34 @@
     
   
     Tags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topics/chained-reads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chained reads
   
 
     
@@ -2545,7 +2575,12 @@ command ArchiveCourse(courseId: CourseId) {
 <span class="dcb-line">  }</span></details><span class="dcb-line">}</span></code></pre></div>
 <p>A lifecycle is either a <code>boolean</code> (two states, e.g. <code>lifecycle exists</code>) or an <code>enum</code> (<code>enum CourseStatus { … }</code> declares one). The DCB Playground draws the state machine from it: which Event moves an instance to which state, and which conditions guard each move. For the model itself, a lifecycle is an ordinary projection.</p>
 <h3 id="chained-reads">Chained reads <span class="dcb-badge dcb-badge--experimental">experimental</span></h3>
-<p>An entity can be <a href="#fan-out-reads">fanned out</a> like a projection, and a read can take its values from an earlier one. Rescheduling a course must not clash with the other courses of its students. The command reads the course, then every student subscribed to it, then every other course of those students:</p>
+<p>A read can take its Tags from an earlier one. In the <a href="../examples/library-loans/">library loans</a> example, a loan is renewed by scanning the copy, so the command reads the copy's borrower first, and then whether <em>that</em> member is suspended:</p>
+<div class="dcb-snippet"><pre class="dcb-notation"><code><span class="dcb-line"><span class="dcb-hl-flow">alias</span> borrowerId = <span class="dcb-hl-type">CopyBorrowerId</span>(copyId)</span>
+<span class="dcb-line"></span>
+<span class="dcb-line"><span class="dcb-hl-flow">require</span> <span class="dcb-hl-type">MemberIsSuspended</span>(borrowerId) <span class="dcb-hl-keyword">is</span> <span class="dcb-hl-keyword">false</span></span></code></pre></div>
+<p>Both reads end up in the same Append Condition. See <a href="../topics/chained-reads/">chained reads</a> for what this requires from the Event Store client.</p>
+<p>An entity can be <a href="#fan-out-reads">fanned out</a> like a projection, so a chain can also read a list of instances. Rescheduling a course must not clash with the other courses of its students. The command reads the course, then every student subscribed to it, then every other course of those students:</p>
 <div class="dcb-snippet"><pre class="dcb-notation" data-copy="command RescheduleCourse(courseId: CourseId, slots: string[]) {
   alias course = Course(courseId)
   alias students = Student(each course.studentIds)
@@ -2689,7 +2724,7 @@ command ArchiveCourse(courseId: CourseId) {
 </ul>
 <h3 id="the-complete-model">The complete model</h3>
 <p>All features above combined, except the numbering, which replaces how courses are defined:</p>
-<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-VaW4-jRhb-K6gUaXclahowGNtvUSejHWkyiTKt7MOoH4riYFcChUMV3bFa_u-rAgzFxZi23c7O7Nv0QJ06l-9852Je0HeCbiAhaIU2Um7F6u4upME7eAIuxV35TNwlaQjx3ZNtvftdpByZKKTBT-r_foNMsJSjFbKtdzYyEScJoBW6T_NMgDD-SdNkG4OEfyET0VzINHnYbeEHiBhnkqVcoNWXl_apDyEy0UGrFyR3W_VMyIzxNdqbiIkHskYrmeWwN-uzn2UeApfnHb4nW0KZ3A2dZVzCGjJkooRxluQJWtl7_Wyh9GdJZC5G7jYRcHX2C_qU8h__YkICl8hE2j-_z-iGPUGIHnX5v0AmUv5J_WGibZZuIZMMWn5bsyfgzdPdQ8fq-sWIJCzeHX_zcf9ooiL2oxEqHkJ4VB_axLFzkRZhJn7eKvkkRquIxALUf31kQlZ_amrTJjwdeU1wTop7NJEka6Vno99jL44HJNxvCF_f0EQOz_e3sLJKk895IGjGAggf0lLhm1kqtETtCNRz-CxLTU36gNW_wlolWzYS12tpp0W2lbkHYa2sfoU0SAiLjyZwW5QiuRGvDbuqDGpNRW-Limk5-SsoUg3z-Ib5KOJUiol-7ogqasvEPPwPYTJWmAzfp9k3m4iqqHDJ5G60qozkZFVbt1n6O1BZNhytunu0WHTfr0lWd0RJhoWV92le1OKhq3qvDTnzqJ7182GU9Q4Uj7R3mXifx_Hwyx_KZ8rRMYuA7misOa4Pu5MY6ylVHbyvn5e9QvPOaGi10lZBZQjVkqy7gFZ3PJE4h4FKqGHQRMXdJP5NvYtWlok2hIcxZOVdRUsz0L4oF5DKQgHKLU-lgOrIL1Va6LAqerO2wH7T8ArBeuXf7_vs14fd3-zEsRZCt5txmkFSoq2y3t4PcOC9hrmuYTpHNZY19NQ1rcWEDR13TfvyeKFtZLsFHo7ipfb-UEyBSPERojeMZQhZUcBXLyiGSP6b8PAzCwtVx2jxoM9Lo4c6QTKSgITsU0fH_X5_cEyalVQqM0KVXRlbb05dexzb0-_vz2IfDkx5mWuDNI2B8Etdew0bFdFCyCiRxbiXAZGQPWwI_zn78c-cxGKivy8I88jIe5mbO8JGKemlGKJ_giQAhTZ9kt5fgfJ12Y3gPt9r3fFUcfWRQTrQm4fLvNnu3P5WBmy4e9DmqvW5zFytHz_D1qHx4hWVu-ze9mUnRNMkITw80gaV-Ltxg3-ttUmQ5jwk2a7QlcSMiFpZdOjs9S6enSKTwl081NzU5dHeLVsdV1VX2yJFOMqDY5SRQZciDRJnQMKdAeo1USBumwcxExsY6Gy1VdjB3lfQqtnEaOi9pi1sJ1DRZvYY_atbVH1LuDoBKiYMnkqDUMmeoBjIXqNZA4SpunWd1BoyTMRhXUgo2bKlb_WW0jjntBpoTiTBwNL0rGTQtTxlRDsl6nJVla-veat59bQwGzGinv9rOc1KYFhQq4x_AwkmuiuQXWvv0dGOplwSxiclWRvKxzKs8rfS-FBqRN1sXVXznMuPIISaE_rqe0e1arQxZGrINDUSwndGedFIQRz9aeEsPmigdwKXJnreAH81IKuVWsdxTLxXqYiGdhVH9rVflXUPWV4Yp5tXjSc3Ic3_68o_Xkj1n13OwFS7JjZzza1r4eW_ndygBoqxIgiEbk6jplnpty5I5QYqchAj2nbv0PQa5ve9ieAvGuehcuM3kg8j5a7jxm1v8B6u1N_z3ZRiXcsYqdTqFYPGRGyMZyY3BmlqY_YPYRQKVnXxVGZ3fsM8r2AUKh-3pdpECAqcZCztriIU6lAU-ZQuHBsvl16AXbqgOKCejX3L9W3fdZYzz28-4ymn28rE0gfFWMz42mDKkGrr0d9wlJ-kjC3iQiJJ23pE1RdEzURsWwWQy-L3gki2zpMiQcZPeSpRZHUozSVNC1vKyBZXl183lYuhCRsABdLCea43o4Ezc7E_dwLs-uEMB9FygX2HuBHx5wuHklHncXie6Lfr2X0AZcvw-uukM6LiKZzVPiHOjEYLe46XZOZg157ZeOGSGV74c7KgxIJwCdp3YcWEaBykGWlkEIOnHNewqvmocdGRfcdrXGWhznR5OUo6RFY7BJyF5xCywGQWRNidRxFeeE6ISeSFNgksGoJ9wiEVZGSqnAPPRrmBfIVLLso6Z3rWTXLpFAD2NwjHFO1dqWHR99y5Y4GDg-XMwi6lPl5aro2pEziW43h-QDVyqwcVo6q8yuFRHsc7I0jTPyAcwuLIouEqzm_92jA2UR2TpU0VSNhoeixbBx10TixHh6RJCjuoFVBvYblzSj1sz8HDLvVtvISAYrB8y5s7M9v35ycCKjdgCJLUPCyfGb1tSK3_kZjaR2I6gfJO7Cwa7gvmEAUh4Mh1l9iNohkmQeRgL3Asb05Cx1tEJ-Kll0vtB4ybhuuq7p2UMhfCQWtRfNuJZlGIA29BsLtwlngJEcV0Nrf8ueV69sxrIlDNmwbhBqlGzyHS624H3iAtevPvsISpsXmr4r4Io3kwgxmGeeRid-Et8dIPQhwGvuUSEoXRUqswTdPfFHXGi7KuWvai2HN9iijLf7Pna0IwMMy_WRTGBTinBbSHnWNCqnHmC0pSjpfVR-9XpckL5DkX0W7bMhPJHCoLz-TfV02i-8f9fwGsqsRB2DEAAA&amp;surface=code&amp;experimental" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_32_1" name="__dcb_32" type="radio"><input id="__dcb_32_2" name="__dcb_32" type="radio"><div class="tabbed-labels"><label for="__dcb_32_1">DCB notation</label><label for="__dcb_32_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Courses (complete)&quot;
+<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-VaW4-jRhb-K6gUaXclahowGNtvUSejHWkyiTKt7MOoH4riYFcChUMV3bFa_u-rAgzFxZi23c7O7Nv0QJ06l-9852Je0HeCbiAhaIU2Um7F6u4upME7eAIuxV35TNwlaQjx3ZNtvftdpByZKKTBT-r_foNMsJSjFbKtdzYyEScJoBW6T_NMgDD-SdNkG4OEfyET0VzINHnYbeEHiBhnkqVcoNWXl_apDyEy0UGrFyR3W_VMyIzxNdqbiIkHskYrmeWwN-uzn2UeApfnHb4nW0KZ3A2dZVzCGjJkooRxluQJWtl7_Wyh9GdJZC5G7jYRcHX2C_qU8h__YkICl8hE2j-_z-iGPUGIHnX5v0AmUv5J_WGibZZuIZMMWn5bsyfgzdPdQ8fq-sWIJCzeHX_zcf9ooiL2oxEqHkJ4VB_axLFzkRZhJn7eKvkkRquIxALUf31kQlZ_amrTJjwdeU1wTop7NJEka6Vno99jL44HJNxvCF_f0EQOz_e3sLJKk895IGjGAggf0lLhm1kqtETtCNRz-CxLTU36gNW_wlolWzYS12tpp0W2lbkHYa2sfoU0SAiLjyZwW5QiuRGvDbuqDGpNRW-Limk5-SsoUg3z-Ib5KOJUiol-7ogqasvEPPwPYTJWmAzfp9k3m4iqqHDJ5G60qozkZFVbt1n6O1BZNhytunu0WHTfr0lWd0RJhoWV92le1OKhq3qvDTnzqJ7182GU9Q4Uj7R3mXifx_Hwyx_KZ8rRMYuA7misOa4Pu5MY6ylVHbyvn5e9QvPOaGi10lZBZQjVkqy7gFZ3PJE4h4FKqGHQRMXdJP5NvYtWlok2hIcxZOVdRUsz0L4oF5DKQgHKLU-lgOrIL1Va6LAqerO2wH7T8ArBeuXf7_vs14fd3-zEsRZCt5txmkFSoq2y3t4PcOC9hrmuYTpHNZY19NQ1rcWEDR13TfvyeKFtZLsFHo7ipfb-UEyBSPERojeMZQhZUcBXLyiGSP6b8PAzCwtVx2jxoM9Lo4c6QTKSgITsU0fH_X5_cEyalVQqM0KVXRlbb05dexzb0-_vz2IfDkx5mWuDNI2B8Etdew0bFdFCyCiRxbiXAZGQPWwI_zn78c-cxGKivy8I88jIe5mbO8JGKemlGKJ_giQAhTZ9kt5fgfJ12Y3gPt9r3fFUcfWRQTrQm4fLvNnu3P5WBmy4e9DmqvW5zFytHz_D1qHx4hWVu-ze9mUnRNMkITw80gaV-Ltxg3-ttUmQ5jwk2a7QlcSMiFpZdOjs9S6enSKTwl081NzU5dHeLVsdV1VX2yJFOMqDY5SRQZciDRJnQMKdAeo1USBumwcxExsY6Gy1VdjB3lfQqtnEaOi9pi1sJ1DRZvYY_atbVH1LuDoBKiYMnkqDUMmeoBjIXqNZA4SpunWd1BoyTMRhXUgo2bKlb_WW0jjntBpoTiTBwNL0rGTQtTxlRDsl6nJVla-veat59bQwGzGinv9rOc1KYFhQq4x_AwkmuiuQXWvv0dGOplwSxiclWRvKxzKs8rfS-FBqRN1sXVXznMuPIISaE_rqe0e1arQxZGrINDUSwndGedFIQRz9aeEsPmigdwKXJnreAH81IKuVWsdxTLxXqYiGdhVH9rVflXUPWV4Yp5tXjSc3Ic3_68o_Xkj1n13OwFS7JjZzza1r4eW_ndygBoqxIgiEbk6jplnpty5I5QYqchAj2nbv0PQa5ve9ieAvGuehcuM3kg8j5a7jxm1v8B6u1N_z3ZRiXcsYqdTqFYPGRGyMZyY3BmlqY_YPYRQKVnXxVGZ3fsM8r2AUKh-3pdpECAqcZCztriIU6lAU-ZQuHBsvl16AXbqgOKCejX3L9W3fdZYzz28-4ymn28rE0gfFWMz42mDKkGrr0d9wlJ-kjC3iQiJJ23pE1RdEzURsWwWQy-L3gki2zpMiQcZPeSpRZHUozSVNC1vKyBZXl183lYuhCRsABdLCea43o4Ezc7E_dwLs-uEMB9FygX2HuBHx5wuHklHncXie6Lfr2X0AZcvw-uukM6LiKZzVPiHOjEYLe46XZOZg157ZeOGSGV74c7KgxIJwCdp3YcWEaBykGWlkEIOnHNewqvmocdGRfcdrXGWhznR5OUo6RFY7BJyF5xCywGQWRNidRxFeeE6ISeSFNgksGoJ9wiEVZGSqnAPPRrmBfIVLLso6Z3rWTXLpFAD2NwjHFO1dqWHR99y5Y4GDg-XMwi6lPl5aro2pEziW43h-QDVyqwcVo6q8yuFRHsc7I0jTPyAcwuLIouEqzm_92jA2UR2TpU0VSNhoeixbBx10TixHh6RJCjuoFVBvYblzSj1sz8HDLvVtvISAYrB8y5s7M9v35ycCKjdgCJLUPCyfGb1tSK3_kZjaR2I6gfJO7Cwa7gvmEAUh4Mh1l9iNohkmQeRgL3Asb05Cx1tEJ-Kll0vtB4ybhuuq7p2UMhfCQWtRfNuJZlGIA29BsLtwlngJEcV0Nrf8ueV69sxrIlDNmwbhBqlGzyHS624H3iAtevPvsISpsXmr4r4Io3kwgxmGeeRid-Et8dIPQhwGvuUSEoXRUqswTdPfFHXGi7KuWvai2HN9iijLf7Pna0IwMMy_WRTGBTinBbSHnWNCqnHmC0pSjpfVR-9XpckL5DkX0W7bMhPJHCoLz-TfV02i-8f9fwGsqsRB2DEAAA&amp;surface=code&amp;experimental" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_33_1" name="__dcb_33" type="radio"><input id="__dcb_33_2" name="__dcb_33" type="radio"><div class="tabbed-labels"><label for="__dcb_33_1">DCB notation</label><label for="__dcb_33_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Courses (complete)&quot;
 
 // Types
 tag type CourseId = string
