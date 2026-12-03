@@ -80,6 +80,12 @@ In this case, the token can be derived from the name of the handler and the [Seq
 
 If the token was used already, the reaction exists and the handler can continue with the next Event. This should be checked before any other constraint, because the reaction itself might violate one of them. If the append fails because of the [Append Condition](../specification.md#append-condition), the handler can rebuild the Decision Model to find out whether the reaction exists already or whether another constraint is affected.
 
+The token only prevents duplicates, it doesn't tell the handler where to resume. For that, the handler has to store the position of the last Event it processed, for example in its own database. It must do so _after_ appending the reaction: if it is interrupted in between, it processes the Event again and the token prevents the duplicate. The other way around, the reaction would be lost.
+
+!!! note
+
+    Some Event Stores can store the position of the processed Event atomically with the new Events. If the handler resumes from that position, and the Event Store rejects positions that were stored already, the token is not needed. This feature is not part of the [specification](../specification.md).
+
 ## Conclusion
 
 This example demonstrates, how DCB allows to enforce constraints that are not directly related to the domain.
