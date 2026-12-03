@@ -72,6 +72,14 @@ command PlaceOrder(orderId: OrderId, idempotencyToken: IdempotencyToken) {
 
 Of course, the example can be extended to also ensure uniqueness of the  `orderId` and/or to allow a token to be reused once the order was placed.
 
+### Events caused by other Events
+
+The token doesn't have to be random, and it doesn't have to come from a client. The same approach works for an Event handler that reacts to an Event by appending new ones: if the handler is interrupted before it stored its progress, it will process the same Event again and must not append its reaction a second time.
+
+In this case, the token can be derived from the name of the handler and the [Sequence Position](../specification.md#sequence-position) of the Event that caused the reaction, for example `reaction:request-payment:1234`. The name of the handler is important, because otherwise multiple handlers reacting to the same Event would block each other.
+
+If the token was used already, the reaction exists and the handler can continue with the next Event. This should be checked before any other constraint, because the reaction itself might violate one of them. If the append fails because of the [Append Condition](../specification.md#append-condition), the handler can rebuild the Decision Model to find out whether the reaction exists already or whether another constraint is affected.
+
 ## Conclusion
 
 This example demonstrates, how DCB allows to enforce constraints that are not directly related to the domain.
