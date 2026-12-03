@@ -1087,6 +1087,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="DCB approach">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#events-caused-by-other-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events caused by other Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1583,6 +1600,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="DCB approach">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#events-caused-by-other-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events caused by other Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1720,6 +1754,10 @@ command PlaceOrder(orderId: OrderId, idempotencyToken: IdempotencyToken) {
 <span class="dcb-line">  }</span></details><span class="dcb-line">}</span>
 <span class="dcb-line"></span></code></pre></div><div class="tabbed-block"><div class="dcb-boundary"><p class="dcb-boundary__command"><code>PlaceOrder</code> <span class="dcb-boundary__summary">reads 1 type, 1 tag</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>tokenUsed</code></td><td><code>OrderPlaced</code></td><td><code>IdempotencyToken:{idempotencyToken}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>OrderId:{orderId}</code>, <code>IdempotencyToken:{idempotencyToken}</code></p></div></div></div></div></div>
 <p>Of course, the example can be extended to also ensure uniqueness of the  <code>orderId</code> and/or to allow a token to be reused once the order was placed.</p>
+<h3 id="events-caused-by-other-events">Events caused by other Events</h3>
+<p>The token doesn't have to be random, and it doesn't have to come from a client. The same approach works for an Event handler that reacts to an Event by appending new ones: if the handler is interrupted before it stored its progress, it will process the same Event again and must not append its reaction a second time.</p>
+<p>In this case, the token can be derived from the name of the handler and the <a href="../../specification/#sequence-position">Sequence Position</a> of the Event that caused the reaction, for example <code>reaction:request-payment:1234</code>. The name of the handler is important, because otherwise multiple handlers reacting to the same Event would block each other.</p>
+<p>If the token was used already, the reaction exists and the handler can continue with the next Event. This should be checked before any other constraint, because the reaction itself might violate one of them. If the append fails because of the <a href="../../specification/#append-condition">Append Condition</a>, the handler can rebuild the Decision Model to find out whether the reaction exists already or whether another constraint is affected.</p>
 <h2 id="conclusion">Conclusion</h2>
 <p>This example demonstrates, how DCB allows to enforce constraints that are not directly related to the domain.</p>
 <p><strong>Note:</strong> This example is about preventing <em>accidental</em> re-submissions. The <a href="../opt-in-token/">Opt-In Token example</a> demonstrates how to prevent <em>fraudulent</em> manipulation.</p>
