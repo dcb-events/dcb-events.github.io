@@ -58,19 +58,19 @@ command ReviewProduct(productId: ProductId, customerId: CustomerId, rating: Rati
 
   scenarios {
     scenario "Review a product twice" {
-      given ProductReviewed { productId: "p1", customerId: "c1", rating: 4 }
+      given ProductReviewed { productId: "p1", customerId: "c1" }
       when ReviewProduct { productId: "p1", customerId: "c1", rating: 5 }
       then rejected "Customer already reviewed this product"
     }
 
     scenario "Review a product another customer has reviewed" {
-      given ProductReviewed { productId: "p1", customerId: "c2", rating: 4 }
+      given ProductReviewed { productId: "p1", customerId: "c2" }
       when ReviewProduct { productId: "p1", customerId: "c1", rating: 5 }
       then ProductReviewed { productId: "p1", customerId: "c1", rating: 5 }
     }
 
     scenario "Review another product" {
-      given ProductReviewed { productId: "p2", customerId: "c1", rating: 4 }
+      given ProductReviewed { productId: "p2", customerId: "c1" }
       when ReviewProduct { productId: "p1", customerId: "c1", rating: 5 }
       then ProductReviewed { productId: "p1", customerId: "c1", rating: 5 }
     }
@@ -95,6 +95,25 @@ projection ProductBoughtByCustomer (tag productId: ProductId, tag customerId: Cu
   on OrderPlaced => set true
 }
 
+command PlaceOrder(customerId: CustomerId, lines: OrderLine[]) {
+  require lines is not empty
+    else reject "Order is empty"
+
+  emit OrderPlaced { customerId, lines }
+
+  scenarios {
+    scenario "Place an order" {
+      when PlaceOrder { customerId: "c1", lines: [{ productId: "p1", quantity: 1 }] }
+      then OrderPlaced { customerId: "c1", lines: [{ productId: "p1", quantity: 1 }] }
+    }
+
+    scenario "Place an empty order" {
+      when PlaceOrder { customerId: "c1", lines: [] }
+      then rejected "Order is empty"
+    }
+  }
+}
+
 command ReviewProduct(productId: ProductId, customerId: CustomerId, rating: Rating) {
   require ProductBoughtByCustomer(productId, customerId) is true
     else reject "Only customers who bought the product can review it"
@@ -106,21 +125,21 @@ command ReviewProduct(productId: ProductId, customerId: CustomerId, rating: Rati
   scenarios {
     scenario "Review a product twice" {
       given OrderPlaced { customerId: "c1", lines: [{ productId: "p1", quantity: 1 }] }
-      and ProductReviewed { productId: "p1", customerId: "c1", rating: 4 }
+      and ProductReviewed { productId: "p1", customerId: "c1" }
       when ReviewProduct { productId: "p1", customerId: "c1", rating: 5 }
       then rejected "Customer already reviewed this product"
     }
 
     scenario "Review a product another customer has reviewed" {
       given OrderPlaced { customerId: "c1", lines: [{ productId: "p1", quantity: 1 }] }
-      and ProductReviewed { productId: "p1", customerId: "c2", rating: 4 }
+      and ProductReviewed { productId: "p1", customerId: "c2" }
       when ReviewProduct { productId: "p1", customerId: "c1", rating: 5 }
       then ProductReviewed { productId: "p1", customerId: "c1", rating: 5 }
     }
 
     scenario "Review another product" {
       given OrderPlaced { customerId: "c1", lines: [{ productId: "p1", quantity: 1 }, { productId: "p2", quantity: 2 }] }
-      and ProductReviewed { productId: "p2", customerId: "c1", rating: 4 }
+      and ProductReviewed { productId: "p2", customerId: "c1" }
       when ReviewProduct { productId: "p1", customerId: "c1", rating: 5 }
       then ProductReviewed { productId: "p1", customerId: "c1", rating: 5 }
     }
@@ -196,7 +215,7 @@ command DelistProduct(productId: ProductId) {
     }
 
     scenario "Delist a product that was reviewed" {
-      given ProductReviewed { productId: "p1", customerId: "c1", rating: 4 }
+      given ProductReviewed { productId: "p1", customerId: "c1" }
       when DelistProduct { productId: "p1" }
       then ProductDelisted { productId: "p1" }
     }

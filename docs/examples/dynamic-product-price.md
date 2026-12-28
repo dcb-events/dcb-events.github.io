@@ -28,7 +28,7 @@ There are several potential strategies to solve this without DCB:
 
 ## DCB approach
 
-With DCB the challenge can be solved without any specific [Tags](../specification.md#tag) (except for the `ProductId:<id>` tag):
+With DCB the challenge can be solved with a single [Tag](../specification.md#tag) in the Query, `ProductId:<id>`:
 
 ### Feature 1: Order single product
 
@@ -49,6 +49,26 @@ event ProductOrdered { tag productId: ProductId, price: Money }
 
 projection ProductPrice (tag productId: ProductId): Money = null {
   on ProductDefined => set event.data.price
+}
+
+command DefineProduct(productId: ProductId, price: Money) {
+  require ProductPrice(productId) is empty
+    else reject "Product already exists"
+
+  emit ProductDefined { productId, price }
+
+  scenarios {
+    scenario "Define product with new id" {
+      when DefineProduct { productId: "p1", price: 123 }
+      then ProductDefined { productId: "p1", price: 123 }
+    }
+
+    scenario "Define product with existing id" {
+      given ProductDefined { productId: "p1", price: 123 }
+      when DefineProduct { productId: "p1", price: 100 }
+      then rejected "Product already exists"
+    }
+  }
 }
 
 command OrderProduct(productId: ProductId, displayedPrice: Money) {
@@ -79,138 +99,156 @@ Complexity increases if the product price can be changed and previous prices sha
 
 ![dynamic product price example 2](img/dynamic-product-price-02.png)
 
-The `ProductPrice` projection now determines all prices that are valid at the time of the order: the price that was in effect 10 minutes ago, and every price that was set since then. Because that depends on the age of each Event, it is written as a scripted projection that takes the current time (`now`) after its Tag. The Query now covers `ProductPriceChanged` Events, too – so a price change that happens in the meantime makes the order fail.
+The `ChangeProductPrice` command records the price it replaces along with the time until which that price stays valid: 10 minutes from now (`now + 10m`).
+
+`ProductPrice` still holds the current price of a product. The new `ProductReplacedPrice` projection has two Tags, the product and the price change, so it holds one replaced price per change. `OrderProduct` accepts the current price or _any_ replaced price that is still valid. For that it reads `ProductReplacedPrice(productId, *)`, i.e. all price changes of the product, see [open reads](../notation/index.md#open-reads). The Tag of the price change only tells the replaced prices apart, the Query filters by the product alone. The Query now covers `ProductPriceChanged` Events, too – so a price change that happens in the meantime makes the order fail.
 
 !!! note
 
-    The playground has neither a clock nor Event metadata, so time is part of the data in this example: `ProductDefined` and `ProductPriceChanged` carry the minute they were recorded at (`at`), and the `OrderProduct` command is passed the current minute (`now`). Typically, a timestamp representing the Event's recording time is stored within the Event's payload or metadata, and it is compared to the current date to determine the Event's age in the decision model.
+    The notation has no clock, so [time is data](../notation/index.md#time): the commands are passed the current time (`now`), and the Event stores when a price expires instead of relying on its recording time. That keeps the decision model deterministic, and a later change of the grace period only affects new price changes.
 
-````dcb id="dynamic_product_price_02" extends="dynamic_product_price_01"
+```dcb id="dynamic_product_price_02" extends="dynamic_product_price_01"
 model "Dynamic product price (grace period)"
 
-type Minute = integer
+tag type PriceChangeId = string
+record ReplacedPrice { price: Money, validUntil: datetime }
 
-event ProductDefined { tag productId: ProductId, price: Money, at: Minute }
-event ProductPriceChanged { tag productId: ProductId, newPrice: Money, at: Minute }
+event ProductPriceChanged { tag productId: ProductId, tag priceChangeId: PriceChangeId, newPrice: Money, oldPrice: Money, oldPriceValidUntil: datetime }
 
-scripted projection ProductPrice (tag productId: ProductId, now: Minute): Money[] {
-  initialState []
-  on ProductDefined => ```[event.data.price]```
-  on ProductPriceChanged => ```args.now - event.data.at <= 10 ? [...state, event.data.newPrice] : [event.data.newPrice]```
+projection ProductPrice (tag productId: ProductId): Money = null {
+  on ProductDefined => set event.data.price
+  on ProductPriceChanged => set event.data.newPrice
 }
 
-command OrderProduct(productId: ProductId, displayedPrice: Money, now: Minute) {
-  require ProductPrice(productId, now) contains displayedPrice
+projection ProductReplacedPrice (tag productId: ProductId, tag priceChangeId: PriceChangeId): ReplacedPrice = null {
+  on ProductPriceChanged => set { price: event.data.oldPrice, validUntil: event.data.oldPriceValidUntil }
+}
+
+command ChangeProductPrice(productId: ProductId, priceChangeId: PriceChangeId, newPrice: Money, now: datetime) {
+  require ProductPrice(productId) is not empty
+    else reject "Product does not exist"
+
+  emit ProductPriceChanged { productId, priceChangeId, newPrice, oldPrice: ProductPrice(productId), oldPriceValidUntil: now + 10m }
+
+  scenarios {
+    scenario "Change price of a product" {
+      given ProductDefined { productId: "p1", price: 123 }
+      when ChangeProductPrice { productId: "p1", priceChangeId: "c1", newPrice: 134, now: "2026-01-01T12:00:00Z" }
+      then ProductPriceChanged { productId: "p1", priceChangeId: "c1", newPrice: 134, oldPrice: 123, oldPriceValidUntil: "2026-01-01T12:10:00Z" }
+    }
+
+    scenario "Change price of a non-existing product" {
+      when ChangeProductPrice { productId: "p0", priceChangeId: "c1", newPrice: 134 }
+      then rejected "Product does not exist"
+    }
+  }
+}
+
+command OrderProduct(productId: ProductId, displayedPrice: Money, now: datetime) {
+  require ProductPrice(productId) == displayedPrice or any(ProductReplacedPrice(productId, *) where value.price == displayedPrice and value.validUntil > now) is true
     else reject "Price is no longer valid"
 
   emit ProductOrdered { productId, price: displayedPrice }
 
   scenarios {
     scenario "Order product with invalid displayed price" {
-      given ProductDefined { productId: "p1", price: 123, at: 100 }
-      when OrderProduct { productId: "p1", displayedPrice: 100, now: 100 }
-      then rejected "Price is no longer valid"
-    }
-
-    scenario "Order product with valid displayed price" {
-      given ProductDefined { productId: "p1", price: 123, at: 100 }
-      when OrderProduct { productId: "p1", displayedPrice: 123, now: 100 }
-      then ProductOrdered { productId: "p1", price: 123 }
-    }
-
-    scenario "Order product with a displayed price that was never valid" {
-      given ProductDefined { productId: "p1", price: 123, at: 80 }
-      when OrderProduct { productId: "p1", displayedPrice: 100, now: 100 }
+      given ProductDefined { productId: "p1", price: 123 }
+      when OrderProduct { productId: "p1", displayedPrice: 100, now: "2026-01-01T12:00:00Z" }
       then rejected "Price is no longer valid"
     }
 
     scenario "Order product with a price that was changed more than 10 minutes ago" {
-      given ProductDefined { productId: "p1", price: 123, at: 80 }
-      and ProductPriceChanged { productId: "p1", newPrice: 134, at: 80 }
-      when OrderProduct { productId: "p1", displayedPrice: 123, now: 100 }
+      given ProductDefined { productId: "p1", price: 123 }
+      and ProductPriceChanged { productId: "p1", priceChangeId: "c1", newPrice: 134, oldPrice: 123, oldPriceValidUntil: "2026-01-01T12:10:00Z" }
+      when OrderProduct { productId: "p1", displayedPrice: 123, now: "2026-01-01T12:11:00Z" }
       then rejected "Price is no longer valid"
     }
 
-    scenario "Order product with initial valid price" {
-      given ProductDefined { productId: "p1", price: 123, at: 80 }
-      when OrderProduct { productId: "p1", displayedPrice: 123, now: 100 }
+    scenario "Order product with a price that was changed less than 10 minutes ago" {
+      given ProductDefined { productId: "p1", price: 123 }
+      and ProductPriceChanged { productId: "p1", priceChangeId: "c1", newPrice: 134, oldPrice: 123, oldPriceValidUntil: "2026-01-01T12:10:00Z" }
+      when OrderProduct { productId: "p1", displayedPrice: 123, now: "2026-01-01T12:09:00Z" }
       then ProductOrdered { productId: "p1", price: 123 }
     }
 
-    scenario "Order product with a price that was changed less than 10 minutes ago" {
-      given ProductDefined { productId: "p1", price: 123, at: 80 }
-      and ProductPriceChanged { productId: "p1", newPrice: 134, at: 91 }
-      when OrderProduct { productId: "p1", displayedPrice: 123, now: 100 }
+    scenario "Order product with a price that was changed twice within 10 minutes" {
+      given ProductDefined { productId: "p1", price: 123 }
+      and ProductPriceChanged { productId: "p1", priceChangeId: "c1", newPrice: 134, oldPrice: 123, oldPriceValidUntil: "2026-01-01T12:10:00Z" }
+      and ProductPriceChanged { productId: "p1", priceChangeId: "c2", newPrice: 145, oldPrice: 134, oldPriceValidUntil: "2026-01-01T12:15:00Z" }
+      when OrderProduct { productId: "p1", displayedPrice: 123, now: "2026-01-01T12:09:00Z" }
       then ProductOrdered { productId: "p1", price: 123 }
     }
 
     scenario "Order product with valid new price" {
-      given ProductDefined { productId: "p1", price: 123, at: 80 }
-      and ProductPriceChanged { productId: "p1", newPrice: 134, at: 91 }
-      when OrderProduct { productId: "p1", displayedPrice: 134, now: 100 }
+      given ProductDefined { productId: "p1", price: 123 }
+      and ProductPriceChanged { productId: "p1", priceChangeId: "c1", newPrice: 134, oldPrice: 123, oldPriceValidUntil: "2026-01-01T12:10:00Z" }
+      when OrderProduct { productId: "p1", displayedPrice: 134, now: "2026-01-01T12:09:00Z" }
       then ProductOrdered { productId: "p1", price: 134 }
     }
   }
 }
-````
+```
 
 ### Feature 3: Multiple products (shopping cart)
 
 The previous stages could be implemented with a traditional Event-Sourced Aggregate in theory.
 But with the requirement to be able to order *multiple products at once* with a dynamic price, the flexibility of DCB shines.
 
-The `OrderProducts` command replaces `OrderProduct`: it reads the `ProductPrice` projection once for every item in the cart (`each items.productId`) and checks each displayed price against the valid prices of that product. The "Consistency boundary" tab shows the result: one Query Item per ordered product, and a `ProductsOrdered` Event that is tagged with the `ProductId` of every product it contains. All products are covered by a single decision – if the price of any of them changes in the meantime, the whole order fails:
+The `OrderProducts` command replaces `OrderProduct`: it checks each item of the cart in a [`for each`](../notation/index.md#loops) loop, by the same rule as before, and rejects the whole order if one of the prices is not valid. The "Consistency boundary" tab shows the result: one Query Item per ordered product, and a `ProductsOrdered` Event that is tagged with the `ProductId` of every product it contains. All products are covered by a single decision – if the price of any of them changes in the meantime, the whole order fails:
 
-````dcb id="dynamic_product_price_03" extends="dynamic_product_price_02" removes="command OrderProduct, event ProductOrdered"
+```dcb id="dynamic_product_price_03" extends="dynamic_product_price_02" removes="command OrderProduct, event ProductOrdered"
 model "Dynamic product price (shopping cart)"
 
 record Item { productId: ProductId, price: Money }
 
 event ProductsOrdered { items: Item[] tag each productId }
 
-command OrderProducts(items: Item[], now: Minute) {
-  require ProductPrice(each items.productId, now) contains items.price
-    else reject "Price is no longer valid"
+command OrderProducts(items: Item[], now: datetime) {
+  require items is not empty
+    else reject "Cart is empty"
+
+  for each item in items {
+    if ProductPrice(item.productId) != item.price and any(ProductReplacedPrice(item.productId, *) where value.price == item.price and value.validUntil > now) is false => reject "Price is no longer valid"
+  }
 
   emit ProductsOrdered { items }
 
   scenarios {
-    scenario "Order product with a displayed price that was never valid" {
-      given ProductDefined { productId: "p1", price: 123, at: 80 }
-      when OrderProducts { items: [{ productId: "p1", price: 100 }], now: 100 }
-      then rejected "Price is no longer valid"
+    scenario "Order an empty cart" {
+      when OrderProducts { items: [] }
+      then rejected "Cart is empty"
     }
 
-    scenario "Order product with a price that was changed more than 10 minutes ago" {
-      given ProductDefined { productId: "p1", price: 123, at: 80 }
-      and ProductPriceChanged { productId: "p1", newPrice: 134, at: 80 }
-      when OrderProducts { items: [{ productId: "p1", price: 123 }], now: 100 }
+    scenario "Order product with a displayed price that was never valid" {
+      given ProductDefined { productId: "p1", price: 123 }
+      when OrderProducts { items: [{ productId: "p1", price: 100 }], now: "2026-01-01T12:00:00Z" }
       then rejected "Price is no longer valid"
     }
 
     scenario "Order product with initial valid price" {
-      given ProductDefined { productId: "p1", price: 123, at: 80 }
-      when OrderProducts { items: [{ productId: "p1", price: 123 }], now: 100 }
+      given ProductDefined { productId: "p1", price: 123 }
+      when OrderProducts { items: [{ productId: "p1", price: 123 }], now: "2026-01-01T12:00:00Z" }
       then ProductsOrdered { items: [{ productId: "p1", price: 123 }] }
     }
 
-    scenario "Order product with a price that was changed less than 10 minutes ago" {
-      given ProductDefined { productId: "p1", price: 123, at: 80 }
-      and ProductPriceChanged { productId: "p1", newPrice: 134, at: 91 }
-      when OrderProducts { items: [{ productId: "p1", price: 123 }], now: 100 }
-      then ProductsOrdered { items: [{ productId: "p1", price: 123 }] }
+    scenario "Order multiple products, one of them with a price that was changed more than 10 minutes ago" {
+      given ProductDefined { productId: "p1", price: 123 }
+      and ProductPriceChanged { productId: "p1", priceChangeId: "c1", newPrice: 134, oldPrice: 123, oldPriceValidUntil: "2026-01-01T12:10:00Z" }
+      and ProductDefined { productId: "p2", price: 321 }
+      when OrderProducts { items: [{ productId: "p1", price: 123 }, { productId: "p2", price: 321 }], now: "2026-01-01T12:11:00Z" }
+      then rejected "Price is no longer valid"
     }
 
     scenario "Order multiple products with valid prices" {
-      given ProductDefined { productId: "p1", price: 123, at: 80 }
-      and ProductPriceChanged { productId: "p1", newPrice: 134, at: 91 }
-      and ProductDefined { productId: "p2", price: 321, at: 92 }
-      when OrderProducts { items: [{ productId: "p1", price: 123 }, { productId: "p2", price: 321 }], now: 100 }
+      given ProductDefined { productId: "p1", price: 123 }
+      and ProductPriceChanged { productId: "p1", priceChangeId: "c1", newPrice: 134, oldPrice: 123, oldPriceValidUntil: "2026-01-01T12:10:00Z" }
+      and ProductDefined { productId: "p2", price: 321 }
+      when OrderProducts { items: [{ productId: "p1", price: 123 }, { productId: "p2", price: 321 }], now: "2026-01-01T12:09:00Z" }
       then ProductsOrdered { items: [{ productId: "p1", price: 123 }, { productId: "p2", price: 321 }] }
     }
   }
 }
-````
+```
 
 ## Conclusion
 

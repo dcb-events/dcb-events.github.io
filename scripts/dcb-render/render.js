@@ -12,15 +12,17 @@
 //
 // An excerpt shows some definitions of a model rendered before it ("command OrderProduct,
 // event ProductOrdered"), cut from its canonical source, so a snippet is checked without being
-// a complete model. A fragment is any text, only highlighted: for syntax that is not a whole
+// a complete model. A projection of a group is named with it ("projection Course.capacity").
+// A fragment is any text, only highlighted: for syntax that is not a whole
 // definition. A model's `surface: "code"` makes its link open the playground's code view, and a
 // model using what the playground keeps behind its experimental flag opens with the flag on.
 //
 // A block with `extends` holds only what changes: every definition it declares replaces the
 // parent's definition of the same kind and name in place. Scenarios merge by name: a redefined
 // command or projection keeps the parent's scenarios, a restated one (same name) replaces the
-// parent's, and new ones are added. Everything else is inherited, except what `removes` lists ("command OrderProduct, event
-// ProductOrdered"). A definition that is both removed and declared again replaces the parent's
+// parent's, and new ones are added. A redefined group replaces the parent's as a whole, with its
+// projections and their scenarios. Everything else is inherited, except what `removes` lists
+// ("command OrderProduct, event ProductOrdered"). A definition that is both removed and declared again replaces the parent's
 // entirely, without inheriting its scenarios. The rendered notation is always the complete model, printed
 // canonically, with the lines that differ from the parent marked.
 //
@@ -78,7 +80,7 @@ function seedRandom(seedText) {
 // ---------- merging ----------
 
 const KIND_OF_KEYWORD = {
-  type: 'custom-type-definition', enum: 'custom-type-definition', record: 'custom-type-definition', event: 'event-definition', entity: 'entity-definition',
+  type: 'custom-type-definition', enum: 'custom-type-definition', record: 'custom-type-definition', event: 'event-definition', group: 'group-definition',
   projection: 'projection-definition', command: 'command-definition',
 };
 
@@ -95,12 +97,15 @@ function definitionKeys(list, what) {
 
 const removedKeys = (block) => definitionKeys(block.removes, `block "${block.id}" removes`);
 
-// The lines a definition occupies, including the annotations (`@feature(…)`) above it.
-function definitionRanges(lines, parsed) {
+// The lines a definition occupies, including the annotations (`@feature(…)`) and the
+// description (`/// …`) above it. The projections of a group are part of the group, and only
+// listed on their own (as "Course.capacity") with `grouped`.
+function definitionRanges(lines, parsed, { grouped = false } = {}) {
   const ranges = new Map();
   for (const span of parsed.spans) {
+    if (span.group && !grouped) continue;
     let first = span.line;
-    while (first > 1 && /^\s*@/.test(lines[first - 2])) first--;
+    while (first > 1 && /^\s*(@|\/\/\/)/.test(lines[first - 2])) first--;
     ranges.set(`${span.kind} ${span.name}`, { first, last: span.endLine });
   }
   return ranges;
@@ -271,7 +276,7 @@ function changedLines(base, lines) {
 // tokens. Returns `[class, text]` runs that concatenate back to `text`; class is null for
 // what the editor leaves uncoloured.
 const [lexSource, KEYWORDS, STATEMENTS, BASE_TYPES] = vm.runInContext(
-  '[lexSource, SOURCE_KEYWORDS, SOURCE_STATEMENTS, SOURCE_BASE_TYPES]', playground);
+  '[lexSource, SOURCE_KEYWORDS, SOURCE_STATEMENTS, SOURCE_BUILT_IN_TYPES]', playground);
 
 function highlight(text) {
   const starts = [0];
@@ -297,7 +302,7 @@ function highlight(text) {
     const following = tokens[i + 1];
     let cls = null;
     if (token.t === 'string') cls = 'string';
-    else if (token.t === 'number') cls = 'number';
+    else if (token.t === 'number' || token.t === 'duration') cls = 'number';
     else if (token.t === 'code') cls = 'code';
     else if (token.t === 'punct' && token.v === '@' && following && following.t === 'ident') cls = 'annotation';
     else if (token.t === 'ident') {
@@ -419,9 +424,24 @@ const tagHtml = (tag) => {
 };
 const listHtml = (values, render, empty) => (values.length ? values.map(render).join(', ') : empty);
 
+// The key of an inline read sorts its tags by name. This puts them (and the ones of a read
+// nested in it) back into the order the projection declares, which is the order they are written in.
+function inDeclaredOrder(model, value) {
+  if (Array.isArray(value)) return value.map((one) => inDeclaredOrder(model, one));
+  if (value === null || typeof value !== 'object') return value;
+  const out = Object.fromEntries(Object.entries(value).map(([key, one]) => [key, inDeclaredOrder(model, one)]));
+  const definition = out.projection && playground.projectionsOf(model)[out.projection];
+  if (definition && out.tags && !Array.isArray(out.tags)) {
+    const order = (definition.tags || []).map((tag) => tag.name);
+    out.tags = Object.fromEntries(Object.entries(out.tags).sort(([a], [b]) => order.indexOf(a) - order.indexOf(b)));
+  }
+  return out;
+}
+
 // A Query Item is named by its alias, or, for a read written in place, by the read as written:
 // CourseStatus(courseId).
-const readLabel = (item) => item.alias || playground.operandText(JSON.parse(item.inline));
+const readLabel = (model, item) => item.alias
+  || playground.operandText(inDeclaredOrder(model, JSON.parse(item.inline)));
 
 function boundaryHtml(model) {
   const sections = Object.entries(model['command-definitions']).map(([name, body]) => {
@@ -438,7 +458,7 @@ function boundaryHtml(model) {
     const several = summary.queries.length > 1;
     const rows = summary.items.map((item) => '<tr>'
       + (several ? `<td>${queryOf.get(item) || ''}</td>` : '')
-      + `<td><code>${escapeHtml(readLabel(item))}</code>${item.fannedOut ? ' (one per element)' : ''}</td>`
+      + `<td><code>${escapeHtml(readLabel(model, item))}</code>${item.fannedOut ? ' (one per element)' : ''}</td>`
       + `<td>${listHtml(item.types, (t) => `<code>${escapeHtml(t)}</code>`, 'any type')}</td>`
       + `<td>${listHtml(item.tags, tagHtml, 'none')}</td>`
       + '</tr>').join('');
@@ -467,7 +487,7 @@ function renderExcerpt(block, parents) {
   const source = parents[block.excerpt];
   if (source === undefined) throw new BuildError(`excerpt of "${block.excerpt}", which is not defined before it`);
   const lines = source.split('\n');
-  const ranges = definitionRanges(lines, playground.parseModelSource(source));
+  const ranges = definitionRanges(lines, playground.parseModelSource(source), { grouped: true });
   const keys = definitionKeys(block.show, `excerpt of "${block.excerpt}"`);
   if (!keys.length) throw new BuildError(`excerpt of "${block.excerpt}" shows nothing, name definitions in show="…"`);
   const out = [];
@@ -477,7 +497,8 @@ function renderExcerpt(block, parents) {
     if (!range) throw new BuildError(`excerpt of "${block.excerpt}" shows ${key}, which that model does not define`);
     const oneLine = range.first === range.last;
     if (out.length && !(oneLine && previousWasLine)) out.push('');
-    out.push(...lines.slice(range.first - 1, range.last));
+    const indent = lines[range.first - 1].search(/\S/);
+    out.push(...lines.slice(range.first - 1, range.last).map((line) => line.slice(indent)));
     previousWasLine = oneLine;
   }
   return { notationHtml: notationHtml(out.join('\n'), null, { foldScenarios: true }) };

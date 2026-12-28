@@ -45,6 +45,7 @@ This example is the most simple one just checking whether a given username is cl
 ```dcb id="unique_username_01"
 model "Unique username"
 
+@sensitive
 tag type Username = string
 
 event AccountRegistered { tag username: Username }
@@ -78,7 +79,7 @@ command RegisterAccount(username: Username) {
 
 !!! note
 
-    To keep the example simple, we use the `username` directly as value for the Tag (e.g. `Username:u1`). In a real implementation, you probably would want to hash the value. And, more importantly, normalize it such that the usernames `jamesbond` and `JamesBond` are considered equal
+    A username is personal data, so it should not end up in the Event Store as a plain Tag like `Username:u1`. [`@sensitive`](../notation/reference.md#sensitive) says so in the model: a real implementation has to hash the value. And, more importantly, it has to normalize it before the command is handled, such that the usernames `jamesbond` and `JamesBond` are considered equal
 
 ### Feature 2: Release usernames
 
@@ -113,23 +114,48 @@ command RegisterAccount(username: Username) {
     }
   }
 }
+
+command CloseAccount(username: Username) {
+  require UsernameTaken(username) is true
+    else reject "Username is not in use"
+
+  emit AccountClosed { username }
+
+  scenarios {
+    scenario "Close account" {
+      given AccountRegistered { username: "u1" }
+      when CloseAccount { username: "u1" }
+      then AccountClosed { username: "u1" }
+    }
+
+    scenario "Close an account that is already closed" {
+      given AccountRegistered { username: "u1" }
+      and AccountClosed { username: "u1" }
+      when CloseAccount { username: "u1" }
+      then rejected "Username is not in use"
+    }
+  }
+}
 ```
 
 ### Feature 3: Allow changing of usernames
 
 This example extends the previous one to show how the username of an active account could be changed.
 
-The `ChangeUsername` command releases the old username and claims the new one, so it records two Events: `UsernameReleased` and `UsernameClaimed`. Each of them is about a single username, which keeps the `UsernameTaken` projection simple. The command reads that projection for both usernames, so a single decision covers both of them (see the "Consistency boundary" tab): if either username is claimed or released in the meantime, the change fails.
+The `UsernameChanged` Event affects two usernames, so it is tagged with both of them. The `UsernameTaken` projection sees it for the old _and_ for the new one, and a [conditional handler](../notation/index.md#conditional-handlers) tells them apart: the old username is released, the new one is claimed.
+
+The `ChangeUsername` command reads that projection for both usernames, so a single decision covers both of them (see the "Consistency boundary" tab): if either username is claimed or released in the meantime, the change fails.
 
 ```dcb id="unique_username_03" extends="unique_username_02"
-event UsernameReleased { tag username: Username }
-event UsernameClaimed { tag username: Username }
+event UsernameChanged { tag oldUsername: Username, tag newUsername: Username }
 
 projection UsernameTaken (tag username: Username): boolean = false {
   on AccountRegistered => set true
   on AccountClosed => set false
-  on UsernameReleased => set false
-  on UsernameClaimed => set true
+  on UsernameChanged {
+    if event.data.newUsername == username => set true
+    else if event.data.oldUsername == username => set false
+  }
 }
 
 command RegisterAccount(username: Username) {
@@ -143,16 +169,14 @@ command RegisterAccount(username: Username) {
   scenarios {
     scenario "Register account with a username that was previously used and then changed" {
       given AccountRegistered { username: "u1" }
-      and UsernameReleased { username: "u1" }
-      and UsernameClaimed { username: "u1changed" }
+      and UsernameChanged { oldUsername: "u1", newUsername: "u1changed" }
       when RegisterAccount { username: "u1" }
       then AccountRegistered { username: "u1" }
     }
 
     scenario "Register account with a username that another username was changed to" {
       given AccountRegistered { username: "u1" }
-      and UsernameReleased { username: "u1" }
-      and UsernameClaimed { username: "u1changed" }
+      and UsernameChanged { oldUsername: "u1", newUsername: "u1changed" }
       when RegisterAccount { username: "u1changed" }
       then rejected "Username is already taken"
     }
@@ -165,15 +189,13 @@ command ChangeUsername(username: Username, newUsername: Username) {
   require UsernameTaken(newUsername) is false
     else reject "Username is already taken"
 
-  emit UsernameReleased { username }
-  emit UsernameClaimed { username: newUsername }
+  emit UsernameChanged { oldUsername: username, newUsername }
 
   scenarios {
     scenario "Change username" {
       given AccountRegistered { username: "u1" }
       when ChangeUsername { username: "u1", newUsername: "u1changed" }
-      then UsernameReleased { username: "u1" }
-      and UsernameClaimed { username: "u1changed" }
+      then UsernameChanged { oldUsername: "u1", newUsername: "u1changed" }
     }
 
     scenario "Change username to a claimed username" {
@@ -198,137 +220,115 @@ This example extends the previous one to show how a username can be reserved for
 
 !!! note
 
-    The decision depends on the current date, so it is passed in with the command (`today`), and the Events record when they happened in their payload (`closedOn`, `releasedOn`). That keeps the decision model deterministic: it compares the two to determine the Event's age. Representing dates as day numbers is a simplification, typically this would be a timestamp.
+    The decision depends on the current time, so it is passed in with the command (`now`), and the Events record when they happened in their payload (`closedAt`, `changedAt`). That keeps the decision model deterministic: it compares the two to determine the Event's age. See [time](../notation/index.md#time) in the notation guide.
 
-The `UsernameReleasedOn` projection keeps the day a username was last released, and the derived projection `UsernameRetainedUntil` adds the retention period of three days to it. Both commands only accept a username once that day has passed.
+The `UsernameReleasedAt` projection keeps the time a username was last released, and the derived projection `UsernameRetainedUntil` adds the retention period of three days (`3d`) to it. Both commands only accept a username that was never released or whose retention period has passed.
 
 ```dcb id="unique_username_04" extends="unique_username_03"
-type Day = integer
+event AccountClosed { tag username: Username, closedAt: datetime }
+event UsernameChanged { tag oldUsername: Username, tag newUsername: Username, changedAt: datetime }
 
-event AccountClosed { tag username: Username, closedOn: Day }
-event UsernameReleased { tag username: Username, releasedOn: Day }
-
-// Starts far in the past, so a username that was never released is not retained
-projection UsernameReleasedOn (tag username: Username): Day = -1000 {
-  on AccountClosed => set event.data.closedOn
-  on UsernameReleased => set event.data.releasedOn
+projection UsernameReleasedAt (tag username: Username): datetime = null {
+  on AccountClosed => set event.data.closedAt
+  on UsernameChanged {
+    if event.data.oldUsername == username => set event.data.changedAt
+  }
 }
 
-derived projection UsernameRetainedUntil (tag username: Username): Day {
-  UsernameReleasedOn(username) + 3
+derived projection UsernameRetainedUntil (tag username: Username): datetime {
+  UsernameReleasedAt(username) + 3d
 }
 
-command RegisterAccount(username: Username, today: Day) {
+command RegisterAccount(username: Username, now: datetime) {
   require UsernameTaken(username) is false
     else reject "Username is already taken"
-  require UsernameRetainedUntil(username) < today
+  require UsernameRetainedUntil(username) is empty or UsernameRetainedUntil(username) <= now
     else reject "Username is already taken"
 
   emit AccountRegistered { username }
 
   scenarios {
-    scenario "Register account with claimed username" {
-      given AccountRegistered { username: "u1" }
-      when RegisterAccount { username: "u1", today: 10 }
-      then rejected "Username is already taken"
-    }
-
-    scenario "Register account with unused username" {
-      when RegisterAccount { username: "u1", today: 10 }
-      then AccountRegistered { username: "u1" }
-    }
-
     scenario "Register account with username of closed account" {
       given AccountRegistered { username: "u1" }
-      and AccountClosed { username: "u1", closedOn: 1 }
-      when RegisterAccount { username: "u1", today: 10 }
+      and AccountClosed { username: "u1", closedAt: "2026-01-01T12:00:00Z" }
+      when RegisterAccount { username: "u1", now: "2026-01-10T12:00:00Z" }
       then AccountRegistered { username: "u1" }
     }
 
     scenario "Register account with a username that was previously used and then changed" {
       given AccountRegistered { username: "u1" }
-      and UsernameReleased { username: "u1", releasedOn: 1 }
-      and UsernameClaimed { username: "u1changed" }
-      when RegisterAccount { username: "u1", today: 10 }
+      and UsernameChanged { oldUsername: "u1", newUsername: "u1changed", changedAt: "2026-01-01T12:00:00Z" }
+      when RegisterAccount { username: "u1", now: "2026-01-10T12:00:00Z" }
       then AccountRegistered { username: "u1" }
-    }
-
-    scenario "Register account with a username that another username was changed to" {
-      given AccountRegistered { username: "u1" }
-      and UsernameReleased { username: "u1", releasedOn: 1 }
-      and UsernameClaimed { username: "u1changed" }
-      when RegisterAccount { username: "u1changed", today: 10 }
-      then rejected "Username is already taken"
     }
 
     scenario "Register username of closed account before retention period" {
       given AccountRegistered { username: "u1" }
-      and AccountClosed { username: "u1", closedOn: 7 }
-      when RegisterAccount { username: "u1", today: 10 }
+      and AccountClosed { username: "u1", closedAt: "2026-01-07T12:01:00Z" }
+      when RegisterAccount { username: "u1", now: "2026-01-10T12:00:00Z" }
       then rejected "Username is already taken"
     }
 
     scenario "Register changed username before retention period" {
       given AccountRegistered { username: "u1" }
-      and UsernameReleased { username: "u1", releasedOn: 7 }
-      and UsernameClaimed { username: "u1changed" }
-      when RegisterAccount { username: "u1", today: 10 }
+      and UsernameChanged { oldUsername: "u1", newUsername: "u1changed", changedAt: "2026-01-07T12:01:00Z" }
+      when RegisterAccount { username: "u1", now: "2026-01-10T12:00:00Z" }
       then rejected "Username is already taken"
     }
 
     scenario "Register username of closed account after retention period" {
       given AccountRegistered { username: "u1" }
-      and AccountClosed { username: "u1", closedOn: 6 }
-      when RegisterAccount { username: "u1", today: 10 }
+      and AccountClosed { username: "u1", closedAt: "2026-01-07T12:00:00Z" }
+      when RegisterAccount { username: "u1", now: "2026-01-10T12:00:00Z" }
       then AccountRegistered { username: "u1" }
     }
 
     scenario "Register changed username after retention period" {
       given AccountRegistered { username: "u1" }
-      and UsernameReleased { username: "u1", releasedOn: 6 }
-      and UsernameClaimed { username: "u1changed" }
-      when RegisterAccount { username: "u1", today: 10 }
+      and UsernameChanged { oldUsername: "u1", newUsername: "u1changed", changedAt: "2026-01-07T12:00:00Z" }
+      when RegisterAccount { username: "u1", now: "2026-01-10T12:00:00Z" }
       then AccountRegistered { username: "u1" }
     }
   }
 }
 
-command ChangeUsername(username: Username, newUsername: Username, today: Day) {
+command CloseAccount(username: Username, now: datetime) {
+  require UsernameTaken(username) is true
+    else reject "Username is not in use"
+
+  emit AccountClosed { username, closedAt: now }
+
+  scenarios {
+    scenario "Close account" {
+      given AccountRegistered { username: "u1" }
+      when CloseAccount { username: "u1", now: "2026-01-10T12:00:00Z" }
+      then AccountClosed { username: "u1", closedAt: "2026-01-10T12:00:00Z" }
+    }
+  }
+}
+
+command ChangeUsername(username: Username, newUsername: Username, now: datetime) {
   require UsernameTaken(username) is true
     else reject "Username is not in use"
   require UsernameTaken(newUsername) is false
     else reject "Username is already taken"
-  require UsernameRetainedUntil(newUsername) < today
+  require UsernameRetainedUntil(newUsername) is empty or UsernameRetainedUntil(newUsername) <= now
     else reject "Username is already taken"
 
-  emit UsernameReleased { username, releasedOn: today }
-  emit UsernameClaimed { username: newUsername }
+  emit UsernameChanged { oldUsername: username, newUsername, changedAt: now }
 
   scenarios {
     scenario "Change username" {
       given AccountRegistered { username: "u1" }
-      when ChangeUsername { username: "u1", newUsername: "u1changed", today: 10 }
-      then UsernameReleased { username: "u1", releasedOn: 10 }
-      and UsernameClaimed { username: "u1changed" }
-    }
-
-    scenario "Change username to a claimed username" {
-      given AccountRegistered { username: "u1" }
-      and AccountRegistered { username: "u2" }
-      when ChangeUsername { username: "u1", newUsername: "u2", today: 10 }
-      then rejected "Username is already taken"
-    }
-
-    scenario "Change a username that is not in use" {
-      when ChangeUsername { username: "u1", newUsername: "u1changed", today: 10 }
-      then rejected "Username is not in use"
+      when ChangeUsername { username: "u1", newUsername: "u1changed", now: "2026-01-10T12:00:00Z" }
+      then UsernameChanged { oldUsername: "u1", newUsername: "u1changed", changedAt: "2026-01-10T12:00:00Z" }
     }
 
     scenario "Change username to one of a closed account before retention period" {
       given AccountRegistered { username: "u1" }
       and AccountRegistered { username: "u2" }
-      and AccountClosed { username: "u2", closedOn: 7 }
-      when ChangeUsername { username: "u1", newUsername: "u2", today: 10 }
+      and AccountClosed { username: "u2", closedAt: "2026-01-08T12:00:00Z" }
+      when ChangeUsername { username: "u1", newUsername: "u2", now: "2026-01-10T12:00:00Z" }
       then rejected "Username is already taken"
     }
   }
