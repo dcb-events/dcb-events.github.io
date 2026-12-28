@@ -424,9 +424,24 @@ const tagHtml = (tag) => {
 };
 const listHtml = (values, render, empty) => (values.length ? values.map(render).join(', ') : empty);
 
+// The key of an inline read sorts its tags by name. This puts them (and the ones of a read
+// nested in it) back into the order the projection declares, which is the order they are written in.
+function inDeclaredOrder(model, value) {
+  if (Array.isArray(value)) return value.map((one) => inDeclaredOrder(model, one));
+  if (value === null || typeof value !== 'object') return value;
+  const out = Object.fromEntries(Object.entries(value).map(([key, one]) => [key, inDeclaredOrder(model, one)]));
+  const definition = out.projection && playground.projectionsOf(model)[out.projection];
+  if (definition && out.tags && !Array.isArray(out.tags)) {
+    const order = (definition.tags || []).map((tag) => tag.name);
+    out.tags = Object.fromEntries(Object.entries(out.tags).sort(([a], [b]) => order.indexOf(a) - order.indexOf(b)));
+  }
+  return out;
+}
+
 // A Query Item is named by its alias, or, for a read written in place, by the read as written:
 // CourseStatus(courseId).
-const readLabel = (item) => item.alias || playground.operandText(JSON.parse(item.inline));
+const readLabel = (model, item) => item.alias
+  || playground.operandText(inDeclaredOrder(model, JSON.parse(item.inline)));
 
 function boundaryHtml(model) {
   const sections = Object.entries(model['command-definitions']).map(([name, body]) => {
@@ -443,7 +458,7 @@ function boundaryHtml(model) {
     const several = summary.queries.length > 1;
     const rows = summary.items.map((item) => '<tr>'
       + (several ? `<td>${queryOf.get(item) || ''}</td>` : '')
-      + `<td><code>${escapeHtml(readLabel(item))}</code>${item.fannedOut ? ' (one per element)' : ''}</td>`
+      + `<td><code>${escapeHtml(readLabel(model, item))}</code>${item.fannedOut ? ' (one per element)' : ''}</td>`
       + `<td>${listHtml(item.types, (t) => `<code>${escapeHtml(t)}</code>`, 'any type')}</td>`
       + `<td>${listHtml(item.tags, tagHtml, 'none')}</td>`
       + '</tr>').join('');
