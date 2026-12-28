@@ -11,9 +11,10 @@ What makes it useful for DCB is what it does *not* contain: a command never stat
 !!! warning "Experimental"
 
     The DCB notation is the text form of models in the [:material-play-box-outline: DCB Playground](/playground/) and, like the playground, it is subject to change.
-    The source of truth is the playground's JSON format ([schema v10](/schemas/model/v10.json)): every construct of the notation is exactly one shape of that format, so a model can be turned into text and back without losing anything.
+    This page describes version 11.0, see [what changed](#changes-in-version-11).
+    The source of truth is the playground's JSON format ([schema v11](/schemas/model/v11.json)): every construct of the notation is exactly one shape of that format, so a model can be turned into text and back without losing anything.
 
-This page introduces the notation step by step. The first part covers the basics needed to read the examples. The second part, marked <span class="dcb-badge">advanced</span>, covers the rest of the language, and the last part, marked <span class="dcb-badge dcb-badge--experimental">experimental</span>, covers features that are still being tried out. Every keyword is listed in the [reference](reference.md).
+This page introduces the notation step by step. The first part covers the basics needed to read the examples. The second part, marked <span class="dcb-badge">advanced</span>, covers the rest of the language. Every keyword is listed in the [reference](reference.md).
 
 ## Basics
 
@@ -40,8 +41,8 @@ command DefineCourse(courseId: CourseId, capacity: integer) {
 
   scenarios {
     scenario "Define course with existing id" {
-      given CourseDefined { courseId: "c1", capacity: 10 }
-      when DefineCourse { courseId: "c1", capacity: 15 }
+      given CourseDefined { courseId: "c1" }
+      when DefineCourse { courseId: "c1" }
       then rejected "Course already exists"
     }
     scenario "Define course with new id" {
@@ -92,7 +93,7 @@ The handlers are a fixed set of operations:
 | `increment <n>`, `decrement <n>` | changes a number |
 | `append <value>`, `remove <value>` | changes a list |
 
-A value is a literal (`true`, `0`, `"c1"`) or a property of the Event: `event.data.capacity`.
+A value is a literal (`true`, `0`, `"c1"`) or a property of the Event: `event.data.capacity`. It has to be of the type the projection holds: a `StudentId` can't be set where a `CourseId` is expected.
 
 ### Commands
 
@@ -105,10 +106,10 @@ command DefineCourse(courseId: CourseId, capacity: integer) {
 }
 ```
 
-A `command` declares what can be done and how it is decided: its name and its properties, `DefineCourse` with a `courseId` and a `capacity`, then a body with two parts, in this order:
+A `command` declares what can be done and how it is decided: its name and its properties, `DefineCourse` with a `courseId` and a `capacity`, then a body of steps that run from top to bottom:
 
-1. `require` states a condition that has to hold. If one does not, the command is rejected with the message after `else reject`. Every condition needs one
-2. `emit` appends an Event. Each of its properties is taken from the command, a read or a literal. `{ courseId, capacity }` is short for `{ courseId: courseId, capacity: capacity }`
+- `require` states a condition that has to hold. If it does not, the command is rejected with the message after `else reject`, and no Event is appended
+- `emit` appends an Event. Each of its properties is taken from the command, a read or a literal. `{ courseId, capacity }` is short for `{ courseId: courseId, capacity: capacity }`
 
 `CourseExists(courseId)` *reads* the projection: it gives a value for each of the projection's Tags, in parentheses, here the course of the command. A read can be written wherever a value is expected.
 
@@ -117,14 +118,16 @@ A `command` declares what can be done and how it is decided: its name and its pr
 ```dcb-fragment
 scenarios {
   scenario "Define course with existing id" {
-    given CourseDefined { courseId: "c1", capacity: 10 }
-    when DefineCourse { courseId: "c1", capacity: 15 }
+    given CourseDefined { courseId: "c1" }
+    when DefineCourse { courseId: "c1" }
     then rejected "Course already exists"
   }
 }
 ```
 
 The scenarios of a command sit in one `scenarios` group at its end. Each one states the Events already appended (`given`), the command that is handled (`when`), and `then` the Events it appends, `nothing`, or the message it was rejected with. Each keyword is said once, further Events continue with `and`.
+
+A scenario only gives the properties its outcome depends on. The capacity makes no difference for a duplicate id, so the scenario leaves it out. Tags are always given. If the model reads a property that was left out, the scenario fails and names it, so a scenario also documents what a decision depends on.
 
 The scenarios are not just documentation: the build of this website fails if one of them does not hold.
 
@@ -257,7 +260,8 @@ require ProductExists(each items.productId) is true
   else reject "Product does not exist"
 ```
 
-The read is one read per element, and a condition over it has to hold for every element. The Query contains one Query Item per element, too. The shopping cart of the [dynamic product price](../examples/dynamic-product-price.md#feature-3-multiple-products-shopping-cart) example uses this to check the price of every product in an order.
+The read is one read per element, and a condition over it has to hold for every element. The Query contains one Query Item per element, too.
+A `require` like this one rejects the command if a single product does not exist. To treat the elements differently, or to combine several conditions per element, use a [loop](#loops).
 
 An Event can be tagged with every element of a list in the same way: `event ProductsOrdered { items: Item[] tag each productId }`.
 
@@ -278,7 +282,7 @@ derived projection CourseIsFull (tag courseId: CourseId): boolean {
 ```dcb excerpt="notation_derived" show="projection CourseSeatsLeft, projection CourseIsFull"
 ```
 
-A computation is one of `+`, `-`, `*`, `min(a, b)` and `max(a, b)` over two projections or numbers. A longer expression is a chain of derived projections, each with a name of its own. A comparison is written like a [`require`](reference.md#require) and is always a `boolean`.
+A computation is one of `+`, `-`, `*`, `min(a, b)` and `max(a, b)` over two projections or numbers, or a single [collection function](#open-reads). A longer expression is a chain of derived projections, each with a name of its own. A comparison is written like a [`require`](reference.md#require) and is always a `boolean`.
 
 A derived projection declares its Tags like any projection and passes them on to the projections it reads. Reading it reads its operands, each by its own Tags: a command that reads `CourseSeatsLeft(courseId)` has `CourseDefined`, `CourseCapacityChanged` and `StudentSubscribedToCourse` in its Query.
 
@@ -333,83 +337,75 @@ type Capacity = integer { minimum: 1 }
 
 enum CourseStatus { NonExistent, Existent, Archived }
 
-record PersonName { given: string, family: string }
+record PersonName { given: string, family: string, title?: string }
 
 event StudentRegistered { tag studentId: StudentId, name: PersonName, email?: string }
+
+projection StudentExists (tag studentId: StudentId): boolean = false {
+  on StudentRegistered => set true
+}
+
+command RegisterStudent(studentId: StudentId, name: PersonName, email?: string) {
+  require StudentExists(studentId) is false
+    else reject "Student is already registered"
+
+  emit StudentRegistered { studentId, name, email }
+
+  scenarios {
+    scenario "Register student without email" {
+      when RegisterStudent { studentId: "s1", name: { given: "Ada", family: "Lovelace" }, email: null }
+      then StudentRegistered { studentId: "s1", name: { given: "Ada", family: "Lovelace" }, email: null }
+    }
+    scenario "Register student twice" {
+      given StudentRegistered { studentId: "s1" }
+      when RegisterStudent { studentId: "s1" }
+      then rejected "Student is already registered"
+    }
+  }
+}
 ```
 
 ```dcb excerpt="notation_types" show="type Capacity, enum CourseStatus, record PersonName, event StudentRegistered"
 ```
 
-The constraints after a type are JSON Schema keywords. An enum's members are strings, written without quotes wherever the type is known. A record has fields, but no identity of its own.
+The constraints after a type are JSON Schema keywords. An enum's members are strings, written without quotes wherever the type is known. A record has fields, but no identity of its own. A projection can hold a record, too, if every handler replaces it as a whole: `set event.data.name` or `set { given: …, family: … }`. A read then gives a single field with `StudentName(studentId).family`.
 
-### Rejections in detail <span class="dcb-badge">advanced</span> { #rejections data-toc-label="Rejections in detail" }
+### Groups <span class="dcb-badge">advanced</span> { #groups data-toc-label="Groups" }
 
-A rejection is identified by its message, not by the condition. Several conditions may share one message, and they are then one outcome:
+The commands above read four projections, three of them about the same course. A *group* gives projections that share a Tag a common name:
 
-```dcb-fragment
-require CourseStatus(courseId) != NonExistent
-  else reject "Course is not available"
-require CourseStatus(courseId) != Archived
-  else reject "Course is not available"
-```
+```dcb id="notation_04" extends="notation_types" removes="projection CourseExists, projection CourseCapacity, projection CourseSubscriptionCount, projection CourseSeatsLeft, projection CourseIsFull, projection StudentCourseIds, projection StudentExists" hidden="true"
+group Course (tag courseId: CourseId) {
+  projection exists: boolean = false {
+    on CourseDefined => set true
+  }
 
-The messages of a command are the complete set of reasons it can be rejected for, and the DCB Playground lists them for each command. A message is static text, one line, by convention in sentence case without a full stop.
+  projection capacity: integer = 0 {
+    on CourseDefined => set event.data.capacity
+    on CourseCapacityChanged => set event.data.newCapacity
+  }
 
-A scenario that expects a rejection states the message and nothing else. Which condition rejected the command, and the values it read, are not part of the outcome: conditions sharing a message are interchangeable, and a projection that stores its state differently still rejects for the same reason. The DCB Playground shows both when a scenario is opened.
+  projection subscriptionCount: integer = 0 {
+    on StudentSubscribedToCourse => increment 1
+  }
 
-### Annotations <span class="dcb-badge">advanced</span> { #annotations data-toc-label="Annotations" }
-
-Annotations change how the DCB Playground presents a definition, not what it means:
-
-```dcb-fragment
-@feature("Course management")
-@icon("🗄️")
-command ArchiveCourse(courseId: CourseId) { … }
-
-@icon("🗄️")
-event CourseArchived { tag courseId: CourseId }
-
-@tagSchema("{type}={value}")
-tag type CourseId = string
-```
-
-`@icon` and `@feature` are for the playground's pages only: the symbol a command or an Event is shown with, and the feature group a command is listed under. `@tagSchema` changes how a Tag of that type is written, `CourseId:c1` by default.
-
-### When the notation can't express something <span class="dcb-badge">advanced</span> { #json-fallback data-toc-label="JSON fallback" }
-
-The DCB Playground can store a few things the notation has no spelling for (yet). Instead of dropping them, it writes such a definition as its JSON, with a comment explaining why:
-
-```dcb-fragment
-// Written as JSON: …
-command Foo json { … }
-```
-
-Examples on this website never contain JSON definitions, the build fails if one would be needed.
-
-## Experimental features
-
-The features below are still being tried out. The DCB Playground only offers them once *experimental features* are switched on in its settings. A model that uses them opens and runs either way, and the examples below switch them on when they are opened.
-
-### Entities <span class="dcb-badge dcb-badge--experimental">experimental</span> { #entities data-toc-label="Entities" }
-
-The commands above read four projections, three of them about the same course. An *entity* gives projections that share an identity one name:
-
-```dcb id="notation_04" extends="notation_types" hidden="true"
-entity Course (tag courseId: CourseId) {
-  exists = CourseExists
-  capacity = CourseCapacity
-  subscriptionCount = CourseSubscriptionCount
+  derived projection seatsLeft: integer {
+    capacity - subscriptionCount
+  }
 }
 
-entity Student (tag studentId: StudentId) {
-  courseIds = StudentCourseIds
+group Student (tag studentId: StudentId) {
+  projection exists: boolean = false {
+    on StudentRegistered => set true
+  }
+
+  projection courseIds: CourseId[] = [] {
+    on StudentSubscribedToCourse => append event.data.courseId
+  }
 }
 
 command DefineCourse(courseId: CourseId, capacity: integer) {
-  alias course = Course(courseId)
-
-  require course.exists is false
+  require Course(courseId).exists is false
     else reject "Course already exists"
 
   emit CourseDefined { courseId, capacity }
@@ -426,13 +422,20 @@ command ChangeCourseCapacity(courseId: CourseId, newCapacity: integer) {
   emit CourseCapacityChanged { courseId, newCapacity }
 }
 
+command RegisterStudent(studentId: StudentId, name: PersonName, email?: string) {
+  require Student(studentId).exists is false
+    else reject "Student is already registered"
+
+  emit StudentRegistered { studentId, name, email }
+}
+
 command SubscribeStudentToCourse(courseId: CourseId, studentId: StudentId) {
   alias course = Course(courseId)
   alias student = Student(studentId)
 
   require course.exists is true
     else reject "Course does not exist"
-  require course.subscriptionCount < course.capacity
+  require course.seatsLeft > 0
     else reject "Course is full"
   require student.courseIds not contains courseId
     else reject "Student is already subscribed"
@@ -443,45 +446,53 @@ command SubscribeStudentToCourse(courseId: CourseId, studentId: StudentId) {
 }
 ```
 
-```dcb excerpt="notation_04" show="entity Course, entity Student"
+```dcb excerpt="notation_04" show="group Course"
 ```
 
-An entity declares its identifier like a projection declares its Tag, and each of its properties is a projection with exactly that Tag. A command names one instance with an `alias` and reads it like a projection, `Course(courseId)`:
+The projections are declared inside the group, with a name in lower case and without Tags of their own: the Tag of the group is theirs. A derived projection reads the others by their name.
+
+Outside of the group, a projection is read through it: `Course(courseId).capacity`. A command that reads several of them can give the group a name with `alias`:
 
 ```dcb excerpt="notation_04" show="command SubscribeStudentToCourse"
 ```
 
-!!! info "An entity is not a consistency boundary"
+!!! info "A group is not a consistency boundary"
 
-    It is tempting to read `alias course = Course(courseId)` as "load the course", like an Aggregate. That is not what happens: an entity is not stored and has no boundary of its own. A command's Query contains only the Events of the properties it *uses*. `ChangeCourseCapacity` uses `course.exists` and `course.capacity`, so a concurrent subscription to the course does not affect it, although `subscriptionCount` belongs to the same entity.
+    It is tempting to read `alias course = Course(courseId)` as "load the course", like an Aggregate. That is not what happens: a group is not stored and has no boundary of its own. A command's Query contains only the Events of the projections it *uses*. `ChangeCourseCapacity` uses `course.exists` and `course.capacity`, so a concurrent subscription to the course does not affect it, although `subscriptionCount` belongs to the same group.
 
     The Query of each command selects exactly the same Events as in the previous steps. The only difference is that the Query Items for the same course are combined into one, see the "Consistency boundary" tab of the [complete model](#the-complete-model).
 
-Entities are optional. Everything they do can be written with plain projections, as in the basics. They are useful when several commands read the same things, and they make lifecycles possible.
+Groups are optional. Everything they do can be written with plain projections, as in the basics. A projection with several Tags, or an `untagged` one, can't be part of a group.
 
-### Lifecycles <span class="dcb-badge dcb-badge--experimental">experimental</span> { #lifecycles data-toc-label="Lifecycles" }
+### Lifecycles <span class="dcb-badge">advanced</span> { #lifecycles data-toc-label="Lifecycles" }
 
-An entity may mark one property as its *lifecycle*, the property that says which state an instance is in:
+A projection that holds the state something is in, like a course that is defined and then archived, needs no special syntax. It is a projection of an [enum](#constrained-types):
 
-```dcb id="notation_05" extends="notation_04" removes="projection CourseExists" hidden="true"
+```dcb id="notation_05" extends="notation_04" hidden="true"
 event CourseArchived { tag courseId: CourseId }
 
-entity Course (tag courseId: CourseId) {
-  lifecycle status
-  status = CourseStatus
-  capacity = CourseCapacity
-  subscriptionCount = CourseSubscriptionCount
-}
+group Course (tag courseId: CourseId) {
+  projection status: CourseStatus = NonExistent {
+    on CourseDefined => set Existent
+    on CourseArchived => set Archived
+  }
 
-projection CourseStatus (tag courseId: CourseId): CourseStatus = NonExistent {
-  on CourseDefined => set Existent
-  on CourseArchived => set Archived
+  projection capacity: integer = 0 {
+    on CourseDefined => set event.data.capacity
+    on CourseCapacityChanged => set event.data.newCapacity
+  }
+
+  projection subscriptionCount: integer = 0 {
+    on StudentSubscribedToCourse => increment 1
+  }
+
+  derived projection seatsLeft: integer {
+    capacity - subscriptionCount
+  }
 }
 
 command DefineCourse(courseId: CourseId, capacity: integer) {
-  alias course = Course(courseId)
-
-  require course.status == NonExistent
+  require Course(courseId).status == NonExistent
     else reject "Course already exists"
 
   emit CourseDefined { courseId, capacity }
@@ -506,16 +517,14 @@ command ChangeCourseCapacity(courseId: CourseId, newCapacity: integer) {
 }
 
 command ArchiveCourse(courseId: CourseId) {
-  alias course = Course(courseId)
-
-  require course.status == Existent
+  require Course(courseId).status == Existent
     else reject "Course is not active"
 
   emit CourseArchived { courseId }
 
   scenarios {
     scenario "Archive an archived course" {
-      given CourseDefined { courseId: "c1", capacity: 10 }
+      given CourseDefined { courseId: "c1" }
       and CourseArchived { courseId: "c1" }
       when ArchiveCourse { courseId: "c1" }
       then rejected "Course is not active"
@@ -529,7 +538,7 @@ command SubscribeStudentToCourse(courseId: CourseId, studentId: StudentId) {
 
   require course.status == Existent
     else reject "Course is not active"
-  require course.subscriptionCount < course.capacity
+  require course.seatsLeft > 0
     else reject "Course is full"
   require student.courseIds not contains courseId
     else reject "Student is already subscribed"
@@ -540,12 +549,325 @@ command SubscribeStudentToCourse(courseId: CourseId, studentId: StudentId) {
 }
 ```
 
-```dcb excerpt="notation_05" show="enum CourseStatus, entity Course, projection CourseStatus, command ArchiveCourse"
+```dcb excerpt="notation_05" show="enum CourseStatus, projection Course.status, command ArchiveCourse"
 ```
 
-A lifecycle is either a `boolean` (two states, e.g. `lifecycle exists`) or an `enum` (`enum CourseStatus { … }` declares one). The DCB Playground draws the state machine from it: which Event moves an instance to which state, and which conditions guard each move. For the model itself, a lifecycle is an ordinary projection.
+The DCB Playground draws the state machine of such a projection in its "Lifecycle" tab: which Event leads to which state, and which conditions guard each move. It works this out from the handlers and the commands, there is nothing to declare. The [bike rental](../examples/bike-rental.md) example is built around a lifecycle.
 
-### Chained reads <span class="dcb-badge dcb-badge--experimental">experimental</span> { #chained-reads data-toc-label="Chained reads" }
+### Branches <span class="dcb-badge">advanced</span> { #branches data-toc-label="Branches" }
+
+A command can append different Events depending on the state it read. Instead of rejecting a subscription to a full course, it can put the student on a waiting list:
+
+```dcb id="notation_06" extends="notation_05" hidden="true"
+tag type ReservationId = string
+
+record SeatReservation { seats: integer, expiresAt: datetime }
+
+event CoursePrerequisiteAdded { tag courseId: CourseId, tag requiredCourseId: CourseId }
+event CourseRescheduled { tag courseId: CourseId, slots: string[] }
+event StudentWaitlistedForCourse { tag courseId: CourseId, tag studentId: StudentId }
+event StudentUnsubscribedFromCourse { tag courseId: CourseId, tag studentId: StudentId }
+event SeatsReserved { tag courseId: CourseId, tag reservationId: ReservationId, seats: integer, expiresAt: datetime }
+event SeatReservationCancelled { tag courseId: CourseId, tag reservationId: ReservationId }
+
+group Course (tag courseId: CourseId) {
+  projection status: CourseStatus = NonExistent {
+    on CourseDefined => set Existent
+    on CourseArchived => set Archived
+  }
+
+  projection capacity: integer = 0 {
+    on CourseDefined => set event.data.capacity
+    on CourseCapacityChanged => set event.data.newCapacity
+  }
+
+  projection subscriptionCount: integer = 0 {
+    on StudentSubscribedToCourse => increment 1
+    on StudentUnsubscribedFromCourse => decrement 1
+  }
+
+  projection studentIds: StudentId[] = [] {
+    on StudentSubscribedToCourse => append event.data.studentId
+    on StudentUnsubscribedFromCourse => remove event.data.studentId
+  }
+
+  projection prerequisiteIds: CourseId[] = [] {
+    on CoursePrerequisiteAdded {
+      if event.data.courseId == courseId => append event.data.requiredCourseId
+    }
+  }
+
+  projection slots: string[] = [] {
+    on CourseRescheduled => set event.data.slots
+  }
+
+  derived projection seatsLeft: integer {
+    capacity - subscriptionCount
+  }
+}
+
+group Student (tag studentId: StudentId) {
+  projection exists: boolean = false {
+    on StudentRegistered => set true
+  }
+
+  projection courseIds: CourseId[] = [] {
+    on StudentSubscribedToCourse => append event.data.courseId
+    on StudentUnsubscribedFromCourse => remove event.data.courseId
+  }
+}
+
+projection CourseSeatReservation (tag courseId: CourseId, tag reservationId: ReservationId): SeatReservation = null {
+  on SeatsReserved => set { seats: event.data.seats, expiresAt: event.data.expiresAt }
+  on SeatReservationCancelled => set null
+}
+
+command SubscribeStudentToCourse(courseId: CourseId, studentId: StudentId, now: datetime) {
+  alias course = Course(courseId)
+  alias student = Student(studentId)
+
+  require course.status == Existent
+    else reject "Course is not active"
+  require student.courseIds not contains courseId
+    else reject "Student is already subscribed"
+  require count(student.courseIds) < 5
+    else reject "Student is subscribed to too many courses"
+
+  if course.seatsLeft > sum(CourseSeatReservation(courseId, *).seats where value.expiresAt > now) => emit StudentSubscribedToCourse { courseId, studentId }
+  else => emit StudentWaitlistedForCourse { courseId, studentId }
+
+  scenarios {
+    scenario "Subscribe student to fully booked course" {
+      given CourseDefined { courseId: "c1", capacity: 1 }
+      and StudentSubscribedToCourse { courseId: "c1", studentId: "s1" }
+      when SubscribeStudentToCourse { courseId: "c1", studentId: "s2", now: "2026-01-01T12:00:00Z" }
+      then StudentWaitlistedForCourse { courseId: "c1", studentId: "s2" }
+    }
+    scenario "Subscribe student to course with capacity" {
+      given CourseDefined { courseId: "c1", capacity: 10 }
+      when SubscribeStudentToCourse { courseId: "c1", studentId: "s1", now: "2026-01-01T12:00:00Z" }
+      then StudentSubscribedToCourse { courseId: "c1", studentId: "s1" }
+    }
+    scenario "Subscribe student while the last seat is reserved" {
+      given CourseDefined { courseId: "c1", capacity: 1 }
+      and SeatsReserved { courseId: "c1", reservationId: "r1", seats: 1, expiresAt: "2026-01-01T12:15:00Z" }
+      when SubscribeStudentToCourse { courseId: "c1", studentId: "s1", now: "2026-01-01T12:00:00Z" }
+      then StudentWaitlistedForCourse { courseId: "c1", studentId: "s1" }
+    }
+  }
+}
+
+command AddCoursePrerequisite(courseId: CourseId, requiredCourseId: CourseId) {
+  require courseId != requiredCourseId
+    else reject "Course can't require itself"
+  require Course(courseId).status == Existent and Course(requiredCourseId).status == Existent
+    else reject "Course is not active"
+  require Course(courseId).prerequisiteIds not contains requiredCourseId
+    else reject "Course is already required"
+
+  emit CoursePrerequisiteAdded { courseId, requiredCourseId }
+
+  scenarios {
+    scenario "Require another course" {
+      given CourseDefined { courseId: "c1" }
+      and CourseDefined { courseId: "c2" }
+      and CoursePrerequisiteAdded { courseId: "c2", requiredCourseId: "c1" }
+      when AddCoursePrerequisite { courseId: "c1", requiredCourseId: "c2" }
+      then CoursePrerequisiteAdded { courseId: "c1", requiredCourseId: "c2" }
+    }
+    scenario "Require the same course twice" {
+      given CourseDefined { courseId: "c1" }
+      and CourseDefined { courseId: "c2" }
+      and CoursePrerequisiteAdded { courseId: "c1", requiredCourseId: "c2" }
+      when AddCoursePrerequisite { courseId: "c1", requiredCourseId: "c2" }
+      then rejected "Course is already required"
+    }
+  }
+}
+
+command ReserveSeats(courseId: CourseId, reservationId: ReservationId, seats: integer, now: datetime) {
+  alias course = Course(courseId)
+
+  require course.status == Existent
+    else reject "Course is not active"
+  require course.seatsLeft - sum(CourseSeatReservation(courseId, *).seats where value.expiresAt > now) >= seats
+    else reject "Not enough seats left"
+
+  emit SeatsReserved { courseId, reservationId, seats, expiresAt: now + 15m }
+
+  scenarios {
+    scenario "Reserve seats" {
+      given CourseDefined { courseId: "c1", capacity: 10 }
+      when ReserveSeats { courseId: "c1", reservationId: "r1", seats: 3, now: "2026-01-01T12:00:00Z" }
+      then SeatsReserved { courseId: "c1", reservationId: "r1", seats: 3, expiresAt: "2026-01-01T12:15:00Z" }
+    }
+    scenario "Reserve seats that are reserved" {
+      given CourseDefined { courseId: "c1", capacity: 10 }
+      and SeatsReserved { courseId: "c1", reservationId: "r1", seats: 8, expiresAt: "2026-01-01T12:15:00Z" }
+      when ReserveSeats { courseId: "c1", reservationId: "r2", seats: 3, now: "2026-01-01T12:05:00Z" }
+      then rejected "Not enough seats left"
+    }
+    scenario "Reserve seats of an expired reservation" {
+      given CourseDefined { courseId: "c1", capacity: 10 }
+      and SeatsReserved { courseId: "c1", reservationId: "r1", seats: 8, expiresAt: "2026-01-01T12:15:00Z" }
+      when ReserveSeats { courseId: "c1", reservationId: "r2", seats: 3, now: "2026-01-01T12:20:00Z" }
+      then SeatsReserved { courseId: "c1", reservationId: "r2", seats: 3, expiresAt: "2026-01-01T12:35:00Z" }
+    }
+  }
+}
+
+command CancelSeatReservation(courseId: CourseId, reservationId: ReservationId) {
+  require CourseSeatReservation(courseId, reservationId) is not empty
+    else reject "Reservation does not exist"
+
+  emit SeatReservationCancelled { courseId, reservationId }
+
+  scenarios {
+    scenario "Cancel a reservation" {
+      given SeatsReserved { courseId: "c1", reservationId: "r1", seats: 3, expiresAt: "2026-01-01T12:15:00Z" }
+      when CancelSeatReservation { courseId: "c1", reservationId: "r1" }
+      then SeatReservationCancelled { courseId: "c1", reservationId: "r1" }
+    }
+  }
+}
+
+command ArchiveCourse(courseId: CourseId) {
+  alias course = Course(courseId)
+
+  require course.status == Existent
+    else reject "Course is not active"
+
+  for each studentId in course.studentIds => emit StudentUnsubscribedFromCourse { courseId, studentId }
+  emit CourseArchived { courseId }
+
+  scenarios {
+    scenario "Archive a course with students" {
+      given CourseDefined { courseId: "c1" }
+      and StudentSubscribedToCourse { courseId: "c1", studentId: "s1" }
+      and StudentSubscribedToCourse { courseId: "c1", studentId: "s2" }
+      when ArchiveCourse { courseId: "c1" }
+      then StudentUnsubscribedFromCourse { courseId: "c1", studentId: "s1" }
+      and StudentUnsubscribedFromCourse { courseId: "c1", studentId: "s2" }
+      and CourseArchived { courseId: "c1" }
+    }
+  }
+}
+
+command RescheduleCourse(courseId: CourseId, slots: string[]) {
+  alias course = Course(courseId)
+  alias students = Student(each course.studentIds)
+
+  require course.status == Existent
+    else reject "Course is not active"
+
+  for each otherId in students.courseIds {
+    if otherId != courseId and Course(otherId).slots containsAny slots => reject "Slots clash with a subscriber's other course"
+  }
+
+  emit CourseRescheduled { courseId, slots }
+
+  scenarios {
+    scenario "Reschedule a course into a slot of another course of a student" {
+      given CourseDefined { courseId: "c1" }
+      and CourseRescheduled { courseId: "c2", slots: ["mon-9"] }
+      and StudentSubscribedToCourse { courseId: "c1", studentId: "s1" }
+      and StudentSubscribedToCourse { courseId: "c2", studentId: "s1" }
+      when RescheduleCourse { courseId: "c1", slots: ["mon-9", "tue-9"] }
+      then rejected "Slots clash with a subscriber's other course"
+    }
+    scenario "Reschedule a course into one of its own slots" {
+      given CourseDefined { courseId: "c1" }
+      and CourseRescheduled { courseId: "c1", slots: ["mon-9"] }
+      and StudentSubscribedToCourse { courseId: "c1", studentId: "s1" }
+      when RescheduleCourse { courseId: "c1", slots: ["mon-9", "tue-9"] }
+      then CourseRescheduled { courseId: "c1", slots: ["mon-9", "tue-9"] }
+    }
+  }
+}
+```
+
+```dcb-fragment
+if course.seatsLeft > 0 => emit StudentSubscribedToCourse { courseId, studentId }
+else => emit StudentWaitlistedForCourse { courseId, studentId }
+```
+
+An `if` runs what follows the `=>` if its condition holds. That is a single `emit` or `reject "…"`, or a block of steps in curly brackets. `else if` and `else` continue a chain, of which only the first match runs. Separate `if`s are independent of each other.
+
+Conditions can be combined with `and` and `or`, in an `if` as well as in a `require`. `and` binds tighter, brackets group.
+
+The steps of a command run from top to bottom. A rejection at any point rejects the whole command, otherwise all Events are appended atomically. If no step emits an Event, the command succeeds and nothing is appended.
+
+A read is only made once a step needs it, so a read inside a branch that doesn't run is not made. That allows to read by an optional property: `if tutorId is not empty => { … }`. The "Consistency boundary" tab shows all reads a command could make. The Append Condition of a single run contains only the ones that were actually made.
+
+### Conditional handlers <span class="dcb-badge">advanced</span> { #conditional-handlers data-toc-label="Conditional handlers" }
+
+A handler can branch, too. This is needed when an Event has two Tags of the same type, like a course and another course it requires:
+
+```dcb excerpt="notation_06" show="event CoursePrerequisiteAdded, projection Course.prerequisiteIds"
+```
+
+The Event is tagged with both courses, so the projection sees it for each of them. The condition tells which side the projection is on: only the course that _has_ the prerequisite adds it to its list. The [unique username](../examples/unique-username.md#feature-3-allow-changing-of-usernames) example uses this to release the old username and claim the new one with a single Event.
+
+A condition compares a property of the Event with a Tag of the projection or a literal, with `==` or `!=`, combined with `and` and `or`. It can't read other projections or the current value. Each branch has one operation.
+
+!!! note
+
+    A condition filters what the projection does with an Event, not which Events are read. The Query contains the same Query Item as without the condition.
+
+### Open reads <span class="dcb-badge">advanced</span> { #open-reads data-toc-label="Open reads" }
+
+A projection with several Tags holds one value for each combination of them. The following one holds the seats that were reserved in a course, per reservation:
+
+```dcb excerpt="notation_06" show="record SeatReservation, projection CourseSeatReservation"
+```
+
+A `*` leaves one of the Tags open. `CourseSeatReservation(courseId, *)` stands for _all_ reservations of the course, and a *collection function* turns them into a single value:
+
+```dcb excerpt="notation_06" show="command ReserveSeats"
+```
+
+| Function | Value |
+|---|---|
+| `count(P(x, *))` | the number of instances |
+| `sum(…)`, `min(…)`, `max(…)`, `average(…)` | computed from the values, or from a field of a [record](#constrained-types): `sum(P(x, *).seats)` |
+| `any(…)`, `all(…)` | whether the condition after `where` holds for at least one, or for every instance |
+| `list(P(x, *))` | the values of the open Tag, as a list: here, the ids of the reservations |
+
+`where` filters the instances by their `value`. It can use the properties of the command and aliases, but not read other projections.
+
+An instance only counts if its value differs from the initial one. That is why `CourseSeatReservation` starts with `null` and `SeatReservationCancelled` sets it back to `null`: a cancelled reservation is gone.
+
+The Query Item contains only the Tags that were given. `ReserveSeats` reads the reservations of this course, so any other reservation of the course makes its append fail, while reservations of other courses don't. A `where` does not narrow the Query.
+
+### Time <span class="dcb-badge">advanced</span> { #time data-toc-label="Time" }
+
+The notation has no clock, and Events have no recording time a projection could read. Time is data: a command that depends on the current time takes it as a property, by convention `now: datetime`, and an Event stores the times that matter later. That keeps decisions deterministic and scenarios simple.
+
+There are two types for that:
+
+| Type | Example | Meaning |
+|---|---|---|
+| `datetime` | `"2026-01-01T12:00:00Z"` | a point in time, in the format of RFC 3339. The offset (`Z`, `+02:00`) is required, and values are compared as the instant they stand for |
+| `duration` | `30s`, `15m`, `24h`, `7d`, `1h30m` | a length of time, a day is always 24 hours |
+
+A duration can be added to a `datetime` or subtracted from it. `ReserveSeats` above stores when a reservation expires (`expiresAt: now + 15m`) and ignores the ones that already have (`where value.expiresAt > now`). An expired reservation frees its seats without any further Event.
+
+### Loops <span class="dcb-badge">advanced</span> { #loops data-toc-label="Loops" }
+
+`for each` runs once per element of a list and can append an Event for each of them. Archiving a course also unsubscribes its students, in the same decision:
+
+```dcb excerpt="notation_06" show="command ArchiveCourse"
+```
+
+The source of a loop is a list, or an [open read](#open-reads): `for each reservationId in CourseSeatReservation(courseId, *)`. Like an `if`, the body is a single `emit` or a block. In a block, the elements can be told apart with `if`, and a `reject` rejects the whole command. The [shopping cart](../examples/dynamic-product-price.md#feature-3-multiple-products-shopping-cart) example uses this to check the price of every product in an order.
+
+A read that depends on the element is made once per element, and each of them adds a Query Item. Loops can't be nested.
+
+!!! note
+
+    A loop decides on the state _before_ the command. It doesn't see the Events emitted for previous elements, so if a list contains the same id twice, it is processed twice.
+
+### Chained reads <span class="dcb-badge">advanced</span> { #chained-reads data-toc-label="Chained reads" }
 
 A read can take its Tags from an earlier one. In the [library loans](../examples/library-loans.md) example, a loan is renewed by scanning the copy, so the command reads the copy's borrower first, and then whether _that_ member is suspended:
 
@@ -557,144 +879,104 @@ require MemberIsSuspended(borrowerId) is false
 
 Both reads end up in the same Append Condition. See [chained reads](../topics/chained-reads.md) for what this requires from the Event Store client.
 
-An entity can be [fanned out](#fan-out-reads) like a projection, so a chain can also read a list of instances. Rescheduling a course must not clash with the other courses of its students. The command reads the course, then every student subscribed to it, then every other course of those students:
-
-```dcb id="notation_06" extends="notation_05" hidden="true"
-event CourseRescheduled { tag courseId: CourseId, slots: string[] }
-
-entity Course (tag courseId: CourseId) {
-  lifecycle status
-  status = CourseStatus
-  capacity = CourseCapacity
-  subscriptionCount = CourseSubscriptionCount
-  studentIds = CourseStudentIds
-  slots = CourseSlots
-}
-
-projection CourseStudentIds (tag courseId: CourseId): StudentId[] = [] {
-  on StudentSubscribedToCourse => append event.data.studentId
-}
-
-projection CourseSlots (tag courseId: CourseId): string[] = [] {
-  on CourseRescheduled => set event.data.slots
-}
-
-command RescheduleCourse(courseId: CourseId, slots: string[]) {
-  alias course = Course(courseId)
-  alias students = Student(each course.studentIds)
-  alias otherCourses = Course(each students.courseIds) excluding courseId
-
-  require course.status == Existent
-    else reject "Course is not active"
-  require otherCourses.slots not containsAny slots
-    else reject "Slots clash with a subscriber's other course"
-
-  emit CourseRescheduled { courseId, slots }
-
-  scenarios {
-    scenario "Reschedule a course into a slot of another course of a student" {
-      given CourseDefined { courseId: "c1", capacity: 10 }
-      and CourseDefined { courseId: "c2", capacity: 10 }
-      and CourseRescheduled { courseId: "c2", slots: ["mon-9"] }
-      and StudentSubscribedToCourse { courseId: "c1", studentId: "s1" }
-      and StudentSubscribedToCourse { courseId: "c2", studentId: "s1" }
-      when RescheduleCourse { courseId: "c1", slots: ["mon-9", "tue-9"] }
-      then rejected "Slots clash with a subscriber's other course"
-    }
-  }
-}
-```
+A chain can also read a list of instances. Rescheduling a course must not clash with the other courses of its students. The command reads the course, then every student subscribed to it, then every other course of those students:
 
 ```dcb excerpt="notation_06" show="command RescheduleCourse"
 ```
 
-`students` is one instance per element of `course.studentIds`, and a condition over it has to hold for every instance. `excluding` drops one identifier from the list.
+`students` stands for one student per element of `course.studentIds`, like any [fan-out read](#fan-out-reads), and `students.courseIds` for the courses of all of them.
 
 The boundary is then as deep as the chain of reads: the Query contains one Query Item per instance read, so a student subscribing to yet another course in the meantime makes the append fail.
 
-### Conditional emits <span class="dcb-badge dcb-badge--experimental">experimental</span> { #conditional-emits data-toc-label="Conditional emits" }
+### Rejections in detail <span class="dcb-badge">advanced</span> { #rejections data-toc-label="Rejections in detail" }
 
-A command can append different Events depending on the state it read. Instead of rejecting a subscription to a full course, it can put the student on a waiting list:
+A rejection is identified by its message, not by the condition. Several conditions may share one message, and they are then one outcome:
 
-```dcb id="notation_07" extends="notation_06" hidden="true"
-event StudentWaitlistedForCourse { tag courseId: CourseId, tag studentId: StudentId }
-
-entity Course (tag courseId: CourseId) {
-  lifecycle status
-  status = CourseStatus
-  capacity = CourseCapacity
-  subscriptionCount = CourseSubscriptionCount
-  studentIds = CourseStudentIds
-  slots = CourseSlots
-  isFull = CourseIsFull
-}
-
-command SubscribeStudentToCourse(courseId: CourseId, studentId: StudentId) {
-  alias course = Course(courseId)
-  alias student = Student(studentId)
-
-  require course.status == Existent
-    else reject "Course is not active"
-  require student.courseIds not contains courseId
-    else reject "Student is already subscribed"
-  require count(student.courseIds) < 5
-    else reject "Student is subscribed to too many courses"
-
-  emit StudentSubscribedToCourse { courseId, studentId }
-    when course.isFull is false
-  emit StudentWaitlistedForCourse { courseId, studentId }
-    when course.isFull is true
-
-  scenarios {
-    scenario "Subscribe student to fully booked course" {
-      given CourseDefined { courseId: "c1", capacity: 1 }
-      and StudentSubscribedToCourse { courseId: "c1", studentId: "s1" }
-      when SubscribeStudentToCourse { courseId: "c1", studentId: "s2" }
-      then StudentWaitlistedForCourse { courseId: "c1", studentId: "s2" }
-    }
-  }
-}
+```dcb-fragment
+require CourseStatus(courseId) != NonExistent
+  else reject "Course is not available"
+require CourseStatus(courseId) != Archived
+  else reject "Course is not available"
 ```
 
-```dcb excerpt="notation_07" show="command SubscribeStudentToCourse"
+The messages of a command are the complete set of reasons it can be rejected for, and the DCB Playground lists them for each command. A message is static text, one line, by convention in sentence case without a full stop.
+
+A scenario that expects a rejection states the message and nothing else. Which condition rejected the command, and the values it read, are not part of the outcome: conditions sharing a message are interchangeable, and a projection that stores its state differently still rejects for the same reason. The DCB Playground shows both when a scenario is opened.
+
+### Annotations and notes <span class="dcb-badge">advanced</span> { #annotations data-toc-label="Annotations and notes" }
+
+Annotations stand on the lines before a definition. Most of them change how the DCB Playground presents it, not what it means:
+
+```dcb-fragment
+@feature("Course management")
+@icon("🗄️")
+command ArchiveCourse(courseId: CourseId) { … }
+
+@icon("🗄️")
+event CourseArchived { tag courseId: CourseId }
+
+@tagSchema("{type}={value}")
+tag type CourseId = string
 ```
 
-An Event with a `when` is only appended if its conditions hold (several are combined with `and`). Unlike a `require`, a failing `when` does not reject the command. The conditions count towards the consistency boundary just like the ones of `require`. `course.isFull` is the [derived projection](#derived-projections) `CourseIsFull`, bound to the entity.
+`@icon` and `@feature` are for the playground's pages only: the symbol a command, an Event or a group is shown with, and the feature group a command is listed under. `@tagSchema` changes how a Tag of that type is written, `CourseId:c1` by default.
 
-### Scripted projections <span class="dcb-badge dcb-badge--experimental">experimental</span> { #scripted-projections data-toc-label="Scripted projections" }
+Others document what the model itself can't express:
 
-The handler operations are deliberately few, because the DCB Playground analyses them (e.g. to draw lifecycles), and a value worked out from others is a [derived projection](#derived-projections). For anything else, a projection can be written in JavaScript, `scripted` in front:
+```dcb-fragment
+/// Recorded by the first version of the course catalog.
+@deprecated
+event CourseImported { tag courseId: CourseId }
 
-```dcb id="notation_scripted" extends="notation_03" hidden="true"
-scripted projection CoursePeakSubscriptions (tag courseId: CourseId): integer {
-  initialState { current: 0, peak: 0 }
-  exposes peak
-  on StudentSubscribedToCourse => ```({ current: state.current + 1, peak: Math.max(state.peak, state.current + 1) })```
-}
+@sensitive
+tag type EmailAddress = string { pattern: "^[^A-Z]*$" }
+
+@external("The billing service confirmed that the student has no open invoices")
+@assumption("A student may subscribe before being registered")
+@unresolved("Do waitlisted students move up automatically?")
+command SubscribeStudentToCourse(courseId: CourseId, studentId: StudentId) { … }
 ```
 
-```dcb excerpt="notation_scripted" show="projection CoursePeakSubscriptions"
+A line starting with `///` is a description and is stored with the model, unlike a comment with `//`. The [reference](reference.md#notes) explains the others.
+
+A rule that depends on data outside of the Events, like a block list or the permissions of the user, is not part of the model. The application checks it _before_ it handles the command, and `@external` says so.
+
+### When the notation can't express something <span class="dcb-badge">advanced</span> { #json-fallback data-toc-label="JSON fallback" }
+
+The DCB Playground can store a few things the notation has no spelling for (yet). Instead of dropping them, it writes such a definition as its JSON, with a comment explaining why:
+
+```dcb-fragment
+// Written as JSON: …
+command Foo json { … }
 ```
 
-Each handler is an expression over `state` and `event` that returns the next state. The Tags are declared like for any other projection, so the Query is derived the same way, and a handler can access their values as `tags.courseId`. `exposes` names the part of the state commands read.
-
-Unlike other projections, a scripted one can take further values after its Tags, `scripted projection CourseActivity (tag courseId: CourseId, days: integer)`. A read gives them after the Tags, `CourseActivity(courseId, 14)`, and a handler accesses them as `args.days`. The [unique username](../examples/unique-username.md) example uses this for a retention period.
-
-The playground runs scripts unsandboxed in the browser, so it asks for confirmation before opening a model that contains one.
-
-### More experimental features <span class="dcb-badge dcb-badge--experimental">experimental</span> { #more-experimental data-toc-label="More experimental features" }
-
-- `currentValue` refers to a projection's own value in a handler, e.g. `on CourseDefined => set successor(currentValue)`
-- An optional read, `alias tutor? = Student(tutorId)`, reads nothing if the value is `null`, and conditions over it hold
-- An entity can have an [`@icon`](#annotations) like an Event or a command
+Examples on this website never contain JSON definitions, the build fails if one would be needed.
 
 ### The complete model { data-toc-label="The complete model" }
 
-All features above combined, except the numbering, which replaces how courses are defined:
+All features above combined, except the numbering, which replaces how courses are defined, and the arguments of a derived projection:
 
-```dcb id="notation_complete" extends="notation_07"
+```dcb id="notation_complete" extends="notation_06"
 model "Courses (complete)"
 ```
+
+## Changes in version 11 { #changes-in-version-11 }
+
+Version 11.0 replaced the features that were marked as experimental before. A text that still uses one of them is refused with a message that names it:
+
+| Until version 10 | Since version 11 |
+|---|---|
+| `entity Course (…) { capacity = CourseCapacity }` | a [group](#groups), which contains its projections |
+| `lifecycle status` | nothing to declare, see [lifecycles](#lifecycles) |
+| `emit … when <condition>` | [`if <condition> => emit …`](#branches) |
+| `scripted projection` | [conditional handlers](#conditional-handlers), [open reads](#open-reads) with collection functions, or a [derived projection](#derived-projections). The notation no longer contains code |
+| optional reads, `alias tutor? = …` | a read inside of [`if tutorId is not empty => { … }`](#branches) |
+| `… excluding courseId` | a condition in a [loop](#loops) |
+| `currentValue` | `successor(event.data.…)`, see [numbering](#numbering) |
+
+`or`, [loops](#loops), [`datetime` and `duration`](#time), [notes](#annotations) and scenarios that leave out irrelevant properties are new.
+
+A model exported as JSON from an older version can still be imported into the DCB Playground. It converts entities to groups, but refuses a model with scripted projections or `currentValue`, and leaves out commands that use `emit … when` or optional reads.
 
 ## Prior art
 
@@ -703,13 +985,13 @@ The DCB notation is not the first language for event-sourced models, and it borr
 **heklang** [:octicons-link-external-16:](https://git.tqwewe.com/tephra/heklang){:target="_blank" .small} is a total language for event-sourced application logic and, like this notation, built around DCB: the Events a command folded are the condition its append is checked against.
 
 - *Borrowed:* `emit Event { field, other: value }` including the shorthand for fields named like the command's properties, and `on Event => …` for the handlers of a fold.
-- *Different:* heklang folds Events *inline*, inside the command that needs the result. The DCB notation declares every fold once, as a named projection, and commands read it by name. A projection that two entities share and three commands read would otherwise have to be written five times, and the DCB Playground stores models that way, too.
-- *Different:* a heklang fold arm is an expression (`=> state + 1`). The notation only allows a fixed set of operations (`set`, `increment`, `append`, …), because the playground analyses them, e.g. to draw a lifecycle from the Events that move it. Arithmetic between values is a [derived projection](#derived-projections), and a [scripted projection](#scripted-projections) is the way out for the rest.
+- *Different:* heklang folds Events *inline*, inside the command that needs the result. The DCB notation declares every fold once, as a named projection, and commands read it by name. A projection that three commands read would otherwise have to be written three times, and the DCB Playground stores models that way, too.
+- *Different:* a heklang fold arm is an expression (`=> state + 1`). The notation only allows a fixed set of operations (`set`, `increment`, `append`, …), because the playground analyses them, e.g. to draw a lifecycle from the Events that move it. Arithmetic between values belongs in a command or a [derived projection](#derived-projections).
 
 **Weltenwanderer** [:octicons-link-external-16:](https://www.weltenwanderer.dev/){:target="_blank" .small} is a specification language for domain models that compiles to verified TypeScript, organised around *deciders*: a state, the commands decided on it, and the Events that evolve it.
 
 - *Borrowed:* `require … else reject "…"` for a condition and the message the command is rejected with, required in both languages, `type X = string`, and `X[]` for lists.
-- *Different:* a decider groups commands around one state, which is what an Aggregate does. The DCB notation deliberately has no such grouping: an [entity](#entities) only names projections, and each command's boundary is derived from what it reads, not from what it belongs to.
+- *Different:* a decider groups commands around one state, which is what an Aggregate does. The DCB notation deliberately has no such grouping: a [group](#groups) only names projections, and each command's boundary is derived from what it reads, not from what it belongs to.
 
 Both use `@annotation(…)` for metadata, as does the notation.
 

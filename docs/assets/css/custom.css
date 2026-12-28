@@ -363,7 +363,7 @@
     background-color: var(--md-default-fg-color--lightest);
 }
 
-/* ...and the parts the DCB Playground keeps behind its experimental flag */
+/* ...and what is still experimental */
 .md-typeset .dcb-badge--experimental {
     color: #b45f06;
     background-color: rgba(255, 145, 0, .15);

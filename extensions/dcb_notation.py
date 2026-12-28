@@ -26,8 +26,7 @@ with the Query and AppendCondition every command derives, and a link to open it 
 Playground, and a link to the page explaining the notation. On those pages themselves
 (`notation/`, see `hooks/dcb_notation.py`), that link is left out and the playground opens
 in its code view. Blocks are checked and rendered by `scripts/dcb-render/render.js` with the
-playground's own code; see there for how `extends` works and what fails the build. A block
-containing ``` itself (a script) can be fenced with four or more backticks.
+playground's own code; see there for how `extends` works and what fails the build.
 """
 import html
 import json

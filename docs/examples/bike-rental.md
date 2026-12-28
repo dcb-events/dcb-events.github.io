@@ -37,7 +37,7 @@ The bike's lifecycle is one projection over the Events tagged with the bike. The
 
 ### Feature 1: Bike lifecycle
 
-This example only models the bike's lifecycle. The `Bike` entity marks its `status` as the [lifecycle](../notation/index.md#lifecycles), so the DCB Playground draws the state machine: which Event moves a bike to which state, and which conditions guard each move.
+This example only models the bike's lifecycle: the `status` projection holds one of the states of the `BikeStatus` enum. The DCB Playground draws the state machine of such a projection in its [Lifecycle tab](../notation/index.md#lifecycles): which Event moves a bike to which state, and which conditions guard each move.
 
 ```dcb id="bike_rental_01"
 model "Bike rental"
@@ -53,17 +53,14 @@ event BikeSentToRepair { tag bikeId: BikeId }
 event BikeRepaired { tag bikeId: BikeId }
 
 @icon("🚲")
-entity Bike (tag bikeId: BikeId) {
-  lifecycle status
-  status = BikeStatus
-}
-
-projection BikeStatus (tag bikeId: BikeId): BikeStatus = Unknown {
-  on BikeAddedToFleet => set Available
-  on BikeRented => set Rented
-  on BikeReturned => set Available
-  on BikeSentToRepair => set InRepair
-  on BikeRepaired => set Available
+group Bike (tag bikeId: BikeId) {
+  projection status: BikeStatus = Unknown {
+    on BikeAddedToFleet => set Available
+    on BikeRented => set Rented
+    on BikeReturned => set Available
+    on BikeSentToRepair => set InRepair
+    on BikeRepaired => set Available
+  }
 }
 
 @feature("Fleet")
@@ -158,23 +155,21 @@ command ReturnBike(bikeId: BikeId, memberId: MemberId) {
 
 !!! note
 
-    The entity is optional, the commands could read the `BikeStatus` projection directly. It is used here because it makes the playground draw the state machine. Entities and lifecycles are [experimental](../notation/index.md#experimental-features) features of the notation.
+    `Bike` is a [group](../notation/index.md#groups): it gives the projections of a bike a common name and has no effect on the consistency boundary. It is optional, `status` could also be a projection of its own.
 
 ### Feature 2: Rentals per member
 
 This example extends the previous one, so that a member can rent at most two bikes at a time and only return bikes they rented.
 
-The `MemberActiveRentals` projection counts the rentals of a member: `BikeRented` increments it, `BikeReturned` decrements it. Because both Events carry the member's Tag, the projection reads them across all bikes. `RentBike` now reads the bike _and_ the member, so its consistency boundary covers both, but nothing else: two members renting two different bikes don't affect each other.
+The `activeRentals` projection of the `Member` group counts the rentals of a member: `BikeRented` increments it, `BikeReturned` decrements it. Because both Events carry the member's Tag, the projection reads them across all bikes. `RentBike` now reads the bike _and_ the member, so its consistency boundary covers both, but nothing else: two members renting two different bikes don't affect each other.
 
 ```dcb id="bike_rental_02" extends="bike_rental_01"
 @icon("🧑")
-entity Member (tag memberId: MemberId) {
-  activeRentals = MemberActiveRentals
-}
-
-projection MemberActiveRentals (tag memberId: MemberId): integer = 0 {
-  on BikeRented => increment 1
-  on BikeReturned => decrement 1
+group Member (tag memberId: MemberId) {
+  projection activeRentals: integer = 0 {
+    on BikeRented => increment 1
+    on BikeReturned => decrement 1
+  }
 }
 
 projection BikeRentedByMember (tag bikeId: BikeId, tag memberId: MemberId): boolean = false {
@@ -251,7 +246,7 @@ command ReturnBike(bikeId: BikeId, memberId: MemberId) {
 
 This example extends the previous one, so that a member can report damage when returning a bike. The bike then goes to repair in the same decision.
 
-Instead of a separate command, `ReturnBike` appends a second Event with a [conditional emit](../notation/index.md#conditional-emits): `BikeSentToRepair` is only appended if the bike was reported damaged. Both Events are appended atomically, so there is no moment in which the damaged bike is available for rent.
+Instead of a separate command, `ReturnBike` appends a second Event in a [branch](../notation/index.md#branches): `BikeSentToRepair` is only appended if the bike was reported damaged. Both Events are appended atomically, so there is no moment in which the damaged bike is available for rent.
 
 ```dcb id="bike_rental_03" extends="bike_rental_02"
 @feature("Rentals")
@@ -264,8 +259,7 @@ command ReturnBike(bikeId: BikeId, memberId: MemberId, damaged: boolean) {
     else reject "Bike is rented by another member"
 
   emit BikeReturned { bikeId, memberId }
-  emit BikeSentToRepair { bikeId }
-    when damaged is true
+  if damaged is true => emit BikeSentToRepair { bikeId }
 
   scenarios {
     scenario "Return a bike rented by another member" {

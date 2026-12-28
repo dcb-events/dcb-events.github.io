@@ -28,6 +28,7 @@ With that, a dedicated Decision Model can be created that verifies the token. Th
 ```dcb id="opt_in_token_01"
 model "Opt-in token"
 
+@sensitive
 tag type EmailAddress = string
 tag type Otp = string
 
@@ -44,6 +45,17 @@ projection SignUpName (tag emailAddress: EmailAddress, tag otp: Otp): string = n
 
 projection OtpUsed (tag emailAddress: EmailAddress, tag otp: Otp): boolean = false {
   on SignUpConfirmed => set true
+}
+
+command InitiateSignUp(emailAddress: EmailAddress, otp: Otp, name: string) {
+  emit SignUpInitiated { emailAddress, otp, name }
+
+  scenarios {
+    scenario "Initiate SignUp" {
+      when InitiateSignUp { emailAddress: "john.doe@example.com", otp: "444444", name: "John Doe" }
+      then SignUpInitiated { emailAddress: "john.doe@example.com", otp: "444444", name: "John Doe" }
+    }
+  }
 }
 
 command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp) {
@@ -65,14 +77,14 @@ command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp) {
     }
 
     scenario "Confirm SignUp for OTP assigned to different email address" {
-      given SignUpInitiated { emailAddress: "john.doe@example.com", otp: "111111", name: "John Doe" }
+      given SignUpInitiated { emailAddress: "john.doe@example.com", otp: "111111" }
       when ConfirmSignUp { emailAddress: "jane.doe@example.com", otp: "111111" }
       then rejected "No sign-up is pending for this code"
     }
 
     scenario "Confirm SignUp for already used OTP" {
-      given SignUpInitiated { emailAddress: "john.doe@example.com", otp: "222222", name: "John Doe" }
-      and SignUpConfirmed { emailAddress: "john.doe@example.com", otp: "222222", name: "John Doe" }
+      given SignUpInitiated { emailAddress: "john.doe@example.com", otp: "222222" }
+      and SignUpConfirmed { emailAddress: "john.doe@example.com", otp: "222222" }
       when ConfirmSignUp { emailAddress: "john.doe@example.com", otp: "222222" }
       then rejected "Code was already used"
     }
@@ -86,26 +98,37 @@ command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp) {
 }
 ```
 
+The server generates the OTP before it handles the `InitiateSignUp` command. The email address is personal data, so the model marks its type as [`@sensitive`](../notation/reference.md#sensitive): a real implementation has to hash it before it is used as a Tag.
+
 ### Feature 2: Expiring OTP
 
 A requirement might be to _expire_ tokens after a given time (for example: 60 minutes). The example can be easily adjusted to implement that feature:
 
 !!! note
 
-    The notation has no clock, so time is data: `SignUpInitiated` stores when the OTP expires (`expiresAt`), and the current time is passed to `ConfirmSignUp` as `now`. For simplicity, both are plain numbers of minutes. Typically, they are timestamps, with `expiresAt` calculated from the time the sign-up was initiated.
+    The notation has no clock, so [time is data](../notation/index.md#time): both commands are passed the current time as `now`. `InitiateSignUp` adds 60 minutes to it and stores in the Event when the OTP expires (`expiresAt`), and `ConfirmSignUp` compares the two.
 
 ```dcb id="opt_in_token_02" extends="opt_in_token_01"
 model "Opt-in token (expiring)"
 
-type Minute = integer
+event SignUpInitiated { tag emailAddress: EmailAddress, tag otp: Otp, name: string, expiresAt: datetime }
 
-event SignUpInitiated { tag emailAddress: EmailAddress, tag otp: Otp, name: string, expiresAt: Minute }
-
-projection OtpExpiresAt (tag emailAddress: EmailAddress, tag otp: Otp): Minute = 0 {
+projection OtpExpiresAt (tag emailAddress: EmailAddress, tag otp: Otp): datetime = null {
   on SignUpInitiated => set event.data.expiresAt
 }
 
-command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp, now: Minute) {
+command InitiateSignUp(emailAddress: EmailAddress, otp: Otp, name: string, now: datetime) {
+  emit SignUpInitiated { emailAddress, otp, name, expiresAt: now + 60m }
+
+  scenarios {
+    scenario "Initiate SignUp" {
+      when InitiateSignUp { emailAddress: "john.doe@example.com", otp: "444444", name: "John Doe", now: "2026-01-01T12:00:00Z" }
+      then SignUpInitiated { emailAddress: "john.doe@example.com", otp: "444444", name: "John Doe", expiresAt: "2026-01-01T13:00:00Z" }
+    }
+  }
+}
+
+command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp, now: datetime) {
   alias pending = SignUpPending(emailAddress, otp)
   alias used = OtpUsed(emailAddress, otp)
   alias expiresAt = OtpExpiresAt(emailAddress, otp)
@@ -121,33 +144,15 @@ command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp, now: Minute) {
   emit SignUpConfirmed { emailAddress, otp, name }
 
   scenarios {
-    scenario "Confirm SignUp for non-existing OTP" {
-      when ConfirmSignUp { emailAddress: "john.doe@example.com", otp: "000000", now: 100 }
-      then rejected "No sign-up is pending for this code"
-    }
-
-    scenario "Confirm SignUp for OTP assigned to different email address" {
-      given SignUpInitiated { emailAddress: "john.doe@example.com", otp: "111111", name: "John Doe", expiresAt: 160 }
-      when ConfirmSignUp { emailAddress: "jane.doe@example.com", otp: "111111", now: 100 }
-      then rejected "No sign-up is pending for this code"
-    }
-
-    scenario "Confirm SignUp for already used OTP" {
-      given SignUpInitiated { emailAddress: "john.doe@example.com", otp: "222222", name: "John Doe", expiresAt: 160 }
-      and SignUpConfirmed { emailAddress: "john.doe@example.com", otp: "222222", name: "John Doe" }
-      when ConfirmSignUp { emailAddress: "john.doe@example.com", otp: "222222", now: 100 }
-      then rejected "Code was already used"
-    }
-
     scenario "Confirm SignUp for expired OTP" {
-      given SignUpInitiated { emailAddress: "john.doe@example.com", otp: "333333", name: "John Doe", expiresAt: 99 }
-      when ConfirmSignUp { emailAddress: "john.doe@example.com", otp: "333333", now: 100 }
+      given SignUpInitiated { emailAddress: "john.doe@example.com", otp: "333333", expiresAt: "2026-01-01T13:00:00Z" }
+      when ConfirmSignUp { emailAddress: "john.doe@example.com", otp: "333333", now: "2026-01-01T13:00:00Z" }
       then rejected "Code has expired"
     }
 
     scenario "Confirm SignUp for valid OTP" {
-      given SignUpInitiated { emailAddress: "john.doe@example.com", otp: "444444", name: "John Doe", expiresAt: 160 }
-      when ConfirmSignUp { emailAddress: "john.doe@example.com", otp: "444444", now: 100 }
+      given SignUpInitiated { emailAddress: "john.doe@example.com", otp: "444444", name: "John Doe", expiresAt: "2026-01-01T13:00:00Z" }
+      when ConfirmSignUp { emailAddress: "john.doe@example.com", otp: "444444", now: "2026-01-01T12:59:00Z" }
       then SignUpConfirmed { emailAddress: "john.doe@example.com", otp: "444444", name: "John Doe" }
     }
   }
