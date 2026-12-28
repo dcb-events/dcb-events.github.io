@@ -1693,10 +1693,12 @@
 <p>With DCB, a short token (i.e. <dfn title="One-Time Password">OTP</dfn>) can be generated on the server and stored with the data of the initial Event (<code>SignUpInitiated</code>).</p>
 <p>With that, a dedicated Decision Model can be created that verifies the token. The token is invalidated as soon as the sign up was finalized (<code>SignUpConfirmed</code> Event)</p>
 <h3 id="feature-1-simple-one-time-password-otp">Feature 1: Simple One-Time Password (OTP)</h3>
-<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button" href="/notation/" title="What is this notation?" aria-label="What is this notation?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></a><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-1XW4_aOBT-K9HRPiYQAgMkT63aXe2udoeRSvtS8XASn4BnEzuKHVqE-O-VnXALl5lpaatKGyHBOPY53_edm2cNv6lkQTlCBAutCxV1uyyJO7QkoVW3fqe6uWSUdZc9v_OopAAXWBL_a9Y-UKm4FBBBz-_0wAWBOUEEk0J7XDha_kdme1IpLfPpqqC3lHLBNZdCQfRxvd3_e448e81YSUqBC1tMa9CrwrxXuuRiDhsXuJriHCJdVrRxd-cnunj-sZkLlt8FLO_4XLwv_jJvUBMDF4pSFlRqTkf76Bhzs2k1rV23GHE1KYwnzCBKMVNklv7hSjd_HnCRlkvLXE3wBVbs14mZRpBnWJq5oHFuCLeJGnyzA0-1Xm-kSHmZ_6_XBb1M0gnN9eo462bW5SMlZuFqQj6QYDWWxs8lYTXOz2l6oth-nxHLAFxiVlGzFkuZEQpo8XTBIsTsg9m7W1ygYBmVNSxbXGcLyWiLum4YijQ0Lrd1eZJU93VQfgjhg1Bf4SuqLPt2us2hhybZtum3OZJgoov3ytr5tQJ-2AmeCvjMhUTmOQp2IfcbY7XlX6q1zFyIZSUYlisLFTOOCiIodnW8L_yLRb4-phatocASc9JU3p-hvqm7zZltZnmzMdS2OCq17dV7EO2U-47u9_22rcFR0d8agU04wQ4SLaNU_4mCvePMVmY7ThsDkhhPUBs7XE3LyuAraQ_8XjqKz4VXFQ5XTnPSSWXp6AVXTiIZ2XK85MvG4sTRHyaPWp7eSEbOJ1QOZiUhWzn1UTNGqjjjakFnRsfRbN7qcnNxt5e_VoyN6AafSkhgyWW70DmDCEZxOKSkd-excEzeYECBh30WeyM2Sn0_GWE_wf3tsuHj1OyszkIKjz5zpY3wk-kD7BrLmSYy50sS9fD9tDC_1oDlvMrNnfdUFXiUC9Fhkl7RZ8yLjDqJzJu5HoFvH9hsXNCNLVnpRFqgdeSs7vWNunb64tQxuWN1Stl4FLJg7AVJEniDOEUv9MPQ64V9_65PPt4Fo6s6TaYPDirjkZijpcN4mlJJQjuWtIO7Nvm0fNdGH0ONL5WyZ589_L_lQjhvpZ2Lz4wUCnrK_A-KVJj2Y3_oJ94wGIy9wd0w9ELCnheMBgyHY2JBGl-N1GGBPzujbx2SwD5nQ-Jem_s39nWLQm3Mf3X4L3TefcCHjAZBEHtjZgKe9Hse4gA9H4e-3yc_HgXjqwFfYsZ_XqQH9vlu6jfmz6u_HV1H8u_-ib9Ndl3jZz5fAJ05glMKEQAA" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_1_1" name="__dcb_1" type="radio"><input id="__dcb_1_2" name="__dcb_1" type="radio"><div class="tabbed-labels"><label for="__dcb_1_1">DCB notation</label><label for="__dcb_1_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Opt-in token&quot;
+<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button" href="/notation/" title="What is this notation?" aria-label="What is this notation?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></a><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-1XXY_iNhT9K5HVxxhCyADJU6vdVm3VDiMNuy8VDzfxDXia2FHssDtC_PfKTiCEr6EzdKpVmxeE7dx7z7nHx86afKeSJeZAIrLUulBRv8-SuIcrFFr16znVzyXDrL8aDHpPSgriEpbEv5uxz1gqLgWJyGDQ84hLBORIIjItNOXC0fJPNMuTSmmZz54L_IgpF1xzKRSJ_lhv1_-YA89-YKxEpYhLtjWtiX4uzLzSJRcLsnEJVzNYkEiXFZo_jygU13yF9dDG3YWc6uLqSJu5SyzkM-U98oX4VPxiZkAjIy4pSllgqTl21mEXRrPoeVanPgDJ1bQwmSAjUQqZsnh-40o3f_ewSIvlIFwN8G9EsT9HYRpCrog0d4mGhQF8CNTUN9_LVPP1QYqUl_n_fJ3ha-6SRSmroiu6uc34hIkZuKjHBxSsLqVJc45XDYtTlB4R1q4zXJn6VpBV2IzFUmYIghzAdImtELLPZu1ucAmCZVjWZdm9dXIfGWpB1xaiUJMm5XZbHmnqvu7JuwDe6_QFvKLKsrfDbV56aLS2Vd-mQ8FUF5-UjfNtNXzfCF5q-NwlicxzEOyM9rd01qH_u9YSy0owKJ9ry1Aai5eOLCghR21btO7yE63b2fsT_G1qyzqxzAxvtsf-8XQj4o6KGzV8g_3rsr4mkHFQJCLFzohb5z7r0relfmOgbeuo1PasbYs49Ix_MH0r6kMOOq596wo66k-kYLzOvSYZpvpnEOyRM6vOw35tTLHIeALaxONqVlZoRktsEdxLR_GFoFXhcOU0rzqpLB295MpJJENrrFdlth06SvuTUddh3g-SofMFlANZicCenebdS5esd9jhnWbbnW34T1BAyeWhZXNGIjKOwxEmgzvKwgnSIECfwpDFdMzGqeclYxgm0H45bB3L2flDcxycsv4FX6GoDfDLEi3zUC6q3Hy8HFNAnuRS9JjE7_Er5EWGvUTmzW0sIoF92kJ-lUvhfJQGpEt0E11WOpF2uqjijKul5b3-WrKIm6-MY_dloOGGJc3tzrP8pmwyDpk_oX6S-DSIU6ChF4Z0EA69uyF6cOeP2xiNXhp6rY6FFBS_cqWNsKezhw7nh259S8o9-5whuN4LXX7nr9iaO57CdBh7Iy-hIz-Y0OBuFNIQYUD9ccBgNEHmp_FFnqazBweUyYjM0dJhPE2xRKEdC9qB3Xn0Mn2XLomvkcrAPsS64VV9AYEvB3ufvowYBr4f0wkzfUmGAwoQAPVg5HlD9OKxP7nYl32DvFq_t26Ab58a1vnb75si32LLtWW-rrVnTqXWjDw2iMMx0Mk4YDTwMKUwHDI6CfyhDzGDJL3czBVk_N_r4iXHvd0Z8_oT5a1aunyizDd_AU5sPWkQFAAA" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_1_1" name="__dcb_1" type="radio"><input id="__dcb_1_2" name="__dcb_1" type="radio"><div class="tabbed-labels"><label for="__dcb_1_1">DCB notation</label><label for="__dcb_1_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Opt-in token&quot;
 
 // Types
+@sensitive
 tag type EmailAddress = string
+
 tag type Otp = string
 
 // Events
@@ -1717,6 +1719,17 @@ projection OtpUsed (tag emailAddress: EmailAddress, tag otp: Otp): boolean = fal
 }
 
 // Commands
+command InitiateSignUp(emailAddress: EmailAddress, otp: Otp, name: string) {
+  emit SignUpInitiated { emailAddress, otp, name }
+
+  scenarios {
+    scenario &quot;Initiate SignUp&quot; {
+      when InitiateSignUp { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;444444&quot;, name: &quot;John Doe&quot; }
+      then SignUpInitiated { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;444444&quot;, name: &quot;John Doe&quot; }
+    }
+  }
+}
+
 command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp) {
   alias pending = SignUpPending(emailAddress, otp)
   alias used = OtpUsed(emailAddress, otp)
@@ -1736,14 +1749,14 @@ command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp) {
     }
 
     scenario &quot;Confirm SignUp for OTP assigned to different email address&quot; {
-      given SignUpInitiated { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;111111&quot;, name: &quot;John Doe&quot; }
+      given SignUpInitiated { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;111111&quot; }
       when ConfirmSignUp { emailAddress: &quot;jane.doe@example.com&quot;, otp: &quot;111111&quot; }
       then rejected &quot;No sign-up is pending for this code&quot;
     }
 
     scenario &quot;Confirm SignUp for already used OTP&quot; {
-      given SignUpInitiated { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;222222&quot;, name: &quot;John Doe&quot; }
-      and SignUpConfirmed { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;222222&quot;, name: &quot;John Doe&quot; }
+      given SignUpInitiated { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;222222&quot; }
+      and SignUpConfirmed { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;222222&quot; }
       when ConfirmSignUp { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;222222&quot; }
       then rejected &quot;Code was already used&quot;
     }
@@ -1758,7 +1771,9 @@ command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp) {
 "><code><span class="dcb-line"><span class="dcb-hl-keyword">model</span> <span class="dcb-hl-string">"Opt-in token"</span></span>
 <span class="dcb-line"></span>
 <span class="dcb-line"><span class="dcb-hl-comment">// Types</span></span>
+<span class="dcb-line"><span class="dcb-hl-annotation">@</span><span class="dcb-hl-annotation">sensitive</span></span>
 <span class="dcb-line"><span class="dcb-hl-keyword">tag</span> <span class="dcb-hl-keyword">type</span> <span class="dcb-hl-type">EmailAddress</span> = <span class="dcb-hl-type">string</span></span>
+<span class="dcb-line"></span>
 <span class="dcb-line"><span class="dcb-hl-keyword">tag</span> <span class="dcb-hl-keyword">type</span> <span class="dcb-hl-type">Otp</span> = <span class="dcb-hl-type">string</span></span>
 <span class="dcb-line"></span>
 <span class="dcb-line"><span class="dcb-hl-comment">// Events</span></span>
@@ -1779,6 +1794,16 @@ command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp) {
 <span class="dcb-line">}</span>
 <span class="dcb-line"></span>
 <span class="dcb-line"><span class="dcb-hl-comment">// Commands</span></span>
+<span class="dcb-line"><span class="dcb-hl-keyword">command</span> <span class="dcb-hl-type">InitiateSignUp</span>(emailAddress: <span class="dcb-hl-type">EmailAddress</span>, otp: <span class="dcb-hl-type">Otp</span>, name: <span class="dcb-hl-type">string</span>) {</span>
+<span class="dcb-line">  <span class="dcb-hl-flow">emit</span> <span class="dcb-hl-type">SignUpInitiated</span> { emailAddress, otp, name }</span>
+<span class="dcb-line"></span>
+<details class="dcb-fold dcb-fold--scenarios"><summary>  <span class="dcb-fold__marker"></span>1 scenario</summary><span class="dcb-line">  <span class="dcb-hl-flow">scenarios</span> {</span>
+<span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Initiate SignUp"</span> {</span>
+<span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">InitiateSignUp</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"444444"</span>, name: <span class="dcb-hl-string">"John Doe"</span> }</span>
+<span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-type">SignUpInitiated</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"444444"</span>, name: <span class="dcb-hl-string">"John Doe"</span> }</span>
+<span class="dcb-line">    }</span>
+<span class="dcb-line">  }</span></details><span class="dcb-line">}</span>
+<span class="dcb-line"></span>
 <span class="dcb-line"><span class="dcb-hl-keyword">command</span> <span class="dcb-hl-type">ConfirmSignUp</span>(emailAddress: <span class="dcb-hl-type">EmailAddress</span>, otp: <span class="dcb-hl-type">Otp</span>) {</span>
 <span class="dcb-line">  <span class="dcb-hl-flow">alias</span> pending = <span class="dcb-hl-type">SignUpPending</span>(emailAddress, otp)</span>
 <span class="dcb-line">  <span class="dcb-hl-flow">alias</span> used = <span class="dcb-hl-type">OtpUsed</span>(emailAddress, otp)</span>
@@ -1798,14 +1823,14 @@ command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp) {
 <span class="dcb-line">    }</span>
 <span class="dcb-line"></span>
 <span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Confirm SignUp for OTP assigned to different email address"</span> {</span>
-<span class="dcb-line">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">SignUpInitiated</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"111111"</span>, name: <span class="dcb-hl-string">"John Doe"</span> }</span>
+<span class="dcb-line">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">SignUpInitiated</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"111111"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ConfirmSignUp</span> { emailAddress: <span class="dcb-hl-string">"jane.doe@example.com"</span>, otp: <span class="dcb-hl-string">"111111"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-keyword">rejected</span> <span class="dcb-hl-string">"No sign-up is pending for this code"</span></span>
 <span class="dcb-line">    }</span>
 <span class="dcb-line"></span>
 <span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Confirm SignUp for already used OTP"</span> {</span>
-<span class="dcb-line">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">SignUpInitiated</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"222222"</span>, name: <span class="dcb-hl-string">"John Doe"</span> }</span>
-<span class="dcb-line">      <span class="dcb-hl-keyword">and</span> <span class="dcb-hl-type">SignUpConfirmed</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"222222"</span>, name: <span class="dcb-hl-string">"John Doe"</span> }</span>
+<span class="dcb-line">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">SignUpInitiated</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"222222"</span> }</span>
+<span class="dcb-line">      <span class="dcb-hl-keyword">and</span> <span class="dcb-hl-type">SignUpConfirmed</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"222222"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ConfirmSignUp</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"222222"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-keyword">rejected</span> <span class="dcb-hl-string">"Code was already used"</span></span>
 <span class="dcb-line">    }</span>
@@ -1816,26 +1841,28 @@ command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp) {
 <span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-type">SignUpConfirmed</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"444444"</span>, name: <span class="dcb-hl-string">"John Doe"</span> }</span>
 <span class="dcb-line">    }</span>
 <span class="dcb-line">  }</span></details><span class="dcb-line">}</span>
-<span class="dcb-line"></span></code></pre></div><div class="tabbed-block"><div class="dcb-boundary"><p class="dcb-boundary__command"><code>ConfirmSignUp</code> <span class="dcb-boundary__summary">reads 2 types, 2 tags</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>pending</code></td><td><code>SignUpInitiated</code></td><td><code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></td></tr><tr><td><code>used</code></td><td><code>SignUpConfirmed</code></td><td><code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></td></tr><tr><td><code>name</code></td><td><code>SignUpInitiated</code></td><td><code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></p></div></div></div></div></div>
+<span class="dcb-line"></span></code></pre></div><div class="tabbed-block"><div class="dcb-boundary"><p class="dcb-boundary__command"><code>InitiateSignUp</code> <span class="dcb-boundary__summary">reads nothing</span></p><p>No Query: the events are appended without an <code>AppendCondition</code>.</p><p class="dcb-boundary__writes">Tags of the appended events: <code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></p><p class="dcb-boundary__command"><code>ConfirmSignUp</code> <span class="dcb-boundary__summary">reads 2 types, 2 tags</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>pending</code></td><td><code>SignUpInitiated</code></td><td><code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></td></tr><tr><td><code>used</code></td><td><code>SignUpConfirmed</code></td><td><code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></td></tr><tr><td><code>name</code></td><td><code>SignUpInitiated</code></td><td><code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></p></div></div></div></div></div>
+<p>The server generates the OTP before it handles the <code>InitiateSignUp</code> command. The email address is personal data, so the model marks its type as <a href="../../notation/reference/#sensitive"><code>@sensitive</code></a>: a real implementation has to hash it before it is used as a Tag.</p>
 <h3 id="feature-2-expiring-otp">Feature 2: Expiring OTP</h3>
 <p>A requirement might be to <em>expire</em> tokens after a given time (for example: 60 minutes). The example can be easily adjusted to implement that feature:</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The notation has no clock, so time is data: <code>SignUpInitiated</code> stores when the OTP expires (<code>expiresAt</code>), and the current time is passed to <code>ConfirmSignUp</code> as <code>now</code>. For simplicity, both are plain numbers of minutes. Typically, they are timestamps, with <code>expiresAt</code> calculated from the time the sign-up was initiated.</p>
+<p>The notation has no clock, so <a href="../../notation/#time">time is data</a>: both commands are passed the current time as <code>now</code>. <code>InitiateSignUp</code> adds 60 minutes to it and stores in the Event when the OTP expires (<code>expiresAt</code>), and <code>ConfirmSignUp</code> compares the two.</p>
 </div>
-<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button" href="/notation/" title="What is this notation?" aria-label="What is this notation?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></a><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-VYW2_bNhT-KwKxhw2QEtmWbEtPK9oO27DGAer2ZfDDkXhkM5NIQaScGob--0BKvki-xFmcFMX4koQiz-X7zvlIZk1-kvECMyAhWSiVy_D2lsbRDS6RK3lbf5O3maCY3i577s2DFJzYhMbRJz33FQvJBCch6bk3PWITDhmSkExy5TBuKfEPcutn_JazgvH5L8QmcSmVyKarHD9gwjhTTHBJwr_Xm60fM2DpO0oLlJLYZBPemqhVrr9LpU2RyiZMTmFOQlWUWNnb_ROV_5dtnxgvFR7bybjCORakqmY2McCciPwzm_Mv-R_6CyikxCZ5IXIsFMPWOmxn2CxaTWt3nfyZnOTaE6QkTCCVqKf-YlI1f-6lIEzmHXM1HM-wYn4cmGnge5YlQzvKd-rQ3BbtJ83NbKJgrvHr4qbTne25q-F_L3jCiux_C_9TeOka5oqpVbuIZ8blA8Z64mx93yOndSyNn1PAKpgfw_QAsd06DZYOcAlpic1cJESKwEknT5uYCCH9qtduJxfAaYpFHZbp1aN9qbEFVQuXRF2fy9qMEYXDorqrSXmThPeoPpMvL9P05ek2m-6bYtuUX9WCYKLyL9LY-bEI31eCywmfqPzjnm69Scp7angmY_c1-N5ptCZ9ZpNYZBlwekICGkxrlz-qworHFx5IkSg5hWJlcoaUgSQhybe6uBPSk6K5bmMUrkkOBWSosLg7gmFVq_eRZXq6qnR2mzhKuTn7dkF0W_gV3XcO_VYMh431ioHsDtIuGS01v3YEpoU43WudFBP1O3D6mVHTgt2CqXSQSFkMylw35bQodXwF7gK_E5Zkc-6UucWk1ey0ElFYasGkFQuKRnRO-TJFceDoN13QHU_vBUXrEaQFaYFAV1az9bTtPQlpO5gXCAqL6cKoecHmi9b-LoC6L6sjwSxAWrUPapQzL6OUyQUeuZu0Ln8b81cnefPK6dRa1SiojJFDwURXQhnVz6QRjUdRf-CMhhA7Xi_pORAFvjMYR77vj4a-T_3dM6rJx6qzM3xzwR38xqTSBTCZ3pOtZB-R5zlbIq9vd48L_duaQDEvM_24O0SFPIgFv6ECf8VvkOUp3sQiay6OIXHN0LGJRxL2XLeqbKIaq6JUsTAh1_QZBupHZO3-2cWsK65GrNf33JE_diDyxo6H6DoBJr4T9_tIgyDyg6F3FrHJ9N4CqT0itZSwKEsSLJAry6RvwfYoehrIc6cuBQXPBbVnxi78P8WCWx-EbspdW4W9oWuE5SIOgeMF7t6WQ4iGwSgagzMMAB3Po74DNI6cQTyifkIxGACc5XBfjC6u-muT1TfjIrLsc5fRq_q-vDAuM__SwjhxfmxLIXGjuB-MRg7FKHC8eBg4kY9jJ0ogGOI4cCkEZ0thCSn7fjXgmXHVhr3M3VleNkdii5jtP7CuU4EnM9fH3pbeYAQexhE6wcDrOV4coxN4cd_B0dAd0iHScRSdpbc56b8bwQMzniI4CK7D787bVfqudVWqZtW_G-OnYN8VAAA" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_2_1" name="__dcb_2" type="radio"><input id="__dcb_2_2" name="__dcb_2" type="radio"><div class="tabbed-labels"><label for="__dcb_2_1">DCB notation</label><label for="__dcb_2_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Opt-in token (expiring)&quot;
+<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button" href="/notation/" title="What is this notation?" aria-label="What is this notation?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></a><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-VYW4-bOBT-K8jah10Jz0ACIfC0VdvV7mo7GalpH3aVB2MfEneJjbDJzCjiv1c25EJukzbpVFV5iWKbc_u-czFL9IuiM5gTlKCZ1oVKbm8ZTW9gAUKr22ZP3c4lg_x24fs3n5QUyEWMpu_M2kcoFZcCJcj3bzzkIkHmgBI0KjTmwtHyfxDOr_BY8JKL6W_IRbRSWs7HTwW8gYwLrrkUCiX_LVevvp0Tnr9irASlkItW5i2RfirMvtJGFKpdxNWYTFGiywrMn_cgFNd8Ac1S7a5FjnRxtqR64iLr_RHz3vOp-FD8ZXaIBoZcVJSygFJz6JyDrhvtoadxo3rHSa5GhdFEcpRkJFfWn3-40u3fLV-k9WVHXOPgF0ixP3ti2oB8kSSLLahXel8cIxo0t4qeFThxkSZTE8HdyBmHJ1sKGwBeS5Hxcv7TAvBcvCYumpayKrosnliNn4CahZMEvwfBGlNaNcfiqsn0UEj3ArY5Z2Jl7FuQvIJ2LZUyByLQjpsushaS_KM5u16cEcFyKBuzbLIeTEwTWqKb8qTAEHTRiGnyfI9Tdw0mL-LwFtIn_BVVnl_ubvvSfcu1FfvqTghGuvigrJwfC_DtQnA-4CNdvN0qXC_icqccfgfQN5XaID9xEZXzORHsSB1YaWl0_qRldkuSfLi4w6WyEoyUT00lVhqK50YLUpI5aEuDZTfUyXKze3cAirrpBAeOmeV6Nantbze1wd2iS7JsaSZLlCDCjGU5ZPpPIth7zg5LkQ9GSMmns845Vq3pej8eeO9QXXfrUJvPPzbrrsuVJSI5JwolqFh35U0bP9qyr0uY2vi3sqNSq8FrY8RuA_mG6ndmzo4N-2X9GxqyKS-7YHRmiWtb0CkeVArGG93LvbTcJU5tjAXGKdFGHlfjsrLZXsLGgzvpKD4VuCocrpz2VSeTpaNnXDlUMrC97yzNlip7av8wNN_V-1oycB6IckheAmFPTvvumZq2-ltX3bQEoqEcz-y8sVeSDpauQ6bNiHIaJQydvpC8QNnuULBuO7qiIEjJ5W5L58zc0CNGo7TXx9GAUBz4mY9JGoe4P0zDMIwGYcjCzQ1-1YacdSVux4VDo8GUL0A0Xe1hBhYlUk6rufmIsB8C9EnOxA2T8Ds8knmRww2V8_bmkqDAPhtD_pYz4byRJpsMMgnqeb0B9nzs-WO_l3he4nn_WsB0q1pWmkr7blGlOVczC0rzScOGo73_7_dbRjS5or1bLbRjdX9j9cTWkwYfvxd4UTjEJA2GOADwcAxZiGmvByyO0zAebKlp-dbCY7NTSIHhkStt0nU0vu9gtttXrwmZZ58jGDRp1IVg8hUFZx0nkg7iKB0SPIgJ4CBgISaMprhPIxZmDOI-ISfjNBrfO0QZjcAcLR3GswxKENqxTjtkPTk8H75Ts_nXsMm3D7I1_ixciIDnhb0ILpmX0l4cRZhBGuOADmKchjDEaUbiAQxjj5H4JC7bZf9s_l4bgJ59GreO3zQvknyNlNuY-XXQHum1azDjiARAU8BxP_BxQCngOKA9DNHAG7ABsGGangRzQXL-_VC8sChftY0daFphfGHTupSLR-PT6Ug0ZiQLfR_7NI5xEMcUDyN_iCMfPAgMC2h4kgTttPTdaNC3z8uBvta3D3r_9KRybsp2ZtB6Un8GryG4e8EZAAA" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_2_1" name="__dcb_2" type="radio"><input id="__dcb_2_2" name="__dcb_2" type="radio"><div class="tabbed-labels"><label for="__dcb_2_1">DCB notation</label><label for="__dcb_2_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Opt-in token (expiring)&quot;
 
 // Types
+@sensitive
 tag type EmailAddress = string
+
 tag type Otp = string
-type Minute = integer
 
 // Events
 event SignUpInitiated {
   tag emailAddress: EmailAddress
   tag otp: Otp
   name: string
-  expiresAt: Minute
+  expiresAt: datetime
 }
 
 event SignUpConfirmed { tag emailAddress: EmailAddress, tag otp: Otp, name: string }
@@ -1853,12 +1880,23 @@ projection OtpUsed (tag emailAddress: EmailAddress, tag otp: Otp): boolean = fal
   on SignUpConfirmed =&gt; set true
 }
 
-projection OtpExpiresAt (tag emailAddress: EmailAddress, tag otp: Otp): Minute = 0 {
+projection OtpExpiresAt (tag emailAddress: EmailAddress, tag otp: Otp): datetime = null {
   on SignUpInitiated =&gt; set event.data.expiresAt
 }
 
 // Commands
-command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp, now: Minute) {
+command InitiateSignUp(emailAddress: EmailAddress, otp: Otp, name: string, now: datetime) {
+  emit SignUpInitiated { emailAddress, otp, name, expiresAt: now + 60m }
+
+  scenarios {
+    scenario &quot;Initiate SignUp&quot; {
+      when InitiateSignUp { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;444444&quot;, name: &quot;John Doe&quot;, now: &quot;2026-01-01T12:00:00Z&quot; }
+      then SignUpInitiated { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;444444&quot;, name: &quot;John Doe&quot;, expiresAt: &quot;2026-01-01T13:00:00Z&quot; }
+    }
+  }
+}
+
+command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp, now: datetime) {
   alias pending = SignUpPending(emailAddress, otp)
   alias used = OtpUsed(emailAddress, otp)
   alias expiresAt = OtpExpiresAt(emailAddress, otp)
@@ -1875,49 +1913,48 @@ command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp, now: Minute) {
 
   scenarios {
     scenario &quot;Confirm SignUp for non-existing OTP&quot; {
-      when ConfirmSignUp { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;000000&quot;, now: 100 }
+      when ConfirmSignUp { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;000000&quot; }
       then rejected &quot;No sign-up is pending for this code&quot;
     }
 
     scenario &quot;Confirm SignUp for OTP assigned to different email address&quot; {
-      given SignUpInitiated { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;111111&quot;, name: &quot;John Doe&quot;, expiresAt: 160 }
-      when ConfirmSignUp { emailAddress: &quot;jane.doe@example.com&quot;, otp: &quot;111111&quot;, now: 100 }
+      given SignUpInitiated { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;111111&quot; }
+      when ConfirmSignUp { emailAddress: &quot;jane.doe@example.com&quot;, otp: &quot;111111&quot; }
       then rejected &quot;No sign-up is pending for this code&quot;
     }
 
     scenario &quot;Confirm SignUp for already used OTP&quot; {
-      given SignUpInitiated { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;222222&quot;, name: &quot;John Doe&quot;, expiresAt: 160 }
-      and SignUpConfirmed { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;222222&quot;, name: &quot;John Doe&quot; }
-      when ConfirmSignUp { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;222222&quot;, now: 100 }
+      given SignUpInitiated { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;222222&quot; }
+      and SignUpConfirmed { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;222222&quot; }
+      when ConfirmSignUp { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;222222&quot; }
       then rejected &quot;Code was already used&quot;
     }
 
     scenario &quot;Confirm SignUp for valid OTP&quot; {
-      given SignUpInitiated { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;444444&quot;, name: &quot;John Doe&quot;, expiresAt: 160 }
-      when ConfirmSignUp { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;444444&quot;, now: 100 }
+      given SignUpInitiated { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;444444&quot;, name: &quot;John Doe&quot;, expiresAt: &quot;2026-01-01T13:00:00Z&quot; }
+      when ConfirmSignUp { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;444444&quot;, now: &quot;2026-01-01T12:59:00Z&quot; }
       then SignUpConfirmed { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;444444&quot;, name: &quot;John Doe&quot; }
     }
 
     scenario &quot;Confirm SignUp for expired OTP&quot; {
-      given SignUpInitiated { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;333333&quot;, name: &quot;John Doe&quot;, expiresAt: 99 }
-      when ConfirmSignUp { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;333333&quot;, now: 100 }
+      given SignUpInitiated { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;333333&quot;, expiresAt: &quot;2026-01-01T13:00:00Z&quot; }
+      when ConfirmSignUp { emailAddress: &quot;john.doe@example.com&quot;, otp: &quot;333333&quot;, now: &quot;2026-01-01T13:00:00Z&quot; }
       then rejected &quot;Code has expired&quot;
     }
   }
 }
 "><code><span class="dcb-line dcb-line--changed"><span class="dcb-hl-keyword">model</span> <span class="dcb-hl-string">"Opt-in token (expiring)"</span></span>
 <span class="dcb-line"></span>
-<span class="dcb-line"><span class="dcb-hl-comment">// Types</span></span>
+<span class="dcb-line"><span class="dcb-hl-comment">// Types</span></span><details class="dcb-fold dcb-fold--unchanged"><summary><span class="dcb-fold__marker"></span>4 unchanged lines</summary><span class="dcb-line"><span class="dcb-hl-annotation">@</span><span class="dcb-hl-annotation">sensitive</span></span>
 <span class="dcb-line"><span class="dcb-hl-keyword">tag</span> <span class="dcb-hl-keyword">type</span> <span class="dcb-hl-type">EmailAddress</span> = <span class="dcb-hl-type">string</span></span>
-<span class="dcb-line"><span class="dcb-hl-keyword">tag</span> <span class="dcb-hl-keyword">type</span> <span class="dcb-hl-type">Otp</span> = <span class="dcb-hl-type">string</span></span>
-<span class="dcb-line dcb-line--changed"><span class="dcb-hl-keyword">type</span> <span class="dcb-hl-type">Minute</span> = <span class="dcb-hl-type">integer</span></span>
 <span class="dcb-line"></span>
+<span class="dcb-line"><span class="dcb-hl-keyword">tag</span> <span class="dcb-hl-keyword">type</span> <span class="dcb-hl-type">Otp</span> = <span class="dcb-hl-type">string</span></span></details><span class="dcb-line"></span>
 <span class="dcb-line"><span class="dcb-hl-comment">// Events</span></span>
 <span class="dcb-line dcb-line--changed"><span class="dcb-hl-keyword">event</span> <span class="dcb-hl-type">SignUpInitiated</span> {</span>
 <span class="dcb-line dcb-line--changed">  <span class="dcb-hl-keyword">tag</span> emailAddress: <span class="dcb-hl-type">EmailAddress</span></span>
 <span class="dcb-line dcb-line--changed">  <span class="dcb-hl-keyword">tag</span> otp: <span class="dcb-hl-type">Otp</span></span>
 <span class="dcb-line dcb-line--changed">  name: <span class="dcb-hl-type">string</span></span>
-<span class="dcb-line dcb-line--changed">  expiresAt: <span class="dcb-hl-type">Minute</span></span>
+<span class="dcb-line dcb-line--changed">  expiresAt: <span class="dcb-hl-type">datetime</span></span>
 <span class="dcb-line dcb-line--changed">}</span>
 <span class="dcb-line"></span>
 <span class="dcb-line"><span class="dcb-hl-keyword">event</span> <span class="dcb-hl-type">SignUpConfirmed</span> { <span class="dcb-hl-keyword">tag</span> emailAddress: <span class="dcb-hl-type">EmailAddress</span>, <span class="dcb-hl-keyword">tag</span> otp: <span class="dcb-hl-type">Otp</span>, name: <span class="dcb-hl-type">string</span> }</span><details class="dcb-fold dcb-fold--unchanged"><summary><span class="dcb-fold__marker"></span>13 unchanged lines</summary><span class="dcb-line"></span>
@@ -1933,12 +1970,22 @@ command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp, now: Minute) {
 <span class="dcb-line"><span class="dcb-hl-keyword">projection</span> <span class="dcb-hl-type">OtpUsed</span> (<span class="dcb-hl-keyword">tag</span> emailAddress: <span class="dcb-hl-type">EmailAddress</span>, <span class="dcb-hl-keyword">tag</span> otp: <span class="dcb-hl-type">Otp</span>): <span class="dcb-hl-type">boolean</span> = <span class="dcb-hl-keyword">false</span> {</span>
 <span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">SignUpConfirmed</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-keyword">true</span></span>
 <span class="dcb-line">}</span></details><span class="dcb-line"></span>
-<span class="dcb-line dcb-line--changed"><span class="dcb-hl-keyword">projection</span> <span class="dcb-hl-type">OtpExpiresAt</span> (<span class="dcb-hl-keyword">tag</span> emailAddress: <span class="dcb-hl-type">EmailAddress</span>, <span class="dcb-hl-keyword">tag</span> otp: <span class="dcb-hl-type">Otp</span>): <span class="dcb-hl-type">Minute</span> = <span class="dcb-hl-number">0</span> {</span>
+<span class="dcb-line dcb-line--changed"><span class="dcb-hl-keyword">projection</span> <span class="dcb-hl-type">OtpExpiresAt</span> (<span class="dcb-hl-keyword">tag</span> emailAddress: <span class="dcb-hl-type">EmailAddress</span>, <span class="dcb-hl-keyword">tag</span> otp: <span class="dcb-hl-type">Otp</span>): <span class="dcb-hl-type">datetime</span> = <span class="dcb-hl-keyword">null</span> {</span>
 <span class="dcb-line dcb-line--changed">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">SignUpInitiated</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-keyword">event</span>.data.expiresAt</span>
 <span class="dcb-line dcb-line--changed">}</span>
 <span class="dcb-line"></span>
 <span class="dcb-line"><span class="dcb-hl-comment">// Commands</span></span>
-<span class="dcb-line dcb-line--changed"><span class="dcb-hl-keyword">command</span> <span class="dcb-hl-type">ConfirmSignUp</span>(emailAddress: <span class="dcb-hl-type">EmailAddress</span>, otp: <span class="dcb-hl-type">Otp</span>, now: <span class="dcb-hl-type">Minute</span>) {</span>
+<span class="dcb-line dcb-line--changed"><span class="dcb-hl-keyword">command</span> <span class="dcb-hl-type">InitiateSignUp</span>(emailAddress: <span class="dcb-hl-type">EmailAddress</span>, otp: <span class="dcb-hl-type">Otp</span>, name: <span class="dcb-hl-type">string</span>, now: <span class="dcb-hl-type">datetime</span>) {</span>
+<span class="dcb-line dcb-line--changed">  <span class="dcb-hl-flow">emit</span> <span class="dcb-hl-type">SignUpInitiated</span> { emailAddress, otp, name, expiresAt: now + <span class="dcb-hl-number">60m</span> }</span>
+<span class="dcb-line"></span>
+<details class="dcb-fold dcb-fold--scenarios dcb-fold--changed"><summary>  <span class="dcb-fold__marker"></span>1 scenario</summary><span class="dcb-line">  <span class="dcb-hl-flow">scenarios</span> {</span>
+<span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Initiate SignUp"</span> {</span>
+<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">InitiateSignUp</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"444444"</span>, name: <span class="dcb-hl-string">"John Doe"</span>, now: <span class="dcb-hl-string">"2026-01-01T12:00:00Z"</span> }</span>
+<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-type">SignUpInitiated</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"444444"</span>, name: <span class="dcb-hl-string">"John Doe"</span>, expiresAt: <span class="dcb-hl-string">"2026-01-01T13:00:00Z"</span> }</span>
+<span class="dcb-line">    }</span>
+<span class="dcb-line">  }</span></details><span class="dcb-line">}</span>
+<span class="dcb-line"></span>
+<span class="dcb-line dcb-line--changed"><span class="dcb-hl-keyword">command</span> <span class="dcb-hl-type">ConfirmSignUp</span>(emailAddress: <span class="dcb-hl-type">EmailAddress</span>, otp: <span class="dcb-hl-type">Otp</span>, now: <span class="dcb-hl-type">datetime</span>) {</span>
 <span class="dcb-line">  <span class="dcb-hl-flow">alias</span> pending = <span class="dcb-hl-type">SignUpPending</span>(emailAddress, otp)</span>
 <span class="dcb-line">  <span class="dcb-hl-flow">alias</span> used = <span class="dcb-hl-type">OtpUsed</span>(emailAddress, otp)</span>
 <span class="dcb-line dcb-line--changed">  <span class="dcb-hl-flow">alias</span> expiresAt = <span class="dcb-hl-type">OtpExpiresAt</span>(emailAddress, otp)</span>
@@ -1955,36 +2002,36 @@ command ConfirmSignUp(emailAddress: EmailAddress, otp: Otp, now: Minute) {
 <span class="dcb-line"></span>
 <details class="dcb-fold dcb-fold--scenarios dcb-fold--changed"><summary>  <span class="dcb-fold__marker"></span>5 scenarios</summary><span class="dcb-line">  <span class="dcb-hl-flow">scenarios</span> {</span>
 <span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Confirm SignUp for non-existing OTP"</span> {</span>
-<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ConfirmSignUp</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"000000"</span>, now: <span class="dcb-hl-number">100</span> }</span>
+<span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ConfirmSignUp</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"000000"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-keyword">rejected</span> <span class="dcb-hl-string">"No sign-up is pending for this code"</span></span>
 <span class="dcb-line">    }</span>
 <span class="dcb-line"></span>
 <span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Confirm SignUp for OTP assigned to different email address"</span> {</span>
-<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">SignUpInitiated</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"111111"</span>, name: <span class="dcb-hl-string">"John Doe"</span>, expiresAt: <span class="dcb-hl-number">160</span> }</span>
-<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ConfirmSignUp</span> { emailAddress: <span class="dcb-hl-string">"jane.doe@example.com"</span>, otp: <span class="dcb-hl-string">"111111"</span>, now: <span class="dcb-hl-number">100</span> }</span>
+<span class="dcb-line">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">SignUpInitiated</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"111111"</span> }</span>
+<span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ConfirmSignUp</span> { emailAddress: <span class="dcb-hl-string">"jane.doe@example.com"</span>, otp: <span class="dcb-hl-string">"111111"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-keyword">rejected</span> <span class="dcb-hl-string">"No sign-up is pending for this code"</span></span>
 <span class="dcb-line">    }</span>
 <span class="dcb-line"></span>
 <span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Confirm SignUp for already used OTP"</span> {</span>
-<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">SignUpInitiated</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"222222"</span>, name: <span class="dcb-hl-string">"John Doe"</span>, expiresAt: <span class="dcb-hl-number">160</span> }</span>
-<span class="dcb-line">      <span class="dcb-hl-keyword">and</span> <span class="dcb-hl-type">SignUpConfirmed</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"222222"</span>, name: <span class="dcb-hl-string">"John Doe"</span> }</span>
-<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ConfirmSignUp</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"222222"</span>, now: <span class="dcb-hl-number">100</span> }</span>
+<span class="dcb-line">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">SignUpInitiated</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"222222"</span> }</span>
+<span class="dcb-line">      <span class="dcb-hl-keyword">and</span> <span class="dcb-hl-type">SignUpConfirmed</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"222222"</span> }</span>
+<span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ConfirmSignUp</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"222222"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-keyword">rejected</span> <span class="dcb-hl-string">"Code was already used"</span></span>
 <span class="dcb-line">    }</span>
 <span class="dcb-line"></span>
 <span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Confirm SignUp for valid OTP"</span> {</span>
-<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">SignUpInitiated</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"444444"</span>, name: <span class="dcb-hl-string">"John Doe"</span>, expiresAt: <span class="dcb-hl-number">160</span> }</span>
-<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ConfirmSignUp</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"444444"</span>, now: <span class="dcb-hl-number">100</span> }</span>
+<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">SignUpInitiated</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"444444"</span>, name: <span class="dcb-hl-string">"John Doe"</span>, expiresAt: <span class="dcb-hl-string">"2026-01-01T13:00:00Z"</span> }</span>
+<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ConfirmSignUp</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"444444"</span>, now: <span class="dcb-hl-string">"2026-01-01T12:59:00Z"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-type">SignUpConfirmed</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"444444"</span>, name: <span class="dcb-hl-string">"John Doe"</span> }</span>
 <span class="dcb-line">    }</span>
 <span class="dcb-line"></span>
 <span class="dcb-line dcb-line--changed">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Confirm SignUp for expired OTP"</span> {</span>
-<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">SignUpInitiated</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"333333"</span>, name: <span class="dcb-hl-string">"John Doe"</span>, expiresAt: <span class="dcb-hl-number">99</span> }</span>
-<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ConfirmSignUp</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"333333"</span>, now: <span class="dcb-hl-number">100</span> }</span>
+<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">SignUpInitiated</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"333333"</span>, expiresAt: <span class="dcb-hl-string">"2026-01-01T13:00:00Z"</span> }</span>
+<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ConfirmSignUp</span> { emailAddress: <span class="dcb-hl-string">"john.doe@example.com"</span>, otp: <span class="dcb-hl-string">"333333"</span>, now: <span class="dcb-hl-string">"2026-01-01T13:00:00Z"</span> }</span>
 <span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-keyword">rejected</span> <span class="dcb-hl-string">"Code has expired"</span></span>
 <span class="dcb-line dcb-line--changed">    }</span>
 <span class="dcb-line">  }</span></details><span class="dcb-line">}</span>
-<span class="dcb-line"></span></code></pre></div><div class="tabbed-block"><div class="dcb-boundary"><p class="dcb-boundary__command"><code>ConfirmSignUp</code> <span class="dcb-boundary__summary">reads 2 types, 2 tags</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>pending</code></td><td><code>SignUpInitiated</code></td><td><code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></td></tr><tr><td><code>used</code></td><td><code>SignUpConfirmed</code></td><td><code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></td></tr><tr><td><code>expiresAt</code></td><td><code>SignUpInitiated</code></td><td><code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></td></tr><tr><td><code>name</code></td><td><code>SignUpInitiated</code></td><td><code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></p></div></div></div></div></div>
+<span class="dcb-line"></span></code></pre></div><div class="tabbed-block"><div class="dcb-boundary"><p class="dcb-boundary__command"><code>InitiateSignUp</code> <span class="dcb-boundary__summary">reads nothing</span></p><p>No Query: the events are appended without an <code>AppendCondition</code>.</p><p class="dcb-boundary__writes">Tags of the appended events: <code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></p><p class="dcb-boundary__command"><code>ConfirmSignUp</code> <span class="dcb-boundary__summary">reads 2 types, 2 tags</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>pending</code></td><td><code>SignUpInitiated</code></td><td><code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></td></tr><tr><td><code>used</code></td><td><code>SignUpConfirmed</code></td><td><code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></td></tr><tr><td><code>expiresAt</code></td><td><code>SignUpInitiated</code></td><td><code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></td></tr><tr><td><code>name</code></td><td><code>SignUpInitiated</code></td><td><code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>EmailAddress:{emailAddress}</code>, <code>Otp:{otp}</code></p></div></div></div></div></div>
 <h2 id="conclusion">Conclusion</h2>
 <p>This example demonstrates, how DCB can be used to implement a simple double opt-in functionality without the need for additional Read Models or Cryptography</p>
 

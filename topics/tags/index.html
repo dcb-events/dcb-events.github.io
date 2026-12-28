@@ -2224,17 +2224,27 @@ This is certainly possible and some Event Stores already offer this capability.<
 <h3 id="complexity-overhead">Complexity Overhead</h3>
 <p>A query language introduces substantial complexity on both the implementation and usage sides. Event Store implementations become more complex, and developers must learn and maintain knowledge of yet another query syntax.</p>
 <p>For example: A query to determine whether a username is claimed for the <a href="../../examples/unique-username/">Unique username example</a> could look like this:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>event.type IN ("AccountRegistered", "AccountClosed", "UsernameReleased", "UsernameClaimed")
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>AND
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>event.data.username == "&lt;username&gt;"
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>(
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  event.type IN ("AccountRegistered", "AccountClosed")
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  AND
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  event.data.username == "&lt;username&gt;"
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>)
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>OR (
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>  event.type == "UsernameChanged"
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>  AND (
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    event.data.oldUsername == "&lt;username&gt;"
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    OR
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    event.data.newUsername == "&lt;username&gt;"
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>  )
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>)
 </span></code></pre></div>
 <p>while the corresponding DCB query would be:</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">[{</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"event_types"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"AccountRegistered"</span><span class="p">,</span><span class="w"> </span><span class="s2">"AccountClosed"</span><span class="p">,</span><span class="w"> </span><span class="s2">"UsernameReleased"</span><span class="p">,</span><span class="w"> </span><span class="s2">"UsernameClaimed"</span><span class="p">],</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"event_types"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"AccountRegistered"</span><span class="p">,</span><span class="w"> </span><span class="s2">"AccountClosed"</span><span class="p">,</span><span class="w"> </span><span class="s2">"UsernameChanged"</span><span class="p">],</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">"tags"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"&lt;username-tag&gt;"</span><span class="p">]</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">}]</span>
 </span></code></pre></div>
-<p>The two only look this similar because every event names the property <code>username</code>. As soon as one of them calls it differently (e.g. a single <code>UsernameChanged</code> event with <code>oldUsername</code> and <code>newUsername</code>), the payload query has to spell out a path per event type, while the tag stays the same.</p>
+<p>The payload query has to spell out a path per event type, because the events name the username differently. The tag stays the same.</p>
 <h3 id="performance-challenges">Performance Challenges</h3>
 <p>Dynamic queries against schemaless events make it extremely difficult to create performant implementations. Without predictable query patterns, the Event Store cannot optimize indexes or data structures effectively.</p>
 <h3 id="feature-incompleteness">Feature Incompleteness</h3>

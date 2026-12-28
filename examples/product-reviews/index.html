@@ -1732,7 +1732,7 @@ With DCB, such a relation needs no entity, Aggregate or lookup table of its own,
 <h2 id="dcb-approach">DCB approach</h2>
 <p>The <code>ProductReviewed</code> Event is tagged with the product <em>and</em> the customer. A projection that declares both Tags only sees Events that carry both of them, so its Query matches the reviews of this customer for this product, and nothing else.</p>
 <h3 id="feature-1-one-review-per-customer-and-product">Feature 1: One review per customer and product</h3>
-<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button" href="/notation/" title="What is this notation?" aria-label="What is this notation?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></a><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-2WS4_aMBDHvwoa9ZgsBBIgObZV1Up9qV3tpeIwsSfEq8SJbIctQvnulfOAwLJPdbeX3sCP8fx_8x87O3ijWUo5QgSpMaWOxmPO4gvakDR63M7pcV5wysYbb3JxrQsJDnAWf7FjV6S0KCRE4E0uPHBAYk4QwXdV8IqZkaKNoBsNDrBKmyK_3Jb0nhIhhRGF1BD92p1s-cTBgT6nHZhtaSe1UUKuoXZA6EtcQ2RURbWz3_yuiU7qebt_oLHzZ3YKaWhNChzIhRR5lUPkOZDj7_Z3UNcrBxpY96v60XAgm12pipKUEXS0rhyo71ZsL9schmCE_lbaMzCDKMFMkx36LLTp_g5EsSGSk5BHuJ4QU_WgTuLtAT4Ya-WAwbWVfiR5kOyqQSqNMNtjpqvm2GtiduBxuN9ue6WwP_cscoPrW7TvYnlYO8Bok95gVlE3FRdFRijhRL8DTdaYXdm1-8EUJc9Itek1djprHcscTdtvmgx0R3Z-bsCxIs9R8jvwtLG6wP-96EBcVJKj2rb2YoXkA2gZJeYjSv5TcLJ3wsF9j3LabgDS_kGFORlSX08p10f-P7N0MFvXtVVMXDA0zQ2lP1gx4ICiQ3Z9MiPMFCHfdhcx8ZFJhR51ZzeuLas4Ezqlh66tPqcXU-b0JT2zrpup69blmpFEJYpTmwsOEQTzMEz8OHZnk3Dp-hQv3TCMly7zpovFZLacYcIOL1UrcYQ9k5G5Eczi7DrpTNesxYbkA63K0eAJKCi945suAmZHetV-85jcpDb2DlCtq9w-wk-MEliDmC5IURlWtAAbczSptW976_jneMb2YAM6mQcT8ueBm8R85vqY-C7GE-Yu5vE8ZGEczoLpPaBRFiYlNeq1jFLU-zNfqwDT1ypA32ZHFdh_Z_wVA9mvkUN1aDnzWJCEbhKG6PrxZOkiBjN3sZwHns-5zxbz29XpalLuWb9AFab_rg1erQqr-g8_UBXEWwsAAA" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_1_1" name="__dcb_1" type="radio"><input id="__dcb_1_2" name="__dcb_1" type="radio"><div class="tabbed-labels"><label for="__dcb_1_1">DCB notation</label><label for="__dcb_1_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Product reviews&quot;
+<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button" href="/notation/" title="What is this notation?" aria-label="What is this notation?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></a><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-2WTY_aMBCG_woa9ZgsZCFAcmyrqpX6pXa1l4rDxJ4kXiV2ZDtsEcp_r5wECCz70a12T70Rezwz7-PXNlt4Y1hOJUIMubWVicdjzpILWpO0ZtzNmXGpOBXjdRBc3BglwQPOki9u7Jq0EUpCDEFwMQEPJJYEMXzXitfMjjStBd0a8IDVxqryalPRe0qFFFYoaSD-tT1Z8omDB7uetmA3lZs0VguZQeOBMFeYQWx1TY23X_yuzU76eat_oHXzZ1YKaSkjDR6UQoqyLiEOPCjxd_c7bJqVBy2sh1X9aDmQ667SqiJtBR3FVQP1fcTmquthCEaYb5WrgQXEKRaG3NBnYWz_ORDFhkhOUh7h-oucegfqJN8e4KO5Vh5YzJz0I8mDZlcuJtOqro6RrtqqN8TcwNNov93shMK-7FniFrM7sO9DeYgdUHQ9r7GoqZ9KlCoIJZzI96DtGotrF7sfzFHygnTXXuums85xyNF2x82Qhb5kb-eWG1NliZLfg6fL1Sf-b0UPElVLjnrT2ctYqjoSTEkuOtJbKCi1H1Hyn4KT-z648EmO2w6Aug_UWJIl_fWUdnN0DM6EDmabpnHKiQuGtr2ozAcnyiXRdGhv180IC03IN_2FTHxkc2FGffGh189cWLs2XkyMt9vNM3H9TNN0BjeMJGqhTh0uOMQQzqMonSWJP51ES39GydKPomTps-BysZhMl1NM2eGN6iSOcEdhZG8FI9gfojMHJhNrko-cUo4WT0BBFRzfcTGwANq34zan1mSos7p0b-6Tlh6Ahc4Itk-iastUR631QNtP95R3Dn-ONZw3WrrpPJzQbB76acKn_gzTmY_JhPmLeTKPWJRE0_DyAboolc1Jj3ZaRjmafc3Xon75otSrOimEyY-x7_9L_INVjiqvDltCy2nAwjTy0yhCf5ZMlj5iOPUXy3kYzDifscX87pb0G1HtAb8A-stXNvyroV81fwAgQZO-NAsAAA" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_1_1" name="__dcb_1" type="radio"><input id="__dcb_1_2" name="__dcb_1" type="radio"><div class="tabbed-labels"><label for="__dcb_1_1">DCB notation</label><label for="__dcb_1_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Product reviews&quot;
 
 // Types
 tag type ProductId = string
@@ -1760,19 +1760,19 @@ command ReviewProduct(productId: ProductId, customerId: CustomerId, rating: Rati
 
   scenarios {
     scenario &quot;Review a product twice&quot; {
-      given ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 4 }
+      given ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c1&quot; }
       when ReviewProduct { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
       then rejected &quot;Customer already reviewed this product&quot;
     }
 
     scenario &quot;Review a product another customer has reviewed&quot; {
-      given ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c2&quot;, rating: 4 }
+      given ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c2&quot; }
       when ReviewProduct { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
       then ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
     }
 
     scenario &quot;Review another product&quot; {
-      given ProductReviewed { productId: &quot;p2&quot;, customerId: &quot;c1&quot;, rating: 4 }
+      given ProductReviewed { productId: &quot;p2&quot;, customerId: &quot;c1&quot; }
       when ReviewProduct { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
       then ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
     }
@@ -1806,29 +1806,29 @@ command ReviewProduct(productId: ProductId, customerId: CustomerId, rating: Rati
 <span class="dcb-line"></span>
 <details class="dcb-fold dcb-fold--scenarios"><summary>  <span class="dcb-fold__marker"></span>3 scenarios</summary><span class="dcb-line">  <span class="dcb-hl-flow">scenarios</span> {</span>
 <span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Review a product twice"</span> {</span>
-<span class="dcb-line">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">4</span> }</span>
+<span class="dcb-line">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ReviewProduct</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">5</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-keyword">rejected</span> <span class="dcb-hl-string">"Customer already reviewed this product"</span></span>
 <span class="dcb-line">    }</span>
 <span class="dcb-line"></span>
 <span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Review a product another customer has reviewed"</span> {</span>
-<span class="dcb-line">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c2"</span>, rating: <span class="dcb-hl-number">4</span> }</span>
+<span class="dcb-line">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c2"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ReviewProduct</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">5</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">5</span> }</span>
 <span class="dcb-line">    }</span>
 <span class="dcb-line"></span>
 <span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Review another product"</span> {</span>
-<span class="dcb-line">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p2"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">4</span> }</span>
+<span class="dcb-line">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p2"</span>, customerId: <span class="dcb-hl-string">"c1"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ReviewProduct</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">5</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">5</span> }</span>
 <span class="dcb-line">    }</span>
 <span class="dcb-line">  }</span></details><span class="dcb-line">}</span>
-<span class="dcb-line"></span></code></pre></div><div class="tabbed-block"><div class="dcb-boundary"><p class="dcb-boundary__command"><code>ReviewProduct</code> <span class="dcb-boundary__summary">reads 1 type, 2 tags</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>ProductReviewedByCustomer(customerId, productId)</code></td><td><code>ProductReviewed</code></td><td><code>ProductId:{productId}</code>, <code>CustomerId:{customerId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>ProductId:{productId}</code>, <code>CustomerId:{customerId}</code></p></div></div></div></div></div>
+<span class="dcb-line"></span></code></pre></div><div class="tabbed-block"><div class="dcb-boundary"><p class="dcb-boundary__command"><code>ReviewProduct</code> <span class="dcb-boundary__summary">reads 1 type, 2 tags</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>ProductReviewedByCustomer(productId, customerId)</code></td><td><code>ProductReviewed</code></td><td><code>ProductId:{productId}</code>, <code>CustomerId:{customerId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>ProductId:{productId}</code>, <code>CustomerId:{customerId}</code></p></div></div></div></div></div>
 <p>The "Consistency boundary" tab shows a single Query Item with the Tags <code>ProductId:p1</code> <em>and</em> <code>CustomerId:c1</code>. The Tags of a Query Item are combined with AND, so other customers reviewing the same product, or the same customer reviewing other products, do not affect the decision and can be appended in parallel.</p>
 <h3 id="feature-2-verified-purchases-only">Feature 2: Verified purchases only</h3>
 <p>This example extends the previous one, so that only customers who ordered the product can review it.</p>
 <p>An order contains several products. The <code>OrderPlaced</code> Event is tagged with the customer and, with <code>tag each</code>, with every product it contains. The <code>ProductBoughtByCustomer</code> projection reads it by both Tags, exactly like the reviews:</p>
-<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button" href="/notation/" title="What is this notation?" aria-label="What is this notation?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></a><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-1Xy47bNhT9FYHoUpyxZD1sL9MiSIG0E6SDbAIvrsgri4FEuSRl1zD07wX1sCXb8TzamUGK7sYieR_nnHvI2ZOfNMuwALIgmTFrvbi95Sy5wQ1Ko2_bNX1blBzz2403ufmmS0lcwlnym_32BZUWpSQL4k1uPOISCQWSBfmkSl4x4yjcCNxq4hJWaVMW97s1_oKpkMKIUmqy-Lo_OfIrJy7pa9oTs1vbRW2UkCtSu0Toe1iRhVEV1u7h8M9NdFTPO_0ZjF2_cFJIgytUxCWFkKKoCrLwXFLAX-3fYT2Icqc4qo9CInHJWpVrVEbgqMX1oMVux-6-TXTsfhDxzwqkEWZ3vr2vq17WS5c0bF2H9XNDBPJ_VpsF8G5tc0BOFinkGu2nj0Kb7uegejbk5CTkiK8nxFQ9UyfxDgw-GGvpEgMr2_qo5UGxy1NOP-XAriD3En3mQqI-DzeU2JVojbwHjY4qbELfHHtvFdTobCyhZZP-GzL74XHqerfrGyaH7BcVZmB1Tfijgo97B2jaojeQV9gtJWWZI0hyAqlLmqoh_2L3Hj5mIHmOqi2vmZ6Lk2KxB9P6m0ZDupQ9wIOCu7PvymqVmR8ahbHiH0Jg6RJWFgVI_h2BtGh27f1vPi5JykpyULt2wFgp-QC0HFPzAST_Q3C0t9Bx_h6hsf0ARvsDFBRoUP1-inE9srsLWwerdV3bfpELBqa5efS9qqz_KDyWdifzndOf0s42K52kKdMxGTpdZoeB7B4EjjCN0B_T7xVvea2O31vyTlrui3EgVwh813WG3DGZ0H3PzYSuqyQXOsOH7uW-phfrzO0lfGFft1LX7VRrhhKUKE_HWnCyIPNwmnhhApSljNFgGszoLEpjCv4cAcIZhhEc34Jtiw4cdGC2glk4O-e44BIrsUF5xZY4mOaVNmydMK-_3ZqTAwDJ2i4dXlMLr142D7fvO3-f4CzIecYe0qC2uG0zW_iegFpVhX1DPzGKfVES0wUpK8PKlp1GeU1p7dO8tY_nCNI23rCICBgkzKN-whIahHFM52nCaORHccLZPE6C8AqLIEuToTqMvZOBPuT8T7Drvxa7vUGM6D38D_KvqDOsO1Qa6gPk8TzyIxp4aUgDHqYUvCimsT8LcT71ZxFG59R3hK8PRL4hxe7Juj9a958nAf_tBvzVJRBPPO6l3oRyTBMaRHFIZ6GPlHkpn0xxyqYpv-bhGRhnC9qRpenu-kcJ4k0t8lnPlKNfTtM551NOJ-hNaBD4EZ3zGaeMT-Z8gvEMg8kVxEqb_Mw0nwDd02bJf5Jd_sC0QJrOkhACGgMPaZDyOQWeMBoHaRz6UTxLgulVIeMpG85WmMwZmZ1-XbfzH3C7MYPTl2Xw1axpWf8NLlvvmY8UAAA" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_2_1" name="__dcb_2" type="radio"><input id="__dcb_2_2" name="__dcb_2" type="radio"><div class="tabbed-labels"><label for="__dcb_2_1">DCB notation</label><label for="__dcb_2_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Product reviews&quot;
+<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button" href="/notation/" title="What is this notation?" aria-label="What is this notation?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></a><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-1Y227bOBD9FYHYRzGx7pIfuxfsAt22aIO-FH4YkSOLhW4rUvEagf59QUm2Jdlx4mSTIot9izXkXM6ZOSRzR36SLMUcyJKkSlVyeX3NWXyFt1goed3b5HVecsyuby3r6rssC2ISzuI_9bevWEtRFmRJLOtqQUxSQI5kST7VJW-YMmq8FbiRxCSskarMb7YV_oKJKIQSZSHJ8tvdbMsfnJhkl9MdUdtKG6WqRbEmrUmEvIE1Waq6wdbcb_65847103Z_BqXtJ3aKQuEaa2KSXBQib3KytEySw9_931478vKx5li_FwUSk1R1WWGtBE5KrEYlDiu2N32gQ_Ujj381UCihtsfLd3m1q3Zlko6t87B-7ohA_rzcNIAfKx0DMrJMIJOoP70XUg0_R9mzMSczlxO-LvBZ75ia-dsz-KCvlUkUrHXpk5JHya7mnH7KgJ1B7iXqzESB8tjduMXOeOvae1ToJMPO9dWh9q6D1nXZVNMOWnXRvyPTHx7XXO-2u3rJPvjJBlOwPtf3k3wPa0dg6pxvIWtwMMVlmSEUZIaoSbqsIfuq1-4_plDwDOs-vW54Tg6Khh5UL28SFRlC7vAdJTzsfVc261S9aRSmDf8QAiuTsDLPoeD3NEiP5lDe_9pjkrhsCg71th8wqbDqkWBlwUWP9B3JMFG_Q8G_CI7692EOH9FrdyM49Q-oIUeF9Yc51u1E9U4sHVnbttV1IxcMVHcAyZu6Qe2jxkNuH4tsa-y2SWOTlkbc5WmoFI0htMGgGC4GhlBdx19c_RnFea36f9OUzgHYZWNAViPw7VAnckOlQu4QIMfSMT6fd2m8WDHmrpdPrBssbTsVOK0InTa8wWPwaTM3w6VP5agLPpTq17xS26NJ0CkaQho4WO-7UkzIvoTCPqH7M217fZYMC6hFORdowcmSRJ4TW14MlCWMUddxQxr6SUDBjhDAC9Hz4XCp73vUgP0gq41gmoPhDDih92txi8WZA4aDgnnhhFlkX963yQSQSpv21-Kl1a66G_j9Z_guwJGTecRWg7VJsWsGqNdNrl9Aj9p6GCf9HiBqcFI2ipX9THWN0eXTP6z6TnyKcOhqO-oQAd2YWdSOWUxdLwholMSM-rYfxJxFQex6Z6iDolQp1nuxNlKQ-5j_CUrtF6W0auJMyHTK6f7Z-Iw-nEReHfh2kQeRb_vUtRKPutxLKFh-QAM79DBy7NBH_5jvgeVqz94P5NWc2e2J3X4a7_Yrj_Kr8x4sLG4l1oJyTGLq-oFHQ89GyqyELxx0mJPwcxKdgjI2II2iVMNd7FFd8EPF8EnXyIMyOknEucPpAq0FdV3bpxEPOWV8EfEFBiG6izOIlTr4kTxeAN1lA2RfJIxvmBZIkjD2wKUBcI-6CY8o8JjRwE0Cz_aDMHads42MczaMjVCpMVE4-boSZz8gcVMGnZdl8NWliUURcyPboV5iB9T1MKBh7Lg0cABDBC8O42D0L2GNsgGFUQ7PiANPk9fFQwr0rHvFxbD9-3ebEYAxoMMXLqduaFnUDQKbQsQ5ZWgFNmc29xM4AWD3pHg5GO_B6TECMXv0tKv2H8c6k5ZhGAAA" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_2_1" name="__dcb_2" type="radio"><input id="__dcb_2_2" name="__dcb_2" type="radio"><div class="tabbed-labels"><label for="__dcb_2_1">DCB notation</label><label for="__dcb_2_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Product reviews&quot;
 
 // Types
 tag type ProductId = string
@@ -1866,21 +1866,21 @@ command ReviewProduct(productId: ProductId, customerId: CustomerId, rating: Rati
   scenarios {
     scenario &quot;Review a product twice&quot; {
       given OrderPlaced { customerId: &quot;c1&quot;, lines: [{ productId: &quot;p1&quot;, quantity: 1 }] }
-      and ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 4 }
+      and ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c1&quot; }
       when ReviewProduct { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
       then rejected &quot;Customer already reviewed this product&quot;
     }
 
     scenario &quot;Review a product another customer has reviewed&quot; {
       given OrderPlaced { customerId: &quot;c1&quot;, lines: [{ productId: &quot;p1&quot;, quantity: 1 }] }
-      and ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c2&quot;, rating: 4 }
+      and ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c2&quot; }
       when ReviewProduct { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
       then ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
     }
 
     scenario &quot;Review another product&quot; {
       given OrderPlaced { customerId: &quot;c1&quot;, lines: [{ productId: &quot;p1&quot;, quantity: 1 }, { productId: &quot;p2&quot;, quantity: 2 }] }
-      and ProductReviewed { productId: &quot;p2&quot;, customerId: &quot;c1&quot;, rating: 4 }
+      and ProductReviewed { productId: &quot;p2&quot;, customerId: &quot;c1&quot; }
       when ReviewProduct { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
       then ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
     }
@@ -1900,6 +1900,25 @@ command ReviewProduct(productId: ProductId, customerId: CustomerId, rating: Rati
       given OrderPlaced { customerId: &quot;c1&quot;, lines: [{ productId: &quot;p2&quot;, quantity: 1 }, { productId: &quot;p1&quot;, quantity: 3 }] }
       when ReviewProduct { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
       then ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
+    }
+  }
+}
+
+command PlaceOrder(customerId: CustomerId, lines: OrderLine[]) {
+  require lines is not empty
+    else reject &quot;Order is empty&quot;
+
+  emit OrderPlaced { customerId, lines }
+
+  scenarios {
+    scenario &quot;Place an order&quot; {
+      when PlaceOrder { customerId: &quot;c1&quot;, lines: [{ productId: &quot;p1&quot;, quantity: 1 }] }
+      then OrderPlaced { customerId: &quot;c1&quot;, lines: [{ productId: &quot;p1&quot;, quantity: 1 }] }
+    }
+
+    scenario &quot;Place an empty order&quot; {
+      when PlaceOrder { customerId: &quot;c1&quot;, lines: [] }
+      then rejected &quot;Order is empty&quot;
     }
   }
 }
@@ -1938,21 +1957,21 @@ command ReviewProduct(productId: ProductId, customerId: CustomerId, rating: Rati
 <details class="dcb-fold dcb-fold--scenarios dcb-fold--changed"><summary>  <span class="dcb-fold__marker"></span>6 scenarios</summary><span class="dcb-line">  <span class="dcb-hl-flow">scenarios</span> {</span>
 <span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Review a product twice"</span> {</span>
 <span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">OrderPlaced</span> { customerId: <span class="dcb-hl-string">"c1"</span>, lines: [{ productId: <span class="dcb-hl-string">"p1"</span>, quantity: <span class="dcb-hl-number">1</span> }] }</span>
-<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-keyword">and</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">4</span> }</span>
+<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-keyword">and</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ReviewProduct</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">5</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-keyword">rejected</span> <span class="dcb-hl-string">"Customer already reviewed this product"</span></span>
 <span class="dcb-line">    }</span>
 <span class="dcb-line"></span>
 <span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Review a product another customer has reviewed"</span> {</span>
 <span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">OrderPlaced</span> { customerId: <span class="dcb-hl-string">"c1"</span>, lines: [{ productId: <span class="dcb-hl-string">"p1"</span>, quantity: <span class="dcb-hl-number">1</span> }] }</span>
-<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-keyword">and</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c2"</span>, rating: <span class="dcb-hl-number">4</span> }</span>
+<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-keyword">and</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c2"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ReviewProduct</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">5</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">5</span> }</span>
 <span class="dcb-line">    }</span>
 <span class="dcb-line"></span>
 <span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Review another product"</span> {</span>
 <span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">OrderPlaced</span> { customerId: <span class="dcb-hl-string">"c1"</span>, lines: [{ productId: <span class="dcb-hl-string">"p1"</span>, quantity: <span class="dcb-hl-number">1</span> }, { productId: <span class="dcb-hl-string">"p2"</span>, quantity: <span class="dcb-hl-number">2</span> }] }</span>
-<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-keyword">and</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p2"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">4</span> }</span>
+<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-keyword">and</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p2"</span>, customerId: <span class="dcb-hl-string">"c1"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ReviewProduct</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">5</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">5</span> }</span>
 <span class="dcb-line">    }</span>
@@ -1974,7 +1993,25 @@ command ReviewProduct(productId: ProductId, customerId: CustomerId, rating: Rati
 <span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">5</span> }</span>
 <span class="dcb-line dcb-line--changed">    }</span>
 <span class="dcb-line">  }</span></details><span class="dcb-line">}</span>
-<span class="dcb-line"></span></code></pre></div><div class="tabbed-block"><div class="dcb-boundary"><p class="dcb-boundary__command"><code>ReviewProduct</code> <span class="dcb-boundary__summary">reads 2 types, 2 tags</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>ProductBoughtByCustomer(customerId, productId)</code></td><td><code>OrderPlaced</code></td><td><code>ProductId:{productId}</code>, <code>CustomerId:{customerId}</code></td></tr><tr><td><code>ProductReviewedByCustomer(customerId, productId)</code></td><td><code>ProductReviewed</code></td><td><code>ProductId:{productId}</code>, <code>CustomerId:{customerId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>ProductId:{productId}</code>, <code>CustomerId:{customerId}</code></p></div></div></div></div></div>
+<span class="dcb-line"></span>
+<span class="dcb-line dcb-line--changed"><span class="dcb-hl-keyword">command</span> <span class="dcb-hl-type">PlaceOrder</span>(customerId: <span class="dcb-hl-type">CustomerId</span>, lines: <span class="dcb-hl-type">OrderLine</span>[]) {</span>
+<span class="dcb-line dcb-line--changed">  <span class="dcb-hl-flow">require</span> lines <span class="dcb-hl-keyword">is</span> <span class="dcb-hl-keyword">not</span> <span class="dcb-hl-keyword">empty</span></span>
+<span class="dcb-line dcb-line--changed">    <span class="dcb-hl-keyword">else</span> <span class="dcb-hl-keyword">reject</span> <span class="dcb-hl-string">"Order is empty"</span></span>
+<span class="dcb-line"></span>
+<span class="dcb-line dcb-line--changed">  <span class="dcb-hl-flow">emit</span> <span class="dcb-hl-type">OrderPlaced</span> { customerId, lines }</span>
+<span class="dcb-line"></span>
+<details class="dcb-fold dcb-fold--scenarios dcb-fold--changed"><summary>  <span class="dcb-fold__marker"></span>2 scenarios</summary><span class="dcb-line dcb-line--changed">  <span class="dcb-hl-flow">scenarios</span> {</span>
+<span class="dcb-line dcb-line--changed">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Place an order"</span> {</span>
+<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">PlaceOrder</span> { customerId: <span class="dcb-hl-string">"c1"</span>, lines: [{ productId: <span class="dcb-hl-string">"p1"</span>, quantity: <span class="dcb-hl-number">1</span> }] }</span>
+<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-type">OrderPlaced</span> { customerId: <span class="dcb-hl-string">"c1"</span>, lines: [{ productId: <span class="dcb-hl-string">"p1"</span>, quantity: <span class="dcb-hl-number">1</span> }] }</span>
+<span class="dcb-line dcb-line--changed">    }</span>
+<span class="dcb-line"></span>
+<span class="dcb-line dcb-line--changed">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Place an empty order"</span> {</span>
+<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">PlaceOrder</span> { customerId: <span class="dcb-hl-string">"c1"</span>, lines: [] }</span>
+<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-keyword">rejected</span> <span class="dcb-hl-string">"Order is empty"</span></span>
+<span class="dcb-line dcb-line--changed">    }</span>
+<span class="dcb-line dcb-line--changed">  }</span></details><span class="dcb-line dcb-line--changed">}</span>
+<span class="dcb-line"></span></code></pre></div><div class="tabbed-block"><div class="dcb-boundary"><p class="dcb-boundary__command"><code>ReviewProduct</code> <span class="dcb-boundary__summary">reads 2 types, 2 tags</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>ProductBoughtByCustomer(productId, customerId)</code></td><td><code>OrderPlaced</code></td><td><code>ProductId:{productId}</code>, <code>CustomerId:{customerId}</code></td></tr><tr><td><code>ProductReviewedByCustomer(productId, customerId)</code></td><td><code>ProductReviewed</code></td><td><code>ProductId:{productId}</code>, <code>CustomerId:{customerId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>ProductId:{productId}</code>, <code>CustomerId:{customerId}</code></p><p class="dcb-boundary__command"><code>PlaceOrder</code> <span class="dcb-boundary__summary">reads nothing</span></p><p>No Query: the events are appended without an <code>AppendCondition</code>.</p><p class="dcb-boundary__writes">Tags of the appended events: <code>CustomerId:{customerId}</code>, <code>ProductId:{lines.productId}</code> per element</p></div></div></div></div></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The order does not need to know anything about reviews, and there is no "purchase" entity to keep in sync: the Event that records the order is all the review needs.</p>
@@ -1982,7 +2019,7 @@ command ReviewProduct(productId: ProductId, customerId: CustomerId, rating: Rati
 <h3 id="feature-3-delisted-products">Feature 3: Delisted products</h3>
 <p>This example extends the previous one, so that a product that was delisted can no longer be reviewed.</p>
 <p><code>ProductListed</code> is a projection with only one Tag, <code>ProductId</code>. The command now reads projections with different Tags, and the consistency boundary is the combination of both: Query Items for the orders and reviews of this customer and product, and one for the delisting of the product. A review is rejected if the product is delisted in the meantime, while reviews of other customers still don't affect it.</p>
-<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button" href="/notation/" title="What is this notation?" aria-label="What is this notation?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></a><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-1Y227jNhD9FYHoo5joLtmP20XRAmmz2Ab7svDDkBxZXMiSK9FJjUD_XlAXW_JFsb0bpykKGIEtisM5c85cmGfyU8kTXACZkkSpZTm9vRWc3eAjZqq8bdbK20UuML19tK2bb2WeEZMIzn7Xz75gUco8I1NiWzc2MUkGCyRT8qnIxYoro8BHiU8lMQlflSpfPKyX-BFjmUkl86wk06_PO1t-E8QknU_PRK2XerFUhczmpDKJLB9gTqaqWGFlbjb_XFvH4rLdn0Hp9QM7ZaZwjgUxyUJmcrFakKltkgX83Xz3q56V-0JgcSczJCZZFvkSCyVxAHHZg9i-sX5oDtqi71n8awWZkmq9_3rnVzWrZiap2RoP6-eaCBTf55sO4P1SnwEpmcaQlqgf3clStT973vM-JzsmB3ydYbPomNqxt2HwRVszkyiYa-gDyD1nZ7ucfkqBj0TuNXCmMsNy31xfYiPWann3gA48rE3fbLH34bZMf8RUluoKYjlIRiPpWvhDTc_qw74h1w9Ok_uHdccA2Rx1EIWC-VgmDiK4fbdHr3b6EdIVtkssz1OEjOxANkntNaRf9LubhwlkIsWica9O54OpqyMNqim4JSrSHtkxvs_kh3w1T9S7jsIwBc-OwF2n5LNxXwZF-zHOZy-7jqJp00P7wPPFAjJxRO-NOFrL_xd3k7B8lQko1k294HkmekFLMVa_Qib-lAJ1l9-Wk6OCee4FT_-AAhaosPhjN7JVVWnPUUgOqu7R5UOx0pW6wL1DjCcoDdEJQcfgFNeOZvPpTg463YFXe6unAbrP0rXR7SqNpyQ3WO2moRI02pMNDlk7CxpSnYx3pIpfC_EvWlc7kDtnDEgLBLFukaEwVCLLDnNdQJYrlsoywZdGss6nV0Nmdtl14L12paoG9bMpU9eqLO81c1_guD9JXcRx1TSBkmMGhcx3u4AUZEoc7jLgIdIYnIB6gDEF5gO1J77tc9cWjgXbq1kjOwM2uameJNdg20ZzoKnM5SNmI01ZgKovTX05Em53w2a9sweYLPXS5nIztatZfY86Pvd0B-wZ2T-xk7lX6bg9JdrxZwLFfLXQV9ozregLHlGtkXyleN5kTK2L2rXmptxo9pIioYHXLEZB7PoWBBS5zagXc5cCcIcyiJjnOWKCvj3CImS5SrDYlGIjgXJz5n-CXeda7HYJPaB38y-BH6JOv2qjUlMvuMNDDGMahCyknm9HlNlCUBEGwkeOruXhPvUt4csNkW9Isbmz7gzWncsk4Lxdgl9dAraYMCeMOPWRT6jn-y4FwWIaWgLQ9Vw_gHishifQdKYsV-38dZIg3rREXjQ6biIGIrYFxkAtYDH1bGbRKAgdykKbB6FjRZFnjUQs14fvFc0zQndeLjlnlct3TIs1cScWeCHFIODUQyemEVg2DSyXOeiCsLxxIeMuG8aTVIkxKHbldaud80K1GzLovi6D1y9NEfNCm_k0iCYh9RydYyK0aeBFPIhdjoD8AKPdjPzvaFAHG1BvOj8SpTdOxcN3jm2uOSyOhAvUY65FPTtGOnE9_ScI_AkGsQ9iy0yDdnTw373z7dPy4yP3WsFxuTNhkRfSAHyknrA5nbhRQFGEvuCxxyY8HAtO11EPztAnB-pal5jvqBUncak__wAWktsuLRwAAA" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_3_1" name="__dcb_3" type="radio"><input id="__dcb_3_2" name="__dcb_3" type="radio"><div class="tabbed-labels"><label for="__dcb_3_1">DCB notation</label><label for="__dcb_3_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Product reviews&quot;
+<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button" href="/notation/" title="What is this notation?" aria-label="What is this notation?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></a><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-1Z247bNhD9FYHoo7irC3XzY5oWLZAmQbLIS-CHITmyGdiSK9G7NRb-94K62JJ8ie2NnSYosFisRHI4c87M4VD7TH4pxRTnQEZkqvWiHN3fS8Hv8BEzXd7XY-X9PJc4u3903bsvZZ4Rm0jB_zLvPmFRqjwjI-K6dw6xSQZzJCPyvsjlUmirwEeFTyWxiViWOp8_rBb4GlOVKa3yrCSjz8-DJX9KYpPWp2eiVwszWOpCZROytokqH2BCRrpY4treLP61so7FZas_gDbje1aqTOMEC2KTucrUfDknI9cmc_in_jtYd6y8KyQWb1SGxCaLIl9goRX2Qlx0QmxmrB7qjbbRdyz-vYRMK73and76tR6vxzap2DoO64eKCJQv880A-G5h9oAZGaUwK9G8eqNK3Tx2vBddTgYme3ydYbNomRrY2zD4VVtjm2iYmNB7IXecHQ85fT8DcQS5a8Q5UxmWu-a6KXbEWpXenUB7Hlam77axd8NtmH6NM1XqGyTLXjKqlJ4U-XLRT-lxtdcXFObFadn-atUSQDY77Q1Cw-RYIfYA3M7tsGt8foTZEpshnuczhIwMIrZJ5TXMPpm5m5dTyOQMi9q9qpr3Vq4BGnSttyVq0mzZEr5L5Kt8OZnqHxqFfgWejcCbNpHPjvuyUIwfx_nsFNfBaJrqMD6IfD6HTB7I9zo5Gsv_a7tNeL7MJBSrWi9KjYsaCZFnUtVQP5MZpvoPyORHJdE8b2XlYOI8d0A0D1DAHDUWb4cIr9drEwFKJUBXR3X5UCzRNB8F7uxiPUFpyTYjDBhnO3qwxk93uXf87ZnaGT0xvHfZbGW1y0rraZpbvPLT0lO0mq0tAVnTIVpKXxb9EaW_Vfy_m9wbAtB6Y8GsQJCrJk6Ulp6qskWA7ApWt1Fr3bhaMHZbdHvmNSPrdV9WjRJXmvwD9kOXicMAl9qVnSx4m-vf5gu92qkE46KlSgub0UO9ZY_scyisHTrsaZ_A-vi51YnxMyjy4d74ovpc1-d6KTCDQuXDg11JMiKe8DmICGkKXkgZYEqBB0DdJHAD4bvSc2B72a4lw4KNruonJUxJNL3Dnj5hoh4xO9JnSdAwzEMiXLLJts-9gMnCDG2uqyN3Pa5uxodb2XaDHSPDHdcGrKcpVmkCxWQ5N18mTlq6VTdzTye6MZIvtchriavor_ypP3jUOXqJjptoK-riMPUDB0KKwuWUpcKnAMKjHGLOmCcTDNwj1EGW6ykWm7PTmkK52fOnoNS7KqWLJZ-pctrndPM55wV52Nt5vOVbCk9EGKU0jHhEWeDGlLtSUhmFMkCBvsNwl--G5cWGve_Iqz0Y93rj3mW8ezcu5Zvz7sqEe1EsaIAioSwIfAqSpzRyJKDP_CCE9JhET6E-arJcN63xSVnwXcXwoq5-gxjI1JWYAnWAp5S53KFxGHmUR64II8-JY-YcQSw3m-_I4xnQnVdA3lnC-APT4iR-4gCLKIahoAy9lMbguDR0fO6hD9JhxxMZh2xYT0pPrZ7ClbeVOO8rEtdn0L8ug7eXppizyOUBDeMkoswzNSYjl4YsFmHqCwQUexhtm97_xqm099TpNN8HUPrOpbj_ErGtNY-nsfSBMu47lLkp0sRn5lcYBgmGaQCy8080A6YFmZU39-0tHb1r-NfOhhdxcHZCf_s86KS2L7yExyyiIQRImXQFTfw4pCijQIqU8UREewCs7t7Xg_EATqdI9-DrwLatDCM3cvyAeiF6lMUyoNyPUgoJBC5PIo_5fBtoXRdHb4DDe_9uAX_7GrtWGTEm49QNGMU4YZRFDqeJNK2YZFyEPHSYEMfAaXuvvfeqk4G66m32BUfJSQSan38BsVZW2P0fAAA" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_3_1" name="__dcb_3" type="radio"><input id="__dcb_3_2" name="__dcb_3" type="radio"><div class="tabbed-labels"><label for="__dcb_3_1">DCB notation</label><label for="__dcb_3_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Product reviews&quot;
 
 // Types
 tag type ProductId = string
@@ -2027,21 +2064,21 @@ command ReviewProduct(productId: ProductId, customerId: CustomerId, rating: Rati
   scenarios {
     scenario &quot;Review a product twice&quot; {
       given OrderPlaced { customerId: &quot;c1&quot;, lines: [{ productId: &quot;p1&quot;, quantity: 1 }] }
-      and ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 4 }
+      and ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c1&quot; }
       when ReviewProduct { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
       then rejected &quot;Customer already reviewed this product&quot;
     }
 
     scenario &quot;Review a product another customer has reviewed&quot; {
       given OrderPlaced { customerId: &quot;c1&quot;, lines: [{ productId: &quot;p1&quot;, quantity: 1 }] }
-      and ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c2&quot;, rating: 4 }
+      and ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c2&quot; }
       when ReviewProduct { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
       then ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
     }
 
     scenario &quot;Review another product&quot; {
       given OrderPlaced { customerId: &quot;c1&quot;, lines: [{ productId: &quot;p1&quot;, quantity: 1 }, { productId: &quot;p2&quot;, quantity: 2 }] }
-      and ProductReviewed { productId: &quot;p2&quot;, customerId: &quot;c1&quot;, rating: 4 }
+      and ProductReviewed { productId: &quot;p2&quot;, customerId: &quot;c1&quot; }
       when ReviewProduct { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
       then ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 5 }
     }
@@ -2072,6 +2109,25 @@ command ReviewProduct(productId: ProductId, customerId: CustomerId, rating: Rati
   }
 }
 
+command PlaceOrder(customerId: CustomerId, lines: OrderLine[]) {
+  require lines is not empty
+    else reject &quot;Order is empty&quot;
+
+  emit OrderPlaced { customerId, lines }
+
+  scenarios {
+    scenario &quot;Place an order&quot; {
+      when PlaceOrder { customerId: &quot;c1&quot;, lines: [{ productId: &quot;p1&quot;, quantity: 1 }] }
+      then OrderPlaced { customerId: &quot;c1&quot;, lines: [{ productId: &quot;p1&quot;, quantity: 1 }] }
+    }
+
+    scenario &quot;Place an empty order&quot; {
+      when PlaceOrder { customerId: &quot;c1&quot;, lines: [] }
+      then rejected &quot;Order is empty&quot;
+    }
+  }
+}
+
 command DelistProduct(productId: ProductId) {
   require ProductListed(productId) is true
     else reject &quot;Product was delisted&quot;
@@ -2086,7 +2142,7 @@ command DelistProduct(productId: ProductId) {
     }
 
     scenario &quot;Delist a product that was reviewed&quot; {
-      given ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c1&quot;, rating: 4 }
+      given ProductReviewed { productId: &quot;p1&quot;, customerId: &quot;c1&quot; }
       when DelistProduct { productId: &quot;p1&quot; }
       then ProductDelisted { productId: &quot;p1&quot; }
     }
@@ -2134,21 +2190,21 @@ command DelistProduct(productId: ProductId) {
 <details class="dcb-fold dcb-fold--scenarios dcb-fold--changed"><summary>  <span class="dcb-fold__marker"></span>7 scenarios</summary><span class="dcb-line">  <span class="dcb-hl-flow">scenarios</span> {</span>
 <span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Review a product twice"</span> {</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">OrderPlaced</span> { customerId: <span class="dcb-hl-string">"c1"</span>, lines: [{ productId: <span class="dcb-hl-string">"p1"</span>, quantity: <span class="dcb-hl-number">1</span> }] }</span>
-<span class="dcb-line">      <span class="dcb-hl-keyword">and</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">4</span> }</span>
+<span class="dcb-line">      <span class="dcb-hl-keyword">and</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ReviewProduct</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">5</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-keyword">rejected</span> <span class="dcb-hl-string">"Customer already reviewed this product"</span></span>
 <span class="dcb-line">    }</span>
 <span class="dcb-line"></span>
 <span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Review a product another customer has reviewed"</span> {</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">OrderPlaced</span> { customerId: <span class="dcb-hl-string">"c1"</span>, lines: [{ productId: <span class="dcb-hl-string">"p1"</span>, quantity: <span class="dcb-hl-number">1</span> }] }</span>
-<span class="dcb-line">      <span class="dcb-hl-keyword">and</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c2"</span>, rating: <span class="dcb-hl-number">4</span> }</span>
+<span class="dcb-line">      <span class="dcb-hl-keyword">and</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c2"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ReviewProduct</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">5</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">5</span> }</span>
 <span class="dcb-line">    }</span>
 <span class="dcb-line"></span>
 <span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Review another product"</span> {</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">OrderPlaced</span> { customerId: <span class="dcb-hl-string">"c1"</span>, lines: [{ productId: <span class="dcb-hl-string">"p1"</span>, quantity: <span class="dcb-hl-number">1</span> }, { productId: <span class="dcb-hl-string">"p2"</span>, quantity: <span class="dcb-hl-number">2</span> }] }</span>
-<span class="dcb-line">      <span class="dcb-hl-keyword">and</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p2"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">4</span> }</span>
+<span class="dcb-line">      <span class="dcb-hl-keyword">and</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p2"</span>, customerId: <span class="dcb-hl-string">"c1"</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">ReviewProduct</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">5</span> }</span>
 <span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">5</span> }</span>
 <span class="dcb-line">    }</span>
@@ -2178,6 +2234,23 @@ command DelistProduct(productId: ProductId) {
 <span class="dcb-line dcb-line--changed">    }</span>
 <span class="dcb-line">  }</span></details><span class="dcb-line">}</span>
 <span class="dcb-line"></span>
+<details class="dcb-fold dcb-fold--unchanged"><summary><span class="dcb-fold__marker"></span>18 unchanged lines</summary><span class="dcb-line"><span class="dcb-hl-keyword">command</span> <span class="dcb-hl-type">PlaceOrder</span>(customerId: <span class="dcb-hl-type">CustomerId</span>, lines: <span class="dcb-hl-type">OrderLine</span>[]) {</span>
+<span class="dcb-line">  <span class="dcb-hl-flow">require</span> lines <span class="dcb-hl-keyword">is</span> <span class="dcb-hl-keyword">not</span> <span class="dcb-hl-keyword">empty</span></span>
+<span class="dcb-line">    <span class="dcb-hl-keyword">else</span> <span class="dcb-hl-keyword">reject</span> <span class="dcb-hl-string">"Order is empty"</span></span>
+<span class="dcb-line"></span>
+<span class="dcb-line">  <span class="dcb-hl-flow">emit</span> <span class="dcb-hl-type">OrderPlaced</span> { customerId, lines }</span>
+<span class="dcb-line"></span>
+<details class="dcb-fold dcb-fold--scenarios"><summary>  <span class="dcb-fold__marker"></span>2 scenarios</summary><span class="dcb-line">  <span class="dcb-hl-flow">scenarios</span> {</span>
+<span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Place an order"</span> {</span>
+<span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">PlaceOrder</span> { customerId: <span class="dcb-hl-string">"c1"</span>, lines: [{ productId: <span class="dcb-hl-string">"p1"</span>, quantity: <span class="dcb-hl-number">1</span> }] }</span>
+<span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-type">OrderPlaced</span> { customerId: <span class="dcb-hl-string">"c1"</span>, lines: [{ productId: <span class="dcb-hl-string">"p1"</span>, quantity: <span class="dcb-hl-number">1</span> }] }</span>
+<span class="dcb-line">    }</span>
+<span class="dcb-line"></span>
+<span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Place an empty order"</span> {</span>
+<span class="dcb-line">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">PlaceOrder</span> { customerId: <span class="dcb-hl-string">"c1"</span>, lines: [] }</span>
+<span class="dcb-line">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-keyword">rejected</span> <span class="dcb-hl-string">"Order is empty"</span></span>
+<span class="dcb-line">    }</span>
+<span class="dcb-line">  }</span></details><span class="dcb-line">}</span></details><span class="dcb-line"></span>
 <span class="dcb-line dcb-line--changed"><span class="dcb-hl-keyword">command</span> <span class="dcb-hl-type">DelistProduct</span>(productId: <span class="dcb-hl-type">ProductId</span>) {</span>
 <span class="dcb-line dcb-line--changed">  <span class="dcb-hl-flow">require</span> <span class="dcb-hl-type">ProductListed</span>(productId) <span class="dcb-hl-keyword">is</span> <span class="dcb-hl-keyword">true</span></span>
 <span class="dcb-line dcb-line--changed">    <span class="dcb-hl-keyword">else</span> <span class="dcb-hl-keyword">reject</span> <span class="dcb-hl-string">"Product was delisted"</span></span>
@@ -2192,12 +2265,12 @@ command DelistProduct(productId: ProductId) {
 <span class="dcb-line dcb-line--changed">    }</span>
 <span class="dcb-line"></span>
 <span class="dcb-line dcb-line--changed">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Delist a product that was reviewed"</span> {</span>
-<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span>, rating: <span class="dcb-hl-number">4</span> }</span>
+<span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">given</span> <span class="dcb-hl-type">ProductReviewed</span> { productId: <span class="dcb-hl-string">"p1"</span>, customerId: <span class="dcb-hl-string">"c1"</span> }</span>
 <span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">when</span> <span class="dcb-hl-type">DelistProduct</span> { productId: <span class="dcb-hl-string">"p1"</span> }</span>
 <span class="dcb-line dcb-line--changed">      <span class="dcb-hl-flow">then</span> <span class="dcb-hl-type">ProductDelisted</span> { productId: <span class="dcb-hl-string">"p1"</span> }</span>
 <span class="dcb-line dcb-line--changed">    }</span>
 <span class="dcb-line dcb-line--changed">  }</span></details><span class="dcb-line dcb-line--changed">}</span>
-<span class="dcb-line"></span></code></pre></div><div class="tabbed-block"><div class="dcb-boundary"><p class="dcb-boundary__command"><code>ReviewProduct</code> <span class="dcb-boundary__summary">reads 3 types, 2 tags</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>ProductListed(productId)</code></td><td><code>ProductDelisted</code></td><td><code>ProductId:{productId}</code></td></tr><tr><td><code>ProductBoughtByCustomer(customerId, productId)</code></td><td><code>OrderPlaced</code></td><td><code>ProductId:{productId}</code>, <code>CustomerId:{customerId}</code></td></tr><tr><td><code>ProductReviewedByCustomer(customerId, productId)</code></td><td><code>ProductReviewed</code></td><td><code>ProductId:{productId}</code>, <code>CustomerId:{customerId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>ProductId:{productId}</code>, <code>CustomerId:{customerId}</code></p><p class="dcb-boundary__command"><code>DelistProduct</code> <span class="dcb-boundary__summary">reads 1 type, 1 tag</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>ProductListed(productId)</code></td><td><code>ProductDelisted</code></td><td><code>ProductId:{productId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>ProductId:{productId}</code></p></div></div></div></div></div>
+<span class="dcb-line"></span></code></pre></div><div class="tabbed-block"><div class="dcb-boundary"><p class="dcb-boundary__command"><code>ReviewProduct</code> <span class="dcb-boundary__summary">reads 3 types, 2 tags</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>ProductListed(productId)</code></td><td><code>ProductDelisted</code></td><td><code>ProductId:{productId}</code></td></tr><tr><td><code>ProductBoughtByCustomer(productId, customerId)</code></td><td><code>OrderPlaced</code></td><td><code>ProductId:{productId}</code>, <code>CustomerId:{customerId}</code></td></tr><tr><td><code>ProductReviewedByCustomer(productId, customerId)</code></td><td><code>ProductReviewed</code></td><td><code>ProductId:{productId}</code>, <code>CustomerId:{customerId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>ProductId:{productId}</code>, <code>CustomerId:{customerId}</code></p><p class="dcb-boundary__command"><code>PlaceOrder</code> <span class="dcb-boundary__summary">reads nothing</span></p><p>No Query: the events are appended without an <code>AppendCondition</code>.</p><p class="dcb-boundary__writes">Tags of the appended events: <code>CustomerId:{customerId}</code>, <code>ProductId:{lines.productId}</code> per element</p><p class="dcb-boundary__command"><code>DelistProduct</code> <span class="dcb-boundary__summary">reads 1 type, 1 tag</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>ProductListed(productId)</code></td><td><code>ProductDelisted</code></td><td><code>ProductId:{productId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>ProductId:{productId}</code></p></div></div></div></div></div>
 <h2 id="conclusion">Conclusion</h2>
 <p>This example demonstrates how DCB enforces constraints on the relation between two entities without modelling the relation as an entity of its own: Tags of different types combine to a Query that is as narrow as the constraint. The same pattern applies to votes per poll, assignments per project, or any other "once per A and B" rule.</p>
 

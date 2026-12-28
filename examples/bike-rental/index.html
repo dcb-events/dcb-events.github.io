@@ -1732,8 +1732,8 @@ This example shows how such a lifecycle is modelled with DCB, and how a transiti
 <h2 id="dcb-approach">DCB approach</h2>
 <p>The bike's lifecycle is one projection over the Events tagged with the bike. The <code>BikeRented</code> and <code>BikeReturned</code> Events are tagged with the bike <em>and</em> the member, so they also count towards the member's rentals.</p>
 <h3 id="feature-1-bike-lifecycle">Feature 1: Bike lifecycle</h3>
-<p>This example only models the bike's lifecycle. The <code>Bike</code> entity marks its <code>status</code> as the <a href="../../notation/#lifecycles">lifecycle</a>, so the DCB Playground draws the state machine: which Event moves a bike to which state, and which conditions guard each move.</p>
-<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button" href="/notation/" title="What is this notation?" aria-label="What is this notation?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></a><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-1YzW7jNhB-FYHoUUqkSJYl31IURRfotkCS7iXwYUSObO5KlEtSXhiBX6SXvkOfrI9QUNafbdmbOHbbXeQocvRx5ptvRiM-ke8UnWMOZELmWi_U5Pqa0eQKlyi0ut7sqeu8YJhdLz336qMqBLEJo8l7s_YBpeKFIBPiuVcesYmAHMmEfM8_oSVRaMiITWipdJE_rBb4A6ZccM0Locjk8alv_o4RmzTOPBG9WpgdpSUXM7K2CVcPMCMTLUtc2-2b7zFPUJ72rjn1XoMu1ZG3bYKizMnkkfwmPonis4n-dgk8gyRDYpM7FBrN8e_EHS6ASzJdr6c2qRg8Eu4tY8geih8zRE1sspDFAqXmuGWYNLzU26uHjW8tX1z9ujDwkJFJCplCs_QzV7p-NJ5omBnQBmy6w0AbwKVc6I7Lu2TtoPXSeEJIdoe8H50upfh247tHoR-KWnn_rYyMCxclesgJU2lCc706UmoHXVJN8S9k8RGp3nSyXlsw8BlPka5otvUCp5Xp33_-8Vdl1AEc8aPtNXUU-9RomG2zYrCXkJXYW25httixSXUsZB-Mueljpm9tdEcmbfNa22QOgmUoNx5UbWq4JRnGoOZEVSvLQeiuG66NJvqIbW95Llb9wgBQW8ZncGunaJ6L2Hb4Afda8Z_iXiVjWuQ5CHZAP7eMmYO67KQIupRm61_4hCRFKRjIVQUMGQdVI5Om_LpS48zEugAJOWqUv2y5sd5EKlgvwgxT_RMIds9ZRdMOfuN3V35rs4iMU9AGGn8vITP1IPlsvoV0qAIkble7xZUFmURgK2sBUltFauk5WmnFbFXfZZJxNccvfsabsJU5vw76GB3rfh-9R1FnudXmW5pfmOZeXQ0nWhTags7oWHJ3P66vSu4GpmbvLa0vTGvXew9nlQtL1kbHstqfVF6ZUaH38nlX_fSor2ve_BYUcs7C7_6JXiiQ3qQ-YNXu7QnJTDdvUvq_SKmZQg_rSNYWx0XU_XpeUEZTc3eBAiQvdmdHwy8JMWRhjK5DUxY6wTgInCiN0KFR6kducDMeu253cWNGEAvq-Czjj6WLpq22Q-rwrDLjSxRf-qtgoKFPAkm8I_8NQ9Z9ckjubYTyeW6OfiIgZ2Vu7q4GziC6NipKTYsq3E1-q6M2V15k8jh9VvswLlf8wigA1w9GTuRB4ARjoA74nuegR2OMo7Efx6OOXxOZBaJDsmrtdsz2PiuvYPQ5nOwzOcRRI_AtktprslPS1ZGX-rE_iuLEiZClTjBKIwciCk5w41OkUeKGPtslr1blHLRJi2zOPjeBp0vy5qz0n0Gi41E6jtOR70CCiRMgRk6Eoev4CbJ05N-4YxofZ7kbrS5O9M7QfWl1n4HeMAniGww9JxxR5gTxOHISP00dDH0vpLHr-6m3R6-sp9BL1f8prB6-1fgae8x0_Q-Gs6Pz3hgAAA&amp;experimental" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_1_1" name="__dcb_1" type="radio"><input id="__dcb_1_2" name="__dcb_1" type="radio"><div class="tabbed-labels"><label for="__dcb_1_1">DCB notation</label><label for="__dcb_1_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Bike rental&quot;
+<p>This example only models the bike's lifecycle: the <code>status</code> projection holds one of the states of the <code>BikeStatus</code> enum. The DCB Playground draws the state machine of such a projection in its <a href="../../notation/#lifecycles">Lifecycle tab</a>: which Event moves a bike to which state, and which conditions guard each move.</p>
+<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button" href="/notation/" title="What is this notation?" aria-label="What is this notation?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></a><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-1YwY6jRhD9FVTKEWbMgDFwmyiKslI2kWYme1n5UNCF3bvQkKbxamT5R3LJP-TL8glRAwZsY2fisZPsao92d1e9evWqqO41fFPGS8oQQlgqVZTh7S2LoxtakVDlbbNW3mY5o_R2Zds3H8pcgAksjt7q_96RLHkuIATbvpmACQIzghC-5R_JkCQUpmBCXJUqz56eC_qOEi644rkoIXy_Hm5_w8CELZg1qOdCr5RKcrGAjQm8fMIFhEpWtDG7k28pi0ied1Z7fVSoqvLEaRNIVBmE7-EX8VHkn3T09yvkKUYpgQkPJBRp92_EAxXIJcw3m7kJNYMnwr1njNhT_n1KpMCEQuYFScVpZ2O05aVdfn5qsHV88fLnQpvHFMIE05L0Xz_yUrU_NRKFC210a2y-x0AXwLUg9O6yPll71gZpPCMks7d8GJ2qpPhy43skoZ7yVnn_rYw0hKsSPQZibsJC5lVxotK06bjuUX_-_tsfUBvRdb6PS-FiF9KmxvqB4gOz5bZrrDCtaHCqayc7yE2osWH6Tm_XvnVPaTQBYddYNiYsUbCUZOOsbiHj7UIziKrpvGX9z2rUdN-pNjpfQ4td3b_UVntgxFBXYheAtSfol1rsuu8IvE6Y58Cbb2qR9ULYVdrchDjPMhTsiALvGdMo-tQlhKqSeulf6P1RXgmG8rk2jCnHsrUMbd30NdKU1nrrN1xDgRIzUiR_2kG0qb9vpaKiwRvngvGG1TWklKgfULBHzmpe93xuY-lrqC4yYjxGpX3QrxWmuoAkXyx3LI2XzMYESW1mtnMHLw1MJSF7NgqUysgTQy3JSGq699rW_md4G_LLqRgYfCTRJrvT79dsXyDbO-1iNN8iVwb2u05_I1-V48ZMy-LX7F4gu8PWfTS5XBiy3XV87nhlYoU6SOtDfYUpP6_p8UsVyivbQH_R-Yc6GYzfI7u6tQM96bHoq6L-z4rqR9qjcpLtluPXyiuqSRMUk0DJ8_3xkjMIwSOPeQFNrDhhnuXOXNfyE5-s2E8cf-LezWaTwaOMHk8MbCMyNB5D5du22s2x43PMgq9I_N2thKHCIQkQ2SfuHWO7h-RApk_PTfi0pFoUKBdVpt-lRnyAajfllYrzOtwmo7Wr5jmrGddf0Dc05JpfnLo4cdyp5dvoWu4MYwsd27bIjgMK_JkTBNOeXx2ZgaK3ZLRy7ZkdfGRewehLODlkcoyjoopSXi53SeqewM5JV09e4gTO1A8iyyeWWO408S30Y7TcOyem2I8mnsP2yWtVuUSl0yK3vi9N4PmSvLso_ReQ6GyazIJk6lgYUWS5RL7lkzexnIhYMnXuJrM4OM1yP1pdnei9Sfza6r4AvV7kBnfk2ZY3jZnlBjPfipwkschzbC8OJo6T2Af0ynYmvVb9n8Pq8VeRz7HHzDd_AVIc0YS6GAAA" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_1_1" name="__dcb_1" type="radio"><input id="__dcb_1_2" name="__dcb_1" type="radio"><div class="tabbed-labels"><label for="__dcb_1_1">DCB notation</label><label for="__dcb_1_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Bike rental&quot;
 
 // Types
 tag type BikeId = string
@@ -1747,20 +1747,16 @@ event BikeReturned { tag bikeId: BikeId, tag memberId: MemberId }
 event BikeSentToRepair { tag bikeId: BikeId }
 event BikeRepaired { tag bikeId: BikeId }
 
-// Entities
+// Groups
 @icon(&quot;🚲&quot;)
-entity Bike (tag bikeId: BikeId) {
-  lifecycle status
-  status = BikeStatus
-}
-
-// Projections
-projection BikeStatus (tag bikeId: BikeId): BikeStatus = Unknown {
-  on BikeAddedToFleet =&gt; set Available
-  on BikeRented =&gt; set Rented
-  on BikeReturned =&gt; set Available
-  on BikeSentToRepair =&gt; set InRepair
-  on BikeRepaired =&gt; set Available
+group Bike (tag bikeId: BikeId) {
+  projection status: BikeStatus = Unknown {
+    on BikeAddedToFleet =&gt; set Available
+    on BikeRented =&gt; set Rented
+    on BikeReturned =&gt; set Available
+    on BikeSentToRepair =&gt; set InRepair
+    on BikeRepaired =&gt; set Available
+  }
 }
 
 // Commands
@@ -1866,20 +1862,16 @@ command ReturnBike(bikeId: BikeId, memberId: MemberId) {
 <span class="dcb-line"><span class="dcb-hl-keyword">event</span> <span class="dcb-hl-type">BikeSentToRepair</span> { <span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span> }</span>
 <span class="dcb-line"><span class="dcb-hl-keyword">event</span> <span class="dcb-hl-type">BikeRepaired</span> { <span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span> }</span>
 <span class="dcb-line"></span>
-<span class="dcb-line"><span class="dcb-hl-comment">// Entities</span></span>
+<span class="dcb-line"><span class="dcb-hl-comment">// Groups</span></span>
 <span class="dcb-line"><span class="dcb-hl-annotation">@</span><span class="dcb-hl-annotation">icon</span>(<span class="dcb-hl-string">"🚲"</span>)</span>
-<span class="dcb-line"><span class="dcb-hl-keyword">entity</span> <span class="dcb-hl-type">Bike</span> (<span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span>) {</span>
-<span class="dcb-line">  <span class="dcb-hl-keyword">lifecycle</span> status</span>
-<span class="dcb-line">  status = <span class="dcb-hl-type">BikeStatus</span></span>
-<span class="dcb-line">}</span>
-<span class="dcb-line"></span>
-<span class="dcb-line"><span class="dcb-hl-comment">// Projections</span></span>
-<span class="dcb-line"><span class="dcb-hl-keyword">projection</span> <span class="dcb-hl-type">BikeStatus</span> (<span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span>): <span class="dcb-hl-type">BikeStatus</span> = <span class="dcb-hl-type">Unknown</span> {</span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeAddedToFleet</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRented</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Rented</span></span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeReturned</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeSentToRepair</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">InRepair</span></span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRepaired</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
+<span class="dcb-line"><span class="dcb-hl-keyword">group</span> <span class="dcb-hl-type">Bike</span> (<span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span>) {</span>
+<span class="dcb-line">  <span class="dcb-hl-keyword">projection</span> status: <span class="dcb-hl-type">BikeStatus</span> = <span class="dcb-hl-type">Unknown</span> {</span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeAddedToFleet</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRented</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Rented</span></span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeReturned</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeSentToRepair</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">InRepair</span></span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRepaired</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
+<span class="dcb-line">  }</span>
 <span class="dcb-line">}</span>
 <span class="dcb-line"></span>
 <span class="dcb-line"><span class="dcb-hl-comment">// Commands</span></span>
@@ -1972,12 +1964,12 @@ command ReturnBike(bikeId: BikeId, memberId: MemberId) {
 <span class="dcb-line"></span></code></pre></div><div class="tabbed-block"><div class="dcb-boundary"><p class="dcb-boundary__command"><code>AddBikeToFleet</code> <span class="dcb-boundary__summary">reads 5 types, 1 tag</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>bike</code></td><td><code>BikeAddedToFleet</code>, <code>BikeRented</code>, <code>BikeRepaired</code>, <code>BikeReturned</code>, <code>BikeSentToRepair</code></td><td><code>BikeId:{bikeId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>BikeId:{bikeId}</code></p><p class="dcb-boundary__command"><code>SendBikeToRepair</code> <span class="dcb-boundary__summary">reads 5 types, 1 tag</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>bike</code></td><td><code>BikeAddedToFleet</code>, <code>BikeRented</code>, <code>BikeRepaired</code>, <code>BikeReturned</code>, <code>BikeSentToRepair</code></td><td><code>BikeId:{bikeId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>BikeId:{bikeId}</code></p><p class="dcb-boundary__command"><code>RepairBike</code> <span class="dcb-boundary__summary">reads 5 types, 1 tag</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>bike</code></td><td><code>BikeAddedToFleet</code>, <code>BikeRented</code>, <code>BikeRepaired</code>, <code>BikeReturned</code>, <code>BikeSentToRepair</code></td><td><code>BikeId:{bikeId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>BikeId:{bikeId}</code></p><p class="dcb-boundary__command"><code>RentBike</code> <span class="dcb-boundary__summary">reads 5 types, 1 tag</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>bike</code></td><td><code>BikeAddedToFleet</code>, <code>BikeRented</code>, <code>BikeRepaired</code>, <code>BikeReturned</code>, <code>BikeSentToRepair</code></td><td><code>BikeId:{bikeId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>BikeId:{bikeId}</code>, <code>MemberId:{memberId}</code></p><p class="dcb-boundary__command"><code>ReturnBike</code> <span class="dcb-boundary__summary">reads 5 types, 1 tag</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>bike</code></td><td><code>BikeAddedToFleet</code>, <code>BikeRented</code>, <code>BikeRepaired</code>, <code>BikeReturned</code>, <code>BikeSentToRepair</code></td><td><code>BikeId:{bikeId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>BikeId:{bikeId}</code>, <code>MemberId:{memberId}</code></p></div></div></div></div></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The entity is optional, the commands could read the <code>BikeStatus</code> projection directly. It is used here because it makes the playground draw the state machine. Entities and lifecycles are <a href="../../notation/#experimental-features">experimental</a> features of the notation.</p>
+<p><code>Bike</code> is a <a href="../../notation/#groups">group</a>: it gives the projections of a bike a common name and has no effect on the consistency boundary. It is optional, <code>status</code> could also be a projection of its own.</p>
 </div>
 <h3 id="feature-2-rentals-per-member">Feature 2: Rentals per member</h3>
 <p>This example extends the previous one, so that a member can rent at most two bikes at a time and only return bikes they rented.</p>
-<p>The <code>MemberActiveRentals</code> projection counts the rentals of a member: <code>BikeRented</code> increments it, <code>BikeReturned</code> decrements it. Because both Events carry the member's Tag, the projection reads them across all bikes. <code>RentBike</code> now reads the bike <em>and</em> the member, so its consistency boundary covers both, but nothing else: two members renting two different bikes don't affect each other.</p>
-<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button" href="/notation/" title="What is this notation?" aria-label="What is this notation?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></a><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-1YS4_bNhD-KwLRo5jV05J826AoGqBpge42l2API3FkM5Epl6I3MBb-Eb320mPv_WX9CQVlvS0_1utNk3YBX0yRw5lvvnnxgXxTJHNcAJmSuVLLYnp1xZL4Fd6jUMXV9ltxtcgZZlf3tvXqQ5ELYhKWxG_12juUBc8FmRLbemUTkwhYIJmS1_wjGhKFgoyYJFkVKl_crpf4LaZccMVzUZDp-4fu9jeMmKRW5oGo9VJ_KZTkYkY2JuHFLczIVMkVbszm5FtcxCjPO6tvvVGgVsWB0yZBsVqQ6Xvyi_go8k_a-ut74BnEGRKT_IxCob7-jfgZl8Aludts7kxSInjA3GvGkN3m32WIiphkKfMlSsWxtzGucak-r2-3ujV48eKnpRYPGZmmkBWol37ghar-ak0UzLTQWtjdAIHGgOdSob1u0TprIK3jxjNMMlvJu9aplRT_XftuUKjbvGLev0sjrcKzAj2mhI40obhaHwi1vSoVdfAvZf4BE7XNZJ20oMVnPMVknWS9Azwpt_79x-9_kZ1stPc-SBS_LwMOsp1rt2eve1v0_c1Vf_5W_m8PHTC5SWsVYLteUDDrO0DLvodshZ3lRkzPESYpr4Xsnd6uU6ZOkZXt0yZPbkwyB8EylFsNyow4nv00WFDhUJQr96Oi28S70ah3JTZp7FRZ1YERQU3GuIBag_g8VWJTTEbUa-LsHPXudth6PSDlkDGdpNZypslnQ9ZwoXBWhsBBylgHuDHqSS4SiQu9qbHSPtFzDEeOjlfB1-smgh8ROKMF4ASs4jzPEMQxrKrFx-HV40Pd9zyW5lXa1Xon-WIBgu1JOdeMaZltQKcIaiX1p8_Q4MT5SjCQ61IwZByKSjKpi0NbCDjT4bEECQtUKH_sqbHZWipYx8IMU_U9CHbDWRlZA_m13m1x2OhFZDwBpUXjr6ttXEk-m_ck7UuaEvu1yOCFAZlEYGtjCVIZeWqoORppiWxZElZxxos5Hm0ya7MLfX9l9CE4emFyg6LycpPOXtz8SDd3UvG4o0WuDGg3HXLusPV7knO3Yir0Xtz6SLe25Xq_V7kwZLXpkFe7ffQTPSrUjj97vefXMg1dkCFmK2BRV_pGRFP7x4U09nxF-cPcr9liMKusdwaUgYoZFsXtvOxXBko6fV222jY1Sz8DFYb6lBsajOIY_evXiEeSvzMjH_bdIEh0F_QSJl9KIq2Hsv3klvWOXZ12pvg9Tf1l6dS3kxe3cqURGdN_q7sRrw0QuZqjNKogPBIS7RPWMwbFnX4DRQGS58MuX7OFOCkESZIm1PEcRj3fm9Aw9APqp5ZvRaGfoJu2D8C6WTSgsVgDoPK6ADbjxHhXOeP3KI49GTBQ0AWBxPaBR4Gx3V1wyMLe0v7TXF_9QEDOVnpmLEbuIKralK9Ukpfmbr1dXrV9OifT93cnZWitcolvlOLEDZhDHRYx6kHk0mgSILUclsYuQhg4cYuvtswA0Uoyqkhske00AE9A9BRMdpEcw6gmeA-k5rn9HHe14EEUREEKLg1Cy6OeH9g0gjih7gQiz2EILPCG4FWsnINqY_MZADyfks5F4b8ARSH0LSsMHBolVkg9iyGN0LboxHE8nESWbbnRYZTbJvjZgR6MR8_N7gvA6_i-B2C51IssoF7iBRTsyKWhHYcBwzhAdHbgldW88Fzxfw6q-58sv-YcEzu-C46DNLDdmHosSGg0CUPqp2iFFgvD1At23KPmXH4u3xw945xxxn1yVT39tHNWTXYvF6HHJpeGCyzxUtf2LerZkUW9JLZoiIlLIxshcC1v4tl7MiGkCqUhy56Oi5mRixdmnMeM_Q_al-r2TmXWk7LO2CXdzib2QhZOQgppalEv8HwK4E9o7PmWE3ss9f1eZ6NBqLm2d97oE64zAv-_-pz981gDvx36E8eBCY0w9anngkdDOwgp81zfDkMvZokzAn9n7vnCwP789faxYal__wDp_xJDmCQAAA&amp;experimental" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_2_1" name="__dcb_2" type="radio"><input id="__dcb_2_2" name="__dcb_2" type="radio"><div class="tabbed-labels"><label for="__dcb_2_1">DCB notation</label><label for="__dcb_2_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Bike rental&quot;
+<p>The <code>activeRentals</code> projection of the <code>Member</code> group counts the rentals of a member: <code>BikeRented</code> increments it, <code>BikeReturned</code> decrements it. Because both Events carry the member's Tag, the projection reads them across all bikes. <code>RentBike</code> now reads the bike <em>and</em> the member, so its consistency boundary covers both, but nothing else: two members renting two different bikes don't affect each other.</p>
+<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button" href="/notation/" title="What is this notation?" aria-label="What is this notation?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></a><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-1YzY7bNhB-FYHoUczqh7Ik3xIURQM0LZB1cwl8GIkjW4lMuRS9wcLwQ_TaS46998n6CAUlWZJl2ev12mnSLrCXtcjhzDfffJzhmnxXxHNcABmTuVLLYnxzw-PoBd6hUMVN9a24WeQcs5s7237xocgFMQmPozf6t3coizQXZExs-4VFTCJggWRMXqUf0ZAoFGTEJPGqUPlicr_E7zFJRarSXBRk_H7dXf6aE5NsnVkTdb_UXwolUzEjG5OkxQRmZKzkCjdms_MNLiKU5-3Vp94qUKviyG6ToFgtyPg9-VV8FPknHf3LO0gziDIkJnmLQqE-_rV4i0tIJZluNlOTlAgeCfcl58gn-Q8ZoiImWcp8iVKluLMw2uJSf76fVL41eKXFL0ttHjIyTiArUP_0U1qo-l_tiYKZNro1Nu0h0ARwLRfa4xZtsnrWOmk8IySztbwfnVpJ8d-N7xaFmuQ18_5dGmkXrgr0kBNTk8xkvloeqTRtOi416u_Pf_xFSiO6zvt-KZjturQpff2A8Z7ZYqsad5CtsLOrkZMdz01S-gbZO71cn601peIEGTfCsjHJHATPUFaHlRIyLBcaQVCV8hblL3eDplul2uh8dS02dX-qrXrDgKGmxC7gVo_Qp1ps1HfAvYaY57g33Uz3rpsuo_78fY9RHRloOdUowGFWQazSuzIvkPXJlQqFs-rkY8yyjlBoMOGpiCUu9KIGDPvEBHMc2KrhmnYjPFKYlUOv7htQ6-o-qTRPRXu6i2OU5xmCeAjH-sfHYblDqW2v8dhKqaVO-x3niwUIfgDBl5xrm60mJAhqJfWnL9BURPlKcJD3pWHIUihqy6QW5FZ8q6yut-eO12QJEhaoUP6849GmbJwKhcvK3zgXPK0wWpMME_UjCH6b8rJge2duY2nFuawz5GkMSp-Bv62qqpLpbL5jaViLNyaRWHN429CmhQGZROD3xhKkMvLEUHM0khLu3n3Y7--2IZ8ORcfgLYo62Y0wPmf7AtneuYcG8y1yZUC76njz9aQcV2ZqFJ-ze4HsdnuCg8lNhSHrVYcb2icmVqi9tLa3_Dc0llyJKGZrbLFtBbbmer3Bug1mwGTz7Wtg3znacpKfDUYdT3dbx57DGRbFZF42PT2XnZ5nlfPNJacfcApDfcoNjU2xXyHbl4NH1od5ehZ36kh3T8-V9DVLbjsjHmS8rJc8RPd2hDg-LlyWcLtRp8VErnRpDkZTRWJE9waIXM1RGnVpHnmDumKl6OTHKECmeX9kSDkZEycBP46TmDrM4ZR5bESDwPOpl1ieFQZejG7SvuDqltOAJkYdssq3V2Uzmwz3prP0DsVDTxgcFHRBIJF95JFiaHUXHLLQu6cm-TTHkk4gZys9nBYDZxBVL8pXKs7LcKv8lkdVb99k_H56kmxrl0t8wwRHrs8d6vCQUwahS8ORj9RyeBK5CIHvRC2-OjIDRGvJqEuxRbbTODwB0VMw2UdyCKPlKsrSYr4LUvNefk66WvAg9EM_AZf6gcUo83ybhhDF1B1ByByOwH3WB69m5RxUW41XAPB8SjoXhf8CFIXAs6zAd2gYWwFlFkcaom3RkeMwHIWWbbnhcZTbdvnqQPemq2uz-wLwOp7HACyXstACymLmU7BDlwZ2FPgcIx_R2YNX1nPGter_HFQPP6F-yxoTOZ4LjoPUt92IMu7HNBwFAfUStAKLB0HC_L30qHkqv1RuHtzjnLHHffKtevpu56w72b1chT40wDRc4DFLXNuzKLNDi7I4smiAsUtDG8F3LTZi9gElhEShNGTZ06ViZuTimRnnMePw6_ilur1TmfUk1Rk6pNvZRCzgwSigkCQWZT7zKIA3ohHzLCdiPPG8nc5Gg7Dl2sEJY5dwnbn4_9XnHJ7AGvjtwBs5DoxoiIlHmQuMBrYfUM5czw4CFvHYGYC_M_d8ZWB_-fv2sWWp__4BLhv27lkkAAA" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_2_1" name="__dcb_2" type="radio"><input id="__dcb_2_2" name="__dcb_2" type="radio"><div class="tabbed-labels"><label for="__dcb_2_1">DCB notation</label><label for="__dcb_2_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Bike rental&quot;
 
 // Types
 tag type BikeId = string
@@ -1991,32 +1983,27 @@ event BikeReturned { tag bikeId: BikeId, tag memberId: MemberId }
 event BikeSentToRepair { tag bikeId: BikeId }
 event BikeRepaired { tag bikeId: BikeId }
 
-// Entities
+// Groups
 @icon(&quot;🚲&quot;)
-entity Bike (tag bikeId: BikeId) {
-  lifecycle status
-  status = BikeStatus
+group Bike (tag bikeId: BikeId) {
+  projection status: BikeStatus = Unknown {
+    on BikeAddedToFleet =&gt; set Available
+    on BikeRented =&gt; set Rented
+    on BikeReturned =&gt; set Available
+    on BikeSentToRepair =&gt; set InRepair
+    on BikeRepaired =&gt; set Available
+  }
 }
 
 @icon(&quot;🧑&quot;)
-entity Member (tag memberId: MemberId) {
-  activeRentals = MemberActiveRentals
+group Member (tag memberId: MemberId) {
+  projection activeRentals: integer = 0 {
+    on BikeRented =&gt; increment 1
+    on BikeReturned =&gt; decrement 1
+  }
 }
 
 // Projections
-projection BikeStatus (tag bikeId: BikeId): BikeStatus = Unknown {
-  on BikeAddedToFleet =&gt; set Available
-  on BikeRented =&gt; set Rented
-  on BikeReturned =&gt; set Available
-  on BikeSentToRepair =&gt; set InRepair
-  on BikeRepaired =&gt; set Available
-}
-
-projection MemberActiveRentals (tag memberId: MemberId): integer = 0 {
-  on BikeRented =&gt; increment 1
-  on BikeReturned =&gt; decrement 1
-}
-
 projection BikeRentedByMember (tag bikeId: BikeId, tag memberId: MemberId): boolean = false {
   on BikeRented =&gt; set true
   on BikeReturned =&gt; set false
@@ -2153,7 +2140,7 @@ command ReturnBike(bikeId: BikeId, memberId: MemberId) {
     }
   }
 }
-"><code><details class="dcb-fold dcb-fold--unchanged"><summary><span class="dcb-fold__marker"></span>20 unchanged lines</summary><span class="dcb-line"><span class="dcb-hl-keyword">model</span> <span class="dcb-hl-string">"Bike rental"</span></span>
+"><code><details class="dcb-fold dcb-fold--unchanged"><summary><span class="dcb-fold__marker"></span>25 unchanged lines</summary><span class="dcb-line"><span class="dcb-hl-keyword">model</span> <span class="dcb-hl-string">"Bike rental"</span></span>
 <span class="dcb-line"></span>
 <span class="dcb-line"><span class="dcb-hl-comment">// Types</span></span>
 <span class="dcb-line"><span class="dcb-hl-keyword">tag</span> <span class="dcb-hl-keyword">type</span> <span class="dcb-hl-type">BikeId</span> = <span class="dcb-hl-type">string</span></span>
@@ -2167,29 +2154,26 @@ command ReturnBike(bikeId: BikeId, memberId: MemberId) {
 <span class="dcb-line"><span class="dcb-hl-keyword">event</span> <span class="dcb-hl-type">BikeSentToRepair</span> { <span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span> }</span>
 <span class="dcb-line"><span class="dcb-hl-keyword">event</span> <span class="dcb-hl-type">BikeRepaired</span> { <span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span> }</span>
 <span class="dcb-line"></span>
-<span class="dcb-line"><span class="dcb-hl-comment">// Entities</span></span>
+<span class="dcb-line"><span class="dcb-hl-comment">// Groups</span></span>
 <span class="dcb-line"><span class="dcb-hl-annotation">@</span><span class="dcb-hl-annotation">icon</span>(<span class="dcb-hl-string">"🚲"</span>)</span>
-<span class="dcb-line"><span class="dcb-hl-keyword">entity</span> <span class="dcb-hl-type">Bike</span> (<span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span>) {</span>
-<span class="dcb-line">  <span class="dcb-hl-keyword">lifecycle</span> status</span>
-<span class="dcb-line">  status = <span class="dcb-hl-type">BikeStatus</span></span>
+<span class="dcb-line"><span class="dcb-hl-keyword">group</span> <span class="dcb-hl-type">Bike</span> (<span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span>) {</span>
+<span class="dcb-line">  <span class="dcb-hl-keyword">projection</span> status: <span class="dcb-hl-type">BikeStatus</span> = <span class="dcb-hl-type">Unknown</span> {</span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeAddedToFleet</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRented</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Rented</span></span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeReturned</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeSentToRepair</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">InRepair</span></span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRepaired</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
+<span class="dcb-line">  }</span>
 <span class="dcb-line">}</span></details><span class="dcb-line"></span>
 <span class="dcb-line dcb-line--changed"><span class="dcb-hl-annotation">@</span><span class="dcb-hl-annotation">icon</span>(<span class="dcb-hl-string">"🧑"</span>)</span>
-<span class="dcb-line dcb-line--changed"><span class="dcb-hl-keyword">entity</span> <span class="dcb-hl-type">Member</span> (<span class="dcb-hl-keyword">tag</span> memberId: <span class="dcb-hl-type">MemberId</span>) {</span>
-<span class="dcb-line dcb-line--changed">  activeRentals = <span class="dcb-hl-type">MemberActiveRentals</span></span>
+<span class="dcb-line dcb-line--changed"><span class="dcb-hl-keyword">group</span> <span class="dcb-hl-type">Member</span> (<span class="dcb-hl-keyword">tag</span> memberId: <span class="dcb-hl-type">MemberId</span>) {</span>
+<span class="dcb-line dcb-line--changed">  <span class="dcb-hl-keyword">projection</span> activeRentals: <span class="dcb-hl-type">integer</span> = <span class="dcb-hl-number">0</span> {</span>
+<span class="dcb-line dcb-line--changed">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRented</span> =&gt; <span class="dcb-hl-keyword">increment</span> <span class="dcb-hl-number">1</span></span>
+<span class="dcb-line dcb-line--changed">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeReturned</span> =&gt; <span class="dcb-hl-keyword">decrement</span> <span class="dcb-hl-number">1</span></span>
+<span class="dcb-line dcb-line--changed">  }</span>
 <span class="dcb-line dcb-line--changed">}</span>
 <span class="dcb-line"></span>
-<span class="dcb-line"><span class="dcb-hl-comment">// Projections</span></span><details class="dcb-fold dcb-fold--unchanged"><summary><span class="dcb-fold__marker"></span>7 unchanged lines</summary><span class="dcb-line"><span class="dcb-hl-keyword">projection</span> <span class="dcb-hl-type">BikeStatus</span> (<span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span>): <span class="dcb-hl-type">BikeStatus</span> = <span class="dcb-hl-type">Unknown</span> {</span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeAddedToFleet</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRented</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Rented</span></span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeReturned</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeSentToRepair</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">InRepair</span></span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRepaired</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
-<span class="dcb-line">}</span></details><span class="dcb-line"></span>
-<span class="dcb-line dcb-line--changed"><span class="dcb-hl-keyword">projection</span> <span class="dcb-hl-type">MemberActiveRentals</span> (<span class="dcb-hl-keyword">tag</span> memberId: <span class="dcb-hl-type">MemberId</span>): <span class="dcb-hl-type">integer</span> = <span class="dcb-hl-number">0</span> {</span>
-<span class="dcb-line dcb-line--changed">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRented</span> =&gt; <span class="dcb-hl-keyword">increment</span> <span class="dcb-hl-number">1</span></span>
-<span class="dcb-line dcb-line--changed">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeReturned</span> =&gt; <span class="dcb-hl-keyword">decrement</span> <span class="dcb-hl-number">1</span></span>
-<span class="dcb-line dcb-line--changed">}</span>
-<span class="dcb-line"></span>
+<span class="dcb-line dcb-line--changed"><span class="dcb-hl-comment">// Projections</span></span>
 <span class="dcb-line dcb-line--changed"><span class="dcb-hl-keyword">projection</span> <span class="dcb-hl-type">BikeRentedByMember</span> (<span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span>, <span class="dcb-hl-keyword">tag</span> memberId: <span class="dcb-hl-type">MemberId</span>): <span class="dcb-hl-type">boolean</span> = <span class="dcb-hl-keyword">false</span> {</span>
 <span class="dcb-line dcb-line--changed">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRented</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-keyword">true</span></span>
 <span class="dcb-line dcb-line--changed">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeReturned</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-keyword">false</span></span>
@@ -2323,8 +2307,8 @@ command ReturnBike(bikeId: BikeId, memberId: MemberId) {
 <span class="dcb-line"></span></code></pre></div><div class="tabbed-block"><div class="dcb-boundary"><p class="dcb-boundary__command"><code>AddBikeToFleet</code> <span class="dcb-boundary__summary">reads 5 types, 1 tag</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>bike</code></td><td><code>BikeAddedToFleet</code>, <code>BikeRented</code>, <code>BikeRepaired</code>, <code>BikeReturned</code>, <code>BikeSentToRepair</code></td><td><code>BikeId:{bikeId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>BikeId:{bikeId}</code></p><p class="dcb-boundary__command"><code>SendBikeToRepair</code> <span class="dcb-boundary__summary">reads 5 types, 1 tag</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>bike</code></td><td><code>BikeAddedToFleet</code>, <code>BikeRented</code>, <code>BikeRepaired</code>, <code>BikeReturned</code>, <code>BikeSentToRepair</code></td><td><code>BikeId:{bikeId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>BikeId:{bikeId}</code></p><p class="dcb-boundary__command"><code>RepairBike</code> <span class="dcb-boundary__summary">reads 5 types, 1 tag</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>bike</code></td><td><code>BikeAddedToFleet</code>, <code>BikeRented</code>, <code>BikeRepaired</code>, <code>BikeReturned</code>, <code>BikeSentToRepair</code></td><td><code>BikeId:{bikeId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>BikeId:{bikeId}</code></p><p class="dcb-boundary__command"><code>RentBike</code> <span class="dcb-boundary__summary">reads 5 types, 2 tags</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>bike</code></td><td><code>BikeAddedToFleet</code>, <code>BikeRented</code>, <code>BikeRepaired</code>, <code>BikeReturned</code>, <code>BikeSentToRepair</code></td><td><code>BikeId:{bikeId}</code></td></tr><tr><td><code>member</code></td><td><code>BikeRented</code>, <code>BikeReturned</code></td><td><code>MemberId:{memberId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>BikeId:{bikeId}</code>, <code>MemberId:{memberId}</code></p><p class="dcb-boundary__command"><code>ReturnBike</code> <span class="dcb-boundary__summary">reads 5 types, 2 tags</span></p><table><thead><tr><th>Query Item</th><th>Event Types</th><th>Tags</th></tr></thead><tbody><tr><td><code>bike</code></td><td><code>BikeAddedToFleet</code>, <code>BikeRented</code>, <code>BikeRepaired</code>, <code>BikeReturned</code>, <code>BikeSentToRepair</code></td><td><code>BikeId:{bikeId}</code></td></tr><tr><td><code>BikeRentedByMember(bikeId, memberId)</code></td><td><code>BikeRented</code>, <code>BikeReturned</code></td><td><code>BikeId:{bikeId}</code>, <code>MemberId:{memberId}</code></td></tr></tbody></table><p><code>AppendCondition</code>: <code>failIfEventsMatch</code> the Query above, <code>after</code> the position of the last Event read</p><p class="dcb-boundary__writes">Tags of the appended events: <code>BikeId:{bikeId}</code>, <code>MemberId:{memberId}</code></p></div></div></div></div></div>
 <h3 id="feature-3-damaged-returns">Feature 3: Damaged returns</h3>
 <p>This example extends the previous one, so that a member can report damage when returning a bike. The bike then goes to repair in the same decision.</p>
-<p>Instead of a separate command, <code>ReturnBike</code> appends a second Event with a <a href="../../notation/#conditional-emits">conditional emit</a>: <code>BikeSentToRepair</code> is only appended if the bike was reported damaged. Both Events are appended atomically, so there is no moment in which the damaged bike is available for rent.</p>
-<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button" href="/notation/" title="What is this notation?" aria-label="What is this notation?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></a><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-1Zy47bNhT9FYHoUszo_fBugqJogKYFOtNsgllckVe2EolyJXoCY-CP6LabLrvvl_UTCsp6W_bYHk_aSQN4Y4m8vPec-6QeyDclW2AGZEYWUi7L2dUVZ9ErvEchy6vtu_IqyzmmV_em8epDmQuiE86it-rZOyzKJBdkRkzjlUl0IiBDMiOvk4-oFSgkpEQnbFXKPLtdL_FbjBORyCQXJZm9f-gvf8OJThplHohcL9WbUhaJmJONTpLyFuZkJosVbvR251vMIizO26tOvZEgV-WB3TpBscrI7D35RXwU-Sdl_fU9JClEKRKd_IxCojr-jfgZl5AU5G6zudNJheABc685R36bf5ciSqKTZZEvsZAJDhZGDS716_XtVrcWr6T8aanEQ0pmMaQlqkc_JKWs_ypNJMyV0EbY3QiB1oDnUqE7LuvIGknr0XiGSXonedc6uSrEl2vfDQp5m9ee9--6kVLhWYGeUkJFmpCJXB8Itb0qlU3wL4v8AzK5zWS9tKDEp0mMbM3SwYaEVUv__uP3v8hONtp7HjCZ3FcBB-nOsdu914Ml6vz2qD9_q_53mw6Y3Ka1GrBdFiTMhwQo2feQrrD3uBUzIEIn1bGQvlPLVcpUKbK2fdbmyY1OFiB4isVWgyojTmc_BRbUOJTVk_tJ0V3i3SjU-xLbNHasrHrDhKA2Y1xArVF8HiuxLSYT6rVxdo56dzveej1yyrHH9JJa5zNtPht7TSIkzqsQOOgyxgHfmGQyEazATC1qrTSPZI7jxNbpKvh63UbwCYEzWQCOwCrK8xRBPIZV_fA0vAb-0PQ9p7p5nXaV3izPMhB8T8q55lzJ7AI6RpCrQr36DA1OlK8Eh2JdCYY0gbKWTJri0BWChKvwWEIBGUosfhyosdlaKnjPwhRj-T0IfpPwKrJG8hu9u-KwUQ-RJwykEo2_rrZxVSTzxUDSvqRZ4LAWaUmpQVog8LW2hEJqeazJBWpxhWxVElZRmpQLfLTJbMwu1fm10YfgGITJDYqa5TadfaX5RJp7qXiaaJFLDbpFh8gdt35PIncrpkbvK60n0tqV6_2sJkIr6kWHWO330U9kVMgdPge950uZhi7oIXonIGsqfSuirf3TQlp7XlD-0Pdrlo1mlfXOgDJSMcWyvF1U_cpISWuoy1bbtmapa6BSk59yTYFRPub-zW3Eic7fm5EPczcKEtUFfQFh0snjkMEcJ8T1283_R1puRrz9oVI0K3Z12rkT2DMiXNY5h3Ym5W2xUohM6b_VXYvWGohcLrDQ6pB-JMC6C7FnC7HDd1SnljWdfFqgmHSc8Z7G-adxVKOMAqdkKKBI8vE0o_yYGL7vI8aMxj6LqRO5Ho0in1Mj4J5leb5px6y76FZNsQYtF4oamTeFvh2bprvneXJfm3XgaoSDhD5OJDIPXH5Mre7TRjJzG5BbRB8IFPOVmo3LiTOIrBflK8nyytytH1ZHbT8RkNn7u6MqkVK5whdC7lihE1BmgkEdDDgFz_epyxnEzAgBbb_DV1mmgegkaXWO6JDtNTpPQPQYTHaRnMKoCb0BSO1nhXPo6sBzLc-IfXApYwZSJ7JMCmZoUs_khhe5oROG1hi82isXILus8QwAnu-S1kXhv4CLhjYLuWVHNHZjoI5jxDTyPI_GsR9YLpjIMTqMctfsPzvQo-z63N59AXhdQM6RuZRjaFEn5JyCHwE1TDtwmRGbJmM78Bb1XPRc8X8OqvuvZl9yjvHMMA49I6YYWR51XNekAVqcupyDb4e2Ceju0CMXSfG5uHl0j3XGHvvJVfX43dZZNdm-XIQ-NqG1vmAFnh3aHqNOFPnUcW1Oo8Dm1A0N37ARwA7j6UwIscRCK6puMxFzLRdfPeM8z9h_cX-pbu9Yz3pS1pk6pN_ZuBByL3KpYToRdUwvpoFt29TxgLHYDw0jMvuepkBofG3vJDR0uN6o_6L6HL0da-rx_KmFef_k2NHhexGLQLVAzKGOzT0axLZJDd-NQscH3-LBBB29Oeg_Bv659fc48I-JjFPDtpeFLR5EZmRS8IKAOuiaFFwjoK7LTD90bD_wjAkyasW_UDaqj5qfiwx9sP24llv9_gEE23c0YCcAAA&amp;experimental" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_3_1" name="__dcb_3" type="radio"><input id="__dcb_3_2" name="__dcb_3" type="radio"><div class="tabbed-labels"><label for="__dcb_3_1">DCB notation</label><label for="__dcb_3_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Bike rental&quot;
+<p>Instead of a separate command, <code>ReturnBike</code> appends a second Event in a <a href="../../notation/#branches">branch</a>: <code>BikeSentToRepair</code> is only appended if the bike was reported damaged. Both Events are appended atomically, so there is no moment in which the damaged bike is available for rent.</p>
+<div class="dcb-example"><div class="dcb-example__actions"><a class="md-button" href="/notation/" title="What is this notation?" aria-label="What is this notation?"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 18h2v-2h-2zm1-16A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-14a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2 2 2 0 0 1 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4"></path></svg></a><a class="md-button md-button--primary" href="/playground/#model=H4sIAAAAAAAAA-1ZzY7bNhB-FYHoUczq_8e3BEXRAE0LJNtcAh9G5MhWIlOuRG-wMPwQvfbSY-99sj5CQf1blr1ar50maYC9rEUOZ77vm-GMtCXfFWyJKyAzspRyXcxubjiLnuEdClncVM-Km1XGMb25M81n74tMEJ1wFr1Sv73FvEgyQWbENJ8ZRCcCVkhm5EXyAbUchYSU6IRtCpmtbu_X-D3GiUhkkomCzN5t-8tfcqKTxpktkfdr9aSQeSIWZKeTpLiFBZnJfIM7vd35ClcR5uftVae-kSA3xYndOkGxWZHZO_Kr-CCyjyr653eQpBClSHTyGoVEdfxL8RrXkORkvtvNdVIieCLc55wjv81-SBEl0ck6z9aYywT3FkYNLvXj-9vKtxavpPhlrcxDSmYxpAWqn35KCln_qzyRsFBGG2PzAQJtANdyoTtu1ZE1sNaj8YyQ9M7yYXRyk4uvN743KORtVivvv5WRcuGqQI85MdfJIs826xOZpkyzskb98-cff5PSiMrzoV8SFvsu7Upf3yM7MFs0VeMO0g32drXlZM9znZS-QfpWLVdnq5pSaYLM2sKy08kSBE8xrw4rS8h4uVAIgqwqb1H-cjdquqtUO8VX32Kb91Nt1RtGDLUpdgG3BoKearGtviPutcI8x735bn5w3fQV9dfvB4rqlYFOU20FOK4qYDK5K3mBdCiuREhcVCefUpZxQkKjhCeC5bhSi1owzIkEcxzZquCa9yM8kZiVQy_uW1Dr7J6UmlPRnu_jGGVZiiAewrH-8XFY7kmq6TUemyl1qVN-s2y1AsGPIPicc2Wzqwkxgtzk6tEnaCqibCM45PelYUgTKGrLpC7IXfGtWN025862ZA05rFBi_vOeR7uycSokrit_WSZ4UmG0JSnG8kcQ_E3Cy4QdnNnE0hXnMs-QJwykOgN_21RZlSeL5Z6l8Vq800mOtYabhjYpNEhzBH6vrSGXWhZrcolaXMI9uA-H_V0T8nQoegbfoKjJbgvjN7YvwPbePTTKt8ikBt2q083XkziuzNQofmP3Auz2e4Kj5CZCy-tVxxvaJxIr5AGt3S3_BY0lVxKK3hlbNa1AY27QG2y7YEZMts8-B_WdU1sm-dli1PN0v3UcOJxiUdwuy6Zn4LI18Kxyvr3k1AucQpMfM01hUxxmSPPm4JH5oU9ncS-PVPf0FWRSZ4_DChY4Yq7fpv5_C3g3cR7Nn7xe8lDydAPJ6eHjsvLdjzopbvONSvTRaKpItOheA5HJJeZanegn3mhdLe_0LYlyEGyJE9gfGmpUfTT8TlWXbabq4bNgKCBPsuHglHAyI4bv-4gxo7HPYupErkejyOfUCLhnWZ5v2jHr3mOrxluDlhtFlcyahqGd0MY79EVyh-KhFzkcJPQDJJF54lXN2Oo-qWSlds918nGJJVWQLzZqRC9GziCyXpRtJMvKcCtdlkdVXwDI7N180uWlXC7xhZA7VugElJlgUAcDTsHzfepyBjEzQkDb7_BVkWkgOktaXUI6ZHvt0xMQnYLJIZJjGK03UZoUy32Q2q8G59DVgedanhH74FLGDKROZJkUzNCknskNL3JDJwytIXi1KpcguypyBQDPl6R1UfgvINHQZiG37IjGbgzUcYyYRp7n0Tj2A8sFEzlGp1HuhoarAz0oi9dW9wXgdQE5R-ZSjqFFnZBzCn4E1DDtwGVGbJqMHcCb19PWtfL_HFSPv0j-kmuMZ4Zx6BkxxcjyqOO6Jg3Q4tTlHHw7tE1A94AeuUzyT8XNg3usM_bYT75Vp--2zrqT7ctl6ENjXKsFK_Ds0PYYdaLIp45rcxoFNqduaPiGjQB2GI9XQogl5lpe9qKJWGiZ-KaM85Rx_BvBpbq9qcp6UtUZO6Tf2bgQci9yqWE6EXVML6aBbdvU8YCx2A8Nowxub9RvtHZ0MtoXXO_twBfV5-jtwFRP9E-9mI9Pkh0dvhexCFQLxBzq2NyjQWyb1PDdKHR88C0ejNDRm4M-M_DPvX-ngT8lMx6btr0qbPEgMiOTghcE1EHXpOAaAXVdZvqhY_uBZ4yQUTv-lbJRfj_9VGToe9untdzq718-ovWUPycAAA" target="_blank" rel="noopener" title="Open this model in the DCB Playground" aria-label="Open in Playground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 5v8l5-4z"></path></svg><span class="dcb-example__label">Open in Playground</span></a></div><div class="tabbed-set tabbed-alternate"><input checked="checked" id="__dcb_3_1" name="__dcb_3" type="radio"><input id="__dcb_3_2" name="__dcb_3" type="radio"><div class="tabbed-labels"><label for="__dcb_3_1">DCB notation</label><label for="__dcb_3_2">Consistency boundary</label></div><div class="tabbed-content"><div class="tabbed-block"><pre class="dcb-notation" data-copy="model &quot;Bike rental&quot;
 
 // Types
 tag type BikeId = string
@@ -2338,32 +2322,27 @@ event BikeReturned { tag bikeId: BikeId, tag memberId: MemberId }
 event BikeSentToRepair { tag bikeId: BikeId }
 event BikeRepaired { tag bikeId: BikeId }
 
-// Entities
+// Groups
 @icon(&quot;🚲&quot;)
-entity Bike (tag bikeId: BikeId) {
-  lifecycle status
-  status = BikeStatus
+group Bike (tag bikeId: BikeId) {
+  projection status: BikeStatus = Unknown {
+    on BikeAddedToFleet =&gt; set Available
+    on BikeRented =&gt; set Rented
+    on BikeReturned =&gt; set Available
+    on BikeSentToRepair =&gt; set InRepair
+    on BikeRepaired =&gt; set Available
+  }
 }
 
 @icon(&quot;🧑&quot;)
-entity Member (tag memberId: MemberId) {
-  activeRentals = MemberActiveRentals
+group Member (tag memberId: MemberId) {
+  projection activeRentals: integer = 0 {
+    on BikeRented =&gt; increment 1
+    on BikeReturned =&gt; decrement 1
+  }
 }
 
 // Projections
-projection BikeStatus (tag bikeId: BikeId): BikeStatus = Unknown {
-  on BikeAddedToFleet =&gt; set Available
-  on BikeRented =&gt; set Rented
-  on BikeReturned =&gt; set Available
-  on BikeSentToRepair =&gt; set InRepair
-  on BikeRepaired =&gt; set Available
-}
-
-projection MemberActiveRentals (tag memberId: MemberId): integer = 0 {
-  on BikeRented =&gt; increment 1
-  on BikeReturned =&gt; decrement 1
-}
-
 projection BikeRentedByMember (tag bikeId: BikeId, tag memberId: MemberId): boolean = false {
   on BikeRented =&gt; set true
   on BikeReturned =&gt; set false
@@ -2483,8 +2462,8 @@ command ReturnBike(bikeId: BikeId, memberId: MemberId, damaged: boolean) {
     else reject &quot;Bike is rented by another member&quot;
 
   emit BikeReturned { bikeId, memberId }
-  emit BikeSentToRepair { bikeId }
-    when damaged is true
+
+  if damaged is true =&gt; emit BikeSentToRepair { bikeId }
 
   scenarios {
     scenario &quot;Return a bike rented by another member&quot; {
@@ -2510,7 +2489,7 @@ command ReturnBike(bikeId: BikeId, memberId: MemberId, damaged: boolean) {
     }
   }
 }
-"><code><details class="dcb-fold dcb-fold--unchanged"><summary><span class="dcb-fold__marker"></span>148 unchanged lines</summary><span class="dcb-line"><span class="dcb-hl-keyword">model</span> <span class="dcb-hl-string">"Bike rental"</span></span>
+"><code><details class="dcb-fold dcb-fold--unchanged"><summary><span class="dcb-fold__marker"></span>143 unchanged lines</summary><span class="dcb-line"><span class="dcb-hl-keyword">model</span> <span class="dcb-hl-string">"Bike rental"</span></span>
 <span class="dcb-line"></span>
 <span class="dcb-line"><span class="dcb-hl-comment">// Types</span></span>
 <span class="dcb-line"><span class="dcb-hl-keyword">tag</span> <span class="dcb-hl-keyword">type</span> <span class="dcb-hl-type">BikeId</span> = <span class="dcb-hl-type">string</span></span>
@@ -2524,32 +2503,27 @@ command ReturnBike(bikeId: BikeId, memberId: MemberId, damaged: boolean) {
 <span class="dcb-line"><span class="dcb-hl-keyword">event</span> <span class="dcb-hl-type">BikeSentToRepair</span> { <span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span> }</span>
 <span class="dcb-line"><span class="dcb-hl-keyword">event</span> <span class="dcb-hl-type">BikeRepaired</span> { <span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span> }</span>
 <span class="dcb-line"></span>
-<span class="dcb-line"><span class="dcb-hl-comment">// Entities</span></span>
+<span class="dcb-line"><span class="dcb-hl-comment">// Groups</span></span>
 <span class="dcb-line"><span class="dcb-hl-annotation">@</span><span class="dcb-hl-annotation">icon</span>(<span class="dcb-hl-string">"🚲"</span>)</span>
-<span class="dcb-line"><span class="dcb-hl-keyword">entity</span> <span class="dcb-hl-type">Bike</span> (<span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span>) {</span>
-<span class="dcb-line">  <span class="dcb-hl-keyword">lifecycle</span> status</span>
-<span class="dcb-line">  status = <span class="dcb-hl-type">BikeStatus</span></span>
+<span class="dcb-line"><span class="dcb-hl-keyword">group</span> <span class="dcb-hl-type">Bike</span> (<span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span>) {</span>
+<span class="dcb-line">  <span class="dcb-hl-keyword">projection</span> status: <span class="dcb-hl-type">BikeStatus</span> = <span class="dcb-hl-type">Unknown</span> {</span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeAddedToFleet</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRented</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Rented</span></span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeReturned</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeSentToRepair</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">InRepair</span></span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRepaired</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
+<span class="dcb-line">  }</span>
 <span class="dcb-line">}</span>
 <span class="dcb-line"></span>
 <span class="dcb-line"><span class="dcb-hl-annotation">@</span><span class="dcb-hl-annotation">icon</span>(<span class="dcb-hl-string">"🧑"</span>)</span>
-<span class="dcb-line"><span class="dcb-hl-keyword">entity</span> <span class="dcb-hl-type">Member</span> (<span class="dcb-hl-keyword">tag</span> memberId: <span class="dcb-hl-type">MemberId</span>) {</span>
-<span class="dcb-line">  activeRentals = <span class="dcb-hl-type">MemberActiveRentals</span></span>
+<span class="dcb-line"><span class="dcb-hl-keyword">group</span> <span class="dcb-hl-type">Member</span> (<span class="dcb-hl-keyword">tag</span> memberId: <span class="dcb-hl-type">MemberId</span>) {</span>
+<span class="dcb-line">  <span class="dcb-hl-keyword">projection</span> activeRentals: <span class="dcb-hl-type">integer</span> = <span class="dcb-hl-number">0</span> {</span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRented</span> =&gt; <span class="dcb-hl-keyword">increment</span> <span class="dcb-hl-number">1</span></span>
+<span class="dcb-line">    <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeReturned</span> =&gt; <span class="dcb-hl-keyword">decrement</span> <span class="dcb-hl-number">1</span></span>
+<span class="dcb-line">  }</span>
 <span class="dcb-line">}</span>
 <span class="dcb-line"></span>
 <span class="dcb-line"><span class="dcb-hl-comment">// Projections</span></span>
-<span class="dcb-line"><span class="dcb-hl-keyword">projection</span> <span class="dcb-hl-type">BikeStatus</span> (<span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span>): <span class="dcb-hl-type">BikeStatus</span> = <span class="dcb-hl-type">Unknown</span> {</span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeAddedToFleet</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRented</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Rented</span></span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeReturned</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeSentToRepair</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">InRepair</span></span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRepaired</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-type">Available</span></span>
-<span class="dcb-line">}</span>
-<span class="dcb-line"></span>
-<span class="dcb-line"><span class="dcb-hl-keyword">projection</span> <span class="dcb-hl-type">MemberActiveRentals</span> (<span class="dcb-hl-keyword">tag</span> memberId: <span class="dcb-hl-type">MemberId</span>): <span class="dcb-hl-type">integer</span> = <span class="dcb-hl-number">0</span> {</span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRented</span> =&gt; <span class="dcb-hl-keyword">increment</span> <span class="dcb-hl-number">1</span></span>
-<span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeReturned</span> =&gt; <span class="dcb-hl-keyword">decrement</span> <span class="dcb-hl-number">1</span></span>
-<span class="dcb-line">}</span>
-<span class="dcb-line"></span>
 <span class="dcb-line"><span class="dcb-hl-keyword">projection</span> <span class="dcb-hl-type">BikeRentedByMember</span> (<span class="dcb-hl-keyword">tag</span> bikeId: <span class="dcb-hl-type">BikeId</span>, <span class="dcb-hl-keyword">tag</span> memberId: <span class="dcb-hl-type">MemberId</span>): <span class="dcb-hl-type">boolean</span> = <span class="dcb-hl-keyword">false</span> {</span>
 <span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeRented</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-keyword">true</span></span>
 <span class="dcb-line">  <span class="dcb-hl-flow">on</span> <span class="dcb-hl-type">BikeReturned</span> =&gt; <span class="dcb-hl-keyword">set</span> <span class="dcb-hl-keyword">false</span></span>
@@ -2660,13 +2634,13 @@ command ReturnBike(bikeId: BikeId, memberId: MemberId, damaged: boolean) {
 <span class="dcb-line dcb-line--changed"><span class="dcb-hl-keyword">command</span> <span class="dcb-hl-type">ReturnBike</span>(bikeId: <span class="dcb-hl-type">BikeId</span>, memberId: <span class="dcb-hl-type">MemberId</span>, damaged: <span class="dcb-hl-type">boolean</span>) {</span>
 <span class="dcb-line">  <span class="dcb-hl-flow">alias</span> bike = <span class="dcb-hl-type">Bike</span>(bikeId)</span>
 <span class="dcb-line"></span>
-<details class="dcb-fold dcb-fold--unchanged"><summary><span class="dcb-fold__marker"></span>4 unchanged lines</summary><span class="dcb-line">  <span class="dcb-hl-flow">require</span> bike.status == <span class="dcb-hl-type">Rented</span></span>
+<details class="dcb-fold dcb-fold--unchanged"><summary><span class="dcb-fold__marker"></span>5 unchanged lines</summary><span class="dcb-line">  <span class="dcb-hl-flow">require</span> bike.status == <span class="dcb-hl-type">Rented</span></span>
 <span class="dcb-line">    <span class="dcb-hl-keyword">else</span> <span class="dcb-hl-keyword">reject</span> <span class="dcb-hl-string">"Bike is not rented"</span></span>
 <span class="dcb-line">  <span class="dcb-hl-flow">require</span> <span class="dcb-hl-type">BikeRentedByMember</span>(bikeId, memberId) <span class="dcb-hl-keyword">is</span> <span class="dcb-hl-keyword">true</span></span>
-<span class="dcb-line">    <span class="dcb-hl-keyword">else</span> <span class="dcb-hl-keyword">reject</span> <span class="dcb-hl-string">"Bike is rented by another member"</span></span></details><span class="dcb-line"></span>
-<span class="dcb-line">  <span class="dcb-hl-flow">emit</span> <span class="dcb-hl-type">BikeReturned</span> { bikeId, memberId }</span>
-<span class="dcb-line dcb-line--changed">  <span class="dcb-hl-flow">emit</span> <span class="dcb-hl-type">BikeSentToRepair</span> { bikeId }</span>
-<span class="dcb-line dcb-line--changed">    <span class="dcb-hl-flow">when</span> damaged <span class="dcb-hl-keyword">is</span> <span class="dcb-hl-keyword">true</span></span>
+<span class="dcb-line">    <span class="dcb-hl-keyword">else</span> <span class="dcb-hl-keyword">reject</span> <span class="dcb-hl-string">"Bike is rented by another member"</span></span>
+<span class="dcb-line"></span></details><span class="dcb-line">  <span class="dcb-hl-flow">emit</span> <span class="dcb-hl-type">BikeReturned</span> { bikeId, memberId }</span>
+<span class="dcb-line"></span>
+<span class="dcb-line dcb-line--changed">  <span class="dcb-hl-flow">if</span> damaged <span class="dcb-hl-keyword">is</span> <span class="dcb-hl-keyword">true</span> =&gt; <span class="dcb-hl-flow">emit</span> <span class="dcb-hl-type">BikeSentToRepair</span> { bikeId }</span>
 <span class="dcb-line"></span>
 <details class="dcb-fold dcb-fold--scenarios dcb-fold--changed"><summary>  <span class="dcb-fold__marker"></span>3 scenarios</summary><span class="dcb-line">  <span class="dcb-hl-flow">scenarios</span> {</span>
 <span class="dcb-line">    <span class="dcb-hl-flow">scenario</span> <span class="dcb-hl-string">"Return a bike rented by another member"</span> {</span>
